@@ -12,7 +12,7 @@ export const problems: Problem[] = [
     body: "Tell us the street, the nearest address and which lane it is in. If you can do it safely, note how wide it is.",
     formId: "service-request-form",
     serviceSlug: "streets-sidewalks",
-    wide: { x: 56.5, y: 61.4 },
+    wide: { x: 62.4, y: 60.2 },
     phone: { x: 36.8, y: 62.9 },
     es: {
       label: "Bache",
@@ -29,7 +29,7 @@ export const problems: Problem[] = [
     body: "Look for the number on the pole and include it. Without a number, the nearest address and side of the street are enough.",
     formId: "streetlight-outage-report",
     serviceSlug: "traffic-signals-signs",
-    wide: { x: 67.2, y: 26.5 },
+    wide: { x: 71.9, y: 29.0 },
     phone: { x: 48.1, y: 33.0 },
     es: {
       label: "Luz apagada",
@@ -47,7 +47,7 @@ export const problems: Problem[] = [
     formId: "service-request-form",
     serviceSlug: "waste-recycling",
     labelBelow: true,
-    wide: { x: 67.6, y: 63.1 },
+    wide: { x: 72.3, y: 61.7 },
     phone: { x: 55.2, y: 60.6 },
     es: {
       label: "Basura no recogida",
@@ -64,7 +64,7 @@ export const problems: Problem[] = [
     body: "Call instead of using a form. This can be a broken main, and the after hours line is answered nights and weekends.",
     urgentPhone: "(555) 555-0191",
     serviceSlug: "water-sewer",
-    wide: { x: 74.8, y: 57.8 },
+    wide: { x: 78.8, y: 57.0 },
     phone: { x: 62.6, y: 53.9 },
     es: {
       label: "Agua en la calle",
@@ -81,7 +81,7 @@ export const problems: Problem[] = [
     body: "Stay clear if it is touching a wire and call 911. Otherwise tell us where it fell and what it is blocking.",
     formId: "tree-hazard-report",
     serviceSlug: "hazardous-tree-removal",
-    wide: { x: 50.0, y: 45.4 },
+    wide: { x: 56.6, y: 45.9 },
     phone: { x: 21.7, y: 52.4 },
     es: {
       label: "Rama caída",
@@ -99,7 +99,7 @@ export const problems: Problem[] = [
     formId: "service-request-form",
     serviceSlug: "traffic-signals-signs",
     labelBelow: true,
-    wide: { x: 77.0, y: 30.9 },
+    wide: { x: 80.7, y: 32.9 },
     phone: { x: 58.6, y: 33.5 },
     es: {
       label: "Señal dañada",
