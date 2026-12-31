@@ -35,7 +35,7 @@ export default function PublicRecordsPage() {
     <InteriorLayout
       section={section}
       currentHref="/public-records"
-      headerImage="/images/headers/public-records.jpg"
+      headerImage="/images/headers/records.avif"
       breadcrumbs={[{ label: strings.publicRecords.heading }]}
       heading={strings.publicRecords.heading}
       intro={strings.publicRecords.intro}

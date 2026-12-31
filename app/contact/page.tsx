@@ -81,7 +81,7 @@ export default function ContactPage() {
       wide
       section={section}
       currentHref="/contact"
-      headerImage="/images/headers/contact.jpg"
+      headerImage="/images/headers/city-hall.avif"
       breadcrumbs={[{ label: strings.pages.contactHeading }]}
       heading={strings.pages.contactHeading}
       intro={strings.pages.contactIntro}

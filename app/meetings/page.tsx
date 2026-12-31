@@ -87,7 +87,7 @@ export default function MeetingsPage() {
       wide
       section={section}
       currentHref="/meetings"
-      headerImage="/images/headers/meetings.jpg"
+      headerImage="/images/headers/city-hall-evening.avif"
       breadcrumbs={[{ label: strings.pages.meetingsHeading }]}
       heading={strings.pages.meetingsHeading}
       intro={strings.pages.meetingsIntro}

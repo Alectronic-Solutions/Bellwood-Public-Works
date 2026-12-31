@@ -26,7 +26,7 @@ export const projects: Project[] = [
     division: "Water and Sewer Division",
     budget: "$2.1 million",
     timeline:
-      "Design {month:2026-04-01} through {month:2026-12-01}, construction {month:2027-04-01} through {month:2027-11-01}",
+      "Design {month:2025-10-01} through {month:2026-08-01}, construction {month:2026-11-01} through {month:2027-06-01}",
     description:
       "Replacement of aging pumps, motor controls, and electrical systems at the Oakhill sewer lift station, which serves the Oakhill subdivision and surrounding neighborhoods. The project also adds a backup generator to maintain service during power outages.",
     es: {
@@ -34,7 +34,7 @@ export const projects: Project[] = [
       status: "Diseño",
       division: "División de Agua y Alcantarillado",
       timeline:
-        "Diseño de {month:2026-04-01} a {month:2026-12-01}; construcción de {month:2027-04-01} a {month:2027-11-01}",
+        "Diseño de {month:2025-10-01} a {month:2026-08-01}; construcción de {month:2026-11-01} a {month:2027-06-01}",
       description:
         "Reemplazo de bombas, controles de motor y sistemas eléctricos deteriorados en la estación de bombeo de alcantarillado de Oakhill, que sirve a la subdivisión Oakhill y los vecindarios circundantes. El proyecto también agrega un generador de respaldo para mantener el servicio durante cortes de energía.",
     },

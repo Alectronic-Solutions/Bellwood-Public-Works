@@ -19,6 +19,7 @@ export const services: Service[] = [
     contactPhone: "(555) 555-0100",
     contactEmail: "waterservices@bellwoodpublicworks.example",
     es: {
+      photoAlt: "Maqueta de una calle con agua que brota por grietas junto a un hidrante amarillo",
       name: "Servicios de Agua y Alcantarillado",
       category: "Servicios Públicos",
       summary:
@@ -49,6 +50,7 @@ export const services: Service[] = [
     contactPhone: "(555) 555-0100",
     contactEmail: "waterservices@bellwoodpublicworks.example",
     es: {
+      photoAlt: "Primer plano de tuberías, válvulas y conexiones de acero inoxidable en una planta de tratamiento de agua",
       name: "Pruebas y Reportes de Calidad del Agua",
       category: "Servicios Públicos",
       summary:
@@ -79,6 +81,7 @@ export const services: Service[] = [
     contactPhone: "(555) 555-0100",
     contactEmail: "waterservices@bellwoodpublicworks.example",
     es: {
+      photoAlt: "Primer plano de tuberías, válvulas y conexiones de acero inoxidable en una planta de tratamiento de agua",
       name: "Programa de Prevención de Retroflujo",
       category: "Servicios Públicos",
       summary:
@@ -109,6 +112,7 @@ export const services: Service[] = [
     contactPhone: "(555) 555-0110",
     contactEmail: "streets@bellwoodpublicworks.example",
     es: {
+      photoAlt: "Maqueta de una calle con un bache profundo entre dos conos de tráfico",
       name: "Calles y Aceras",
       category: "Infraestructura",
       summary: "Reporte baches, aceras agrietadas, cruces peatonales desgastados, o solicite un estudio de tráfico.",
@@ -133,11 +137,12 @@ export const services: Service[] = [
     howToApply:
       "Submit the General Service Request Form to report a malfunctioning signal or missing sign. Requests for a new stop sign or traffic calming measure require a written request to the Streets Division describing the location and concern.",
     relatedFormIds: ["service-request-form"],
-    photo: "/images/street/phone-5.avif",
-    photoAlt: "A model of a street corner with a stop sign bent over beside a crosswalk",
+    photo: "/images/services/traffic-signal.avif",
+    photoAlt: "A model of a traffic signal on a pole arm with a green Elm Street sign, in front of a row of houses",
     contactPhone: "(555) 555-0110",
     contactEmail: "streets@bellwoodpublicworks.example",
     es: {
+      photoAlt: "Maqueta de un semáforo en un brazo metálico con un letrero verde de la calle Elm, frente a una fila de casas",
       name: "Semáforos y Señalización",
       category: "Infraestructura",
       summary:
@@ -163,11 +168,12 @@ export const services: Service[] = [
     howToApply:
       "Submit the General Service Request Form describing the location and the accessibility concern. Locations are added to the multi-year improvement schedule based on need and available funding.",
     relatedFormIds: ["service-request-form"],
-    photo: "/images/services/road-crew-1.jpg",
-    photoAlt: "A city worker installing a street sign at an intersection using a bucket truck",
+    photo: "/images/services/curb-ramp.avif",
+    photoAlt: "A model of a curb ramp with a yellow raised-dot warning strip leading down to a crosswalk",
     contactPhone: "(555) 555-0110",
     contactEmail: "streets@bellwoodpublicworks.example",
     es: {
+      photoAlt: "Maqueta de una rampa de acera con una franja amarilla de puntos en relieve que baja hacia un paso de peatones",
       name: "Programa de Aceras y Rampas ADA",
       category: "Infraestructura",
       summary:
@@ -199,6 +205,7 @@ export const services: Service[] = [
     contactPhone: "(555) 555-0120",
     contactEmail: "permits@bellwoodpublicworks.example",
     es: {
+      photoAlt: "Un inspector de construcción revisa planos y marca un plano de sitio con lápiz y regla",
       name: "Permisos de Construcción e Inspecciones",
       category: "Permisos",
       summary: "Solicite permisos de construcción residenciales y comerciales, y programe las inspecciones requeridas.",
@@ -224,12 +231,12 @@ export const services: Service[] = [
     howToApply:
       "Submit the Demolition Permit Application along with proof of utility disconnection and any required environmental documentation. Permits are typically reviewed within five business days.",
     relatedFormIds: ["demolition-permit"],
-    photo: "/images/services/construction-1.jpg",
-    photoAlt:
-      "A building inspector reviewing architectural drawings and marking up a site plan with a pencil and ruler",
+    photo: "/images/services/road-crew-1.jpg",
+    photoAlt: "A crew in hard hats and safety vests standing on a concrete slab at a large building site",
     contactPhone: "(555) 555-0120",
     contactEmail: "permits@bellwoodpublicworks.example",
     es: {
+      photoAlt: "Una cuadrilla con cascos y chalecos de seguridad de pie sobre una losa de concreto en una gran obra",
       name: "Permisos de Demolición",
       category: "Permisos",
       summary:
@@ -255,12 +262,12 @@ export const services: Service[] = [
     howToApply:
       "Submit the Zoning Variance Application or Rezoning Application with a site plan and a written statement of justification. Applications are scheduled for the next available Planning Commission meeting with sufficient notice.",
     relatedFormIds: ["variance-application", "rezoning-application"],
-    photo: "/images/services/construction-1.jpg",
-    photoAlt:
-      "A building inspector reviewing architectural drawings and marking up a site plan with a pencil and ruler",
+    photo: "/images/services/city-hall.avif",
+    photoAlt: "A model of Bellwood City Hall with its clock tower, front steps and flag",
     contactPhone: "(555) 555-0120",
     contactEmail: "permits@bellwoodpublicworks.example",
     es: {
+      photoAlt: "Maqueta del Ayuntamiento de Bellwood con su torre del reloj, la escalinata y la bandera",
       name: "Revisión de Zonificación y Variancias",
       category: "Permisos",
       summary:
@@ -286,11 +293,12 @@ export const services: Service[] = [
     howToApply:
       "Submit the Driveway Apron Permit, Sign Permit, or Right-of-Way Encroachment Permit application depending on the type of work. A site sketch showing the right-of-way line is required with all applications.",
     relatedFormIds: ["driveway-apron-permit", "encroachment-permit", "sign-permit-application"],
-    photo: "/images/services/road-crew-3.jpg",
-    photoAlt: "A Streets Division worker in a hard hat and safety vest operating an asphalt paving machine at night",
+    photo: "/images/services/driveway.avif",
+    photoAlt: "A model of a driveway crossing the sidewalk to the street, with traffic cones and a picket fence beside it",
     contactPhone: "(555) 555-0120",
     contactEmail: "permits@bellwoodpublicworks.example",
     es: {
+      photoAlt: "Maqueta de una entrada de vehículos que cruza la acera hasta la calle, con conos de tráfico y una cerca de madera al lado",
       name: "Permisos de Derecho de Vía e Invasión",
       category: "Permisos",
       summary: "Solicite un permiso de entrada de vehículos, letrero o invasión que afecte el derecho de vía público.",
@@ -320,6 +328,7 @@ export const services: Service[] = [
     contactPhone: "(555) 555-0130",
     contactEmail: "sanitation@bellwoodpublicworks.example",
     es: {
+      photoAlt: "Maqueta de dos contenedores en la acera, uno desbordado, con bolsas de basura y una caja al lado",
       name: "Recolección de Basura y Reciclaje",
       category: "Saneamiento",
       summary: "Consulte su día de recolección, solicite contenedores y conozca qué corresponde a cada carrito.",
@@ -349,6 +358,7 @@ export const services: Service[] = [
     contactPhone: "(555) 555-0130",
     contactEmail: "sanitation@bellwoodpublicworks.example",
     es: {
+      photoAlt: "Cuatro contenedores de recolección de colores, amarillo, azul, rojo y verde, alineados en la acera",
       name: "Recolección de Desechos de Jardín y Hojas",
       category: "Saneamiento",
       summary:
@@ -379,6 +389,7 @@ export const services: Service[] = [
     contactPhone: "(555) 555-0130",
     contactEmail: "sanitation@bellwoodpublicworks.example",
     es: {
+      photoAlt: "Cuatro contenedores de recolección de colores, amarillo, azul, rojo y verde, alineados en la acera",
       name: "Aplicación contra el Vertido Ilegal",
       category: "Saneamiento",
       summary: "Reporte vertido ilegal en propiedad pública, a lo largo de vías fluviales o en drenajes pluviales.",
@@ -408,6 +419,7 @@ export const services: Service[] = [
     contactPhone: "(555) 555-0140",
     contactEmail: "parks@bellwoodpublicworks.example",
     es: {
+      photoAlt: "Un sendero arbolado en un parque de la ciudad con un banco al lado del camino",
       name: "Parques y Recreación",
       category: "Comunidad",
       summary:
@@ -438,6 +450,7 @@ export const services: Service[] = [
     contactPhone: "(555) 555-0140",
     contactEmail: "parks@bellwoodpublicworks.example",
     es: {
+      photoAlt: "Maqueta de una rama caída atravesada en una acera",
       name: "Remoción de Árboles Peligrosos",
       category: "Comunidad",
       summary: "Reporte un árbol peligroso, enfermo o caído en propiedad pública o un derecho de vía de la ciudad.",
@@ -462,11 +475,12 @@ export const services: Service[] = [
     howToApply:
       "No application is required. To report an unplowed priority route or an uncleared sidewalk, submit the General Service Request Form.",
     relatedFormIds: ["service-request-form"],
-    photo: "/images/services/snow-1.jpg",
-    photoAlt: "A city snow plow truck clearing a residential street after a snowfall, with a car following behind",
+    photo: "/images/services/snow-plow.avif",
+    photoAlt: "A model of an orange plow truck pushing snow along a street of houses",
     contactPhone: "(555) 555-0150",
     contactEmail: "streets@bellwoodpublicworks.example",
     es: {
+      photoAlt: "Maqueta de un camión quitanieves naranja empujando nieve en una calle con casas",
       name: "Remoción de Nieve y Hielo",
       category: "Servicios de Temporada",
       summary:
@@ -497,6 +511,7 @@ export const services: Service[] = [
     contactPhone: "(555) 555-0160",
     contactEmail: "stormwater@bellwoodpublicworks.example",
     es: {
+      photoAlt: "Una calle inundada tras una lluvia intensa, con autos parcialmente sumergidos y un desagüe pluvial desbordado",
       name: "Gestión de Aguas Pluviales",
       category: "Infraestructura",
       summary:
@@ -522,11 +537,12 @@ export const services: Service[] = [
     howToApply:
       "Submit the Utility Billing Payment Plan Request with details of your account and current balance. Requests are typically reviewed within five business days.",
     relatedFormIds: ["utility-billing-payment-plan"],
-    photo: "/images/services/water-treatment-1.jpg",
-    photoAlt: "Close-up of stainless steel water treatment pipes, valves, and fittings at a treatment facility",
+    photo: "/images/services/paperwork.avif",
+    photoAlt: "A model of a desk with printed forms, a pen and a clipboard",
     contactPhone: "(555) 555-0100",
     contactEmail: "waterservices@bellwoodpublicworks.example",
     es: {
+      photoAlt: "Maqueta de un escritorio con formularios impresos, un bolígrafo y un portapapeles",
       name: "Facturación y Asistencia de Pago de Servicios",
       category: "Servicios Públicos",
       summary: "Establezca un plan de pago, revise su factura de servicios o pregunte sobre programas de asistencia.",

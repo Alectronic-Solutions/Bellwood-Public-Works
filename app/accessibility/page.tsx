@@ -14,7 +14,7 @@ export default function AccessibilityPage() {
     <InteriorLayout
       section={section}
       currentHref="/accessibility"
-      headerImage="/images/headers/accessibility.jpg"
+      headerImage="/images/headers/curb-ramp.avif"
       breadcrumbs={[{ label: strings.accessibility.heading }]}
       heading={strings.accessibility.heading}
       intro={strings.accessibility.intro}

@@ -34,7 +34,7 @@ export default function ServicesPage() {
       wide
       section={section}
       currentHref="/services"
-      headerImage="/images/headers/services.jpg"
+      headerImage="/images/headers/street.avif"
       breadcrumbs={[{ label: strings.pages.servicesHeading }]}
       heading={strings.pages.servicesHeading}
       intro={strings.pages.servicesIntro}

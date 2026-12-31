@@ -2,7 +2,7 @@ import Image from "next/image";
 import { withBasePath } from "@/lib/basePath";
 
 interface PageHeaderProps {
-  /** Path under /public, for example /images/headers/services.jpg */
+  /** Path under /public, for example /images/headers/street.avif */
   imageSrc: string;
 }
 

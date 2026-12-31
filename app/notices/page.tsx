@@ -46,7 +46,7 @@ export default function NoticesPage() {
       wide
       section={section}
       currentHref="/notices"
-      headerImage="/images/headers/notices.jpg"
+      headerImage="/images/headers/road-closed.avif"
       breadcrumbs={[{ label: strings.pages.noticesHeading }]}
       heading={strings.pages.noticesHeading}
       intro={strings.pages.noticesIntro}

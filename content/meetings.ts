@@ -7,14 +7,14 @@ const rawMeetings: Meeting[] = [
   {
     id: "council-regular-aug-2026",
     title: "City Council Regular Meeting",
-    body: "Monthly regular session covering the consent agenda, a public hearing on the Bridge Street resurfacing contract, and committee reports.",
+    body: "Monthly regular session covering the consent agenda, a progress report on the Bridge Street resurfacing, and committee reports.",
     date: "2026-08-04",
     time: "6:30 PM",
     location: "Council Chambers, Bellwood City Hall, 100 Municipal Way",
     agendaUrl: "/documents/council-agenda-2026-08-04.pdf",
     es: {
       title: "Sesión Ordinaria del Concejo Municipal",
-      body: "Sesión ordinaria mensual que incluye la agenda de consentimiento, una audiencia pública sobre el contrato de repavimentación de la calle Bridge, e informes de comités.",
+      body: "Sesión ordinaria mensual que incluye la agenda de consentimiento, un informe de avance sobre la repavimentación de la calle Bridge, e informes de comités.",
       location: "Salón del Concejo, Ayuntamiento de Bellwood, 100 Municipal Way",
     },
   },
@@ -93,7 +93,7 @@ const rawMeetings: Meeting[] = [
   {
     id: "council-regular-jun-2026",
     title: "City Council Regular Meeting",
-    body: "Monthly regular session. Approved the bid award for the Oakhill lift station rehabilitation and heard a presentation on the capital improvement plan.",
+    body: "Monthly regular session. Approved the budget for the Oakhill lift station rehabilitation and heard a presentation on the capital improvement plan.",
     date: "2026-06-02",
     time: "6:30 PM",
     location: "Council Chambers, Bellwood City Hall, 100 Municipal Way",
@@ -101,7 +101,7 @@ const rawMeetings: Meeting[] = [
     minutesUrl: "/documents/council-minutes-2026-06-02.pdf",
     es: {
       title: "Sesión Ordinaria del Concejo Municipal",
-      body: "Sesión ordinaria mensual. Se aprobó la adjudicación de la licitación para la rehabilitación de la estación de bombeo de Oakhill y se presentó el plan de mejoras de capital.",
+      body: "Sesión ordinaria mensual. Se aprobó el presupuesto para la rehabilitación de la estación de bombeo de Oakhill y se presentó el plan de mejoras de capital.",
       location: "Salón del Concejo, Ayuntamiento de Bellwood, 100 Municipal Way",
     },
   },
@@ -123,7 +123,7 @@ const rawMeetings: Meeting[] = [
   {
     id: "stormwater-advisory-may-2026",
     title: "Stormwater Advisory Committee Meeting",
-    body: "Heard public comment on the Willow Creek drainage improvement proposal and recommended it advance to City Council for funding consideration.",
+    body: "Heard the first presentation of the Willow Creek drainage improvement proposal and scheduled a public hearing on it for the next committee meeting.",
     date: "2026-05-19",
     time: "6:00 PM",
     location: "Public Works Annex, 220 Industrial Parkway",
@@ -131,7 +131,7 @@ const rawMeetings: Meeting[] = [
     minutesUrl: "/documents/stormwater-minutes-2026-05-19.pdf",
     es: {
       title: "Reunión del Comité Asesor de Aguas Pluviales",
-      body: "Se recibieron comentarios públicos sobre la propuesta de mejoras de drenaje de Willow Creek y se recomendó que avance al Concejo Municipal para su financiamiento.",
+      body: "Se presentó por primera vez la propuesta de mejoras de drenaje de Willow Creek y se programó una audiencia pública para la próxima reunión del comité.",
       location: "Anexo de Obras Públicas, 220 Industrial Parkway",
     },
   },

@@ -13,6 +13,7 @@ export interface Service {
   contactPhone?: string;
   contactEmail?: string;
   es: {
+    photoAlt: string;
     name: string;
     category: string;
     summary: string;
@@ -119,8 +120,6 @@ export interface StaffMember {
   department: string;
   extension: string;
   email: string;
-  photo: string;
-  photoAlt: string;
   es: {
     title: string;
     department: string;

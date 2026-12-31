@@ -54,7 +54,7 @@ export default function FormsPage() {
       wide
       section={section}
       currentHref="/forms"
-      headerImage="/images/headers/forms.jpg"
+      headerImage="/images/headers/paperwork.avif"
       breadcrumbs={[{ label: strings.pages.formsHeading }]}
       heading={strings.pages.formsHeading}
       intro={strings.pages.formsIntro}
