@@ -53,6 +53,18 @@ That includes both languages: [`en.ts`](content/en.ts) and [`es.ts`](content/es.
 translations covering not just visible copy but the accessible names of landmarks and controls, so
 a Spanish screen reader user is not read English page structure.
 
+**The street.** The home page opens on a 3D model of a Bellwood block with six problems on it.
+Each one is a real button. Choosing it moves the camera there and shows the division that fixes
+it, the form and the number to call. The pictures are rendered ahead of time and shipped as AVIF,
+so there is no 3D library to load. The camera move is only for wide screens with motion allowed,
+lasts about a second, and only ever answers a choice the visitor made. The answers live in
+[`content/problems.ts`](content/problems.ts).
+
+**The chat.** An AI assistant answers in English or Spanish from
+[`public/chat-profile.json`](public/chat-profile.json), which is built from these pages. Rebuild
+that file after changing phone numbers, hours or services. It says it is an AI for a fictional
+city, and gas leaks, downed wires and similar emergencies get a fixed reply to call 911.
+
 **Dates keep themselves current.** A demo whose "Upcoming Meetings" list is empty looks abandoned.
 Content dates are stored against a fixed anchor and shifted forward at build time by whole weeks,
 so recurring meetings keep their weekday and the schedule always has genuinely upcoming entries.

@@ -15,6 +15,7 @@ import { EmailText } from "@/components/layout/EmailText";
 function departmentSlug(name: string): string {
   return name
     .toLowerCase()
+    .replace(/['’]/g, "")
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
@@ -92,7 +93,7 @@ export default function DepartmentsPage() {
               </div>
             </dl>
 
-            <h3 className="mt-4 text-sm font-bold uppercase tracking-wide text-gov-slate">
+            <h3 className="mt-4 text-sm font-bold text-gov-slate">
               {strings.departments.servicesHeading}
             </h3>
             {serviceLink ? (
@@ -108,7 +109,7 @@ export default function DepartmentsPage() {
               <p className="mt-1 text-sm text-gov-slate">{strings.departments.noServices}</p>
             )}
 
-            <h3 className="mt-4 text-sm font-bold uppercase tracking-wide text-gov-slate">
+            <h3 className="mt-4 text-sm font-bold text-gov-slate">
               {strings.departments.staffHeading}
             </h3>
             {members.length > 0 ? (

@@ -366,14 +366,14 @@ function holidayClosureNotice(): Notice {
   return {
     id: "city-hall-closure-holiday",
     title: `City offices closed for ${holiday.name}`,
-    body: `All Bellwood Public Works offices, including the permitting counter and utility billing office, will be closed on {fixed:${holiday.date}} in observance of ${holiday.name}. Waste and recycling collection will run one day later than usual for the rest of that week. Water and sewer emergencies can still be reported around the clock at (555) 011-2911.`,
+    body: `All Bellwood Public Works offices, including the permitting counter and utility billing office, will be closed on {fixed:${holiday.date}} in observance of ${holiday.name}. Waste and recycling collection will run one day later than usual for the rest of that week. Water and sewer emergencies can still be reported around the clock at (555) 555-0191.`,
     date: postedIso,
     department: "City Clerk's Office",
     urgent: false,
     active,
     es: {
       title: `Oficinas de la ciudad cerradas por ${holiday.nameEs}`,
-      body: `Todas las oficinas de Bellwood Public Works, incluyendo el mostrador de permisos y la oficina de facturación de servicios públicos, permanecerán cerradas el {fixed:${holiday.date}} en conmemoración de ${holiday.nameEs}. La recolección de basura y reciclaje se realizará un día más tarde de lo habitual durante el resto de esa semana. Las emergencias de agua y alcantarillado pueden reportarse a cualquier hora al (555) 011-2911.`,
+      body: `Todas las oficinas de Bellwood Public Works, incluyendo el mostrador de permisos y la oficina de facturación de servicios públicos, permanecerán cerradas el {fixed:${holiday.date}} en conmemoración de ${holiday.nameEs}. La recolección de basura y reciclaje se realizará un día más tarde de lo habitual durante el resto de esa semana. Las emergencias de agua y alcantarillado pueden reportarse a cualquier hora al (555) 555-0191.`,
       department: "Oficina del Secretario Municipal",
     },
   };

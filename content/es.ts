@@ -42,9 +42,9 @@ export const es: UIStrings = {
     officeHours: "Lunes a viernes, de 8:00 AM a 4:30 PM. Cerrado los días feriados observados por la ciudad.",
     addressLine1: "100 Municipal Way",
     addressLine2: "Bellwood, ST 55501",
-    phone: "(555) 011-2200",
-    tty: "TTY: (555) 011-2299",
-    phone2: "Línea no urgente fuera de horario: (555) 011-2911",
+    phone: "(555) 555-0100",
+    tty: "TTY: (555) 555-0199",
+    phone2: "Línea no urgente fuera de horario: (555) 555-0191",
     email: "info@bellwoodpublicworks.example",
     accessibilityStatement: "Declaración de Accesibilidad",
     nonDiscrimination:
@@ -61,11 +61,9 @@ export const es: UIStrings = {
     backToTop: "Volver arriba",
     navLabel: "Pie de página",
     languageAssistance:
-      "Asistencia lingüística: los servicios de interpretación y traducción están disponibles sin costo. Llame al (555) 011-2200 o pregunte en cualquier mostrador de servicio de Obras Públicas.",
+      "Asistencia lingüística: los servicios de interpretación y traducción están disponibles sin costo. Llame al (555) 555-0100 o pregunte en cualquier mostrador de servicio de Obras Públicas.",
   },
   alert: {
-    pauseScrolling: "Pausar avisos en movimiento",
-    resumeScrolling: "Reanudar avisos en movimiento",
     urgentLabel: "Aviso urgente",
     archivedLabel: "Archivado",
   },
@@ -100,17 +98,16 @@ export const es: UIStrings = {
     contactCtaIntro:
       "Comuníquese directamente con la oficina de Obras Públicas, o presente una solicitud de servicio por un bache, una luz de calle apagada u otro problema.",
     reportIssueCta: "Reportar un problema",
-    heroEyebrow: "Ciudad de Bellwood",
-    heroSearchLabel: "¿Cómo podemos ayudarle hoy?",
-    heroSearchPlaceholder: "Buscar servicios, avisos y formularios",
-    popularSearchesLabel: "Búsquedas populares",
-    popularSearches: [
-      { label: "Recolección de basura", query: "basura" },
-      { label: "Factura de agua", query: "factura" },
-      { label: "Baches", query: "bache" },
-      { label: "Permisos de construcción", query: "permiso" },
-      { label: "Rutas de nieve", query: "nieve" },
-    ],
+    streetHeading: "¿Ve un problema en su calle?",
+    streetIntro: "Señálelo en la imagen. Verá qué división lo arregla, el formulario que debe enviar y el número al que puede llamar.",
+    streetPictureAlt: "Una maqueta de una calle de Bellwood con un bache, una luz apagada, contenedores de basura sin recoger, agua en la calle, una rama caída y una señal de alto doblada.",
+    streetListLabel: "Elija el problema",
+    streetOther: "¿Es otra cosa? Vea todos los servicios",
+    streetBack: "Volver a toda la calle",
+    streetHandledBy: "A cargo de",
+    streetCallNow: "Llame ahora, a cualquier hora:",
+    streetCallOffice: "Llamar",
+    streetMore: "Más sobre",
     reportHeading: "¿Ve un problema? Avísenos.",
     reportBody:
       "Reporte baches, luces de calle apagadas, recolecciones omitidas, vertidos ilegales y otros problemas que no sean emergencias. La mayoría de las solicitudes son revisadas por la división responsable dentro de un día hábil.",
@@ -213,7 +210,7 @@ export const es: UIStrings = {
     messageRequiredError: "Ingrese un mensaje.",
     errorSummaryHeading: "Hay un problema con su envío",
     submitLabel: "Enviar mensaje",
-    successMessage: "Gracias. Su mensaje ha sido recibido.",
+    successMessage: "Esto es una demostración, así que no se envió nada. En el sitio de una ciudad real, su mensaje ya estaría en manos del departamento.",
     demoNote: "Este es un formulario de demostración. Los envíos no se envían ni se almacenan.",
     requiredMarker: "obligatorio",
   },
@@ -264,13 +261,16 @@ export const es: UIStrings = {
     intro:
       "Bellwood Public Works respeta la privacidad de todas las personas que visitan este sitio web. Esta política explica qué información recopila el departamento en línea, cómo se utiliza y las opciones disponibles para usted.",
     demoNote:
-      "Debido a que este es un sitio de demostración, ninguna información que ingrese aquí se transmite, almacena ni es revisada por nadie. Los formularios no están conectados a un servidor y la búsqueda funciona completamente en su navegador.",
+      "Este es un sitio de demostración. Sus formularios no están conectados a un servidor y la búsqueda funciona completamente en su navegador. La única excepción es el chat, descrito más abajo: lo que escribe allí se envía a un servicio de IA para poder responder.",
     collectHeading: "Información que recopilamos",
     collectBody:
       "El departamento no requiere que usted proporcione información personal para navegar por este sitio web. Cuando envía una solicitud de servicio, una solicitud de permiso o un formulario de contacto, recopilamos únicamente la información necesaria para responder, que generalmente incluye su nombre, dirección, número de teléfono y correo electrónico. Los servidores web registran de forma rutinaria la página solicitada, la fecha y hora, y una dirección de red truncada para fines de seguridad y planificación de capacidad.",
     cookiesHeading: "Cookies y almacenamiento local",
     cookiesBody:
       "Este sitio web no utiliza cookies publicitarias ni rastreo entre sitios. Su selección de idioma y su preferencia de tamaño de texto se guardan en el almacenamiento local de su navegador para que el sitio las recuerde en su próxima visita. Esa información permanece en su dispositivo y nunca se envía al departamento. Borrar los datos de su navegador la elimina.",
+    chatHeading: "El asistente de chat",
+    chatBody:
+      "El chat lo responde un modelo de IA, no el personal de la ciudad, y puede equivocarse. Lo que escribe se envía a Cloudflare, que ejecuta el modelo, y se usa solo para redactar la respuesta. El sitio no guarda copia de la conversación y esta se borra cuando sale de la página. No escriba información personal en el chat.",
     thirdPartyHeading: "Servicios de terceros",
     thirdPartyBody:
       "Algunas páginas enlazan a servicios operados por otras agencias o proveedores, como un procesador de pagos en línea o un portal estatal de registros. Esos servicios tienen sus propias políticas de privacidad, y esta política deja de aplicarse una vez que usted sale de este sitio web. Revise la política de cualquier sitio antes de proporcionar información personal.",

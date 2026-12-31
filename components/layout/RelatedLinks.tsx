@@ -20,7 +20,7 @@ export function RelatedLinks({ links }: RelatedLinksProps) {
 
   return (
     <section aria-labelledby="related-links-heading" className="rounded border border-gov-border p-4">
-      <h2 id="related-links-heading" className="text-xs font-bold uppercase tracking-wide text-gov-slate">
+      <h2 id="related-links-heading" className="text-xs font-bold text-gov-slate">
         {strings.sidebar.relatedLinksHeading}
       </h2>
       <ul className="mt-3 flex flex-col gap-2">

@@ -16,7 +16,7 @@ export function ContactCard({ departmentName, phone, email, hours }: ContactCard
 
   return (
     <section aria-labelledby="contact-card-heading" className="rounded border border-gov-border bg-gov-surface p-4">
-      <h2 id="contact-card-heading" className="text-xs font-bold uppercase tracking-wide text-gov-slate">
+      <h2 id="contact-card-heading" className="text-xs font-bold text-gov-slate">
         {strings.sidebar.contactHeading}
       </h2>
       <p className="mt-2 font-semibold text-gov-navy">{departmentName}</p>

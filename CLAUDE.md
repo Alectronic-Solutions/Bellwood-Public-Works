@@ -17,7 +17,9 @@ It is NOT a real government site and must never be mistaken for one.
 - All pages must carry noindex, nofollow meta tags.
 - No em dashes anywhere in copy or content.
 - No lorem ipsum. Write plausible municipal content.
-- Motion is minimal and always respects prefers-reduced-motion.
+- Motion is minimal and always respects prefers-reduced-motion. Nothing moves by itself. The
+  camera move in the home page street picture answers a click, and phones never load it.
+- No uppercase labels or label lines above headings.
 
 ## Stack
 Next.js 14 App Router, TypeScript, Tailwind CSS, lucide-react.
@@ -70,7 +72,11 @@ per variant. No hardcoded content inside components.
 - /content/notices.ts
 - /content/meetings.ts
 - /content/forms.ts
+- /content/problems.ts (the six problems in the street picture, with their positions)
+- /content/chat.ts (chat wording)
 - /content/en.ts and /content/es.ts for UI strings
+
+The chat reads public/chat-profile.json. Rebuild it after changing phones, hours or services.
 
 ## Working style
 Provide complete file replacements. Never partial edits, snippets, or

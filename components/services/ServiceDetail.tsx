@@ -47,13 +47,13 @@ export function ServiceDetail({ service: rawService }: ServiceDetailProps) {
             documents={relatedForms.map((form) => ({
               href: withBasePath(form.fileUrl),
               title: form.title,
-              meta: `${form.fileType} · ${form.fileSizeLabel}`,
+              meta: `${form.fileType}, ${form.fileSizeLabel}`,
             }))}
           />
         </>
       }
     >
-      <p className="text-sm font-medium uppercase tracking-wide text-gov-slate">{service.category}</p>
+      <p className="text-sm font-medium text-gov-slate">{service.category}</p>
 
       {/* Explicit dimensions rather than fill, so the reserved space is correct before the
           image loads. Static export runs with the optimizer off. */}

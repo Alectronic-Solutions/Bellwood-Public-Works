@@ -185,8 +185,8 @@ export default function ContactPage() {
         )}
 
         <form onSubmit={handleSubmit} noValidate className="mt-4">
-          <fieldset className="rounded border border-gov-border p-4">
-            <legend className="px-1 text-sm font-bold uppercase tracking-wide text-gov-navy">
+          <fieldset className="min-w-0 rounded border border-gov-border p-4">
+            <legend className="px-1 text-sm font-bold text-gov-navy">
               {strings.contactForm.legendYourInfo}
             </legend>
 
@@ -255,7 +255,7 @@ export default function ContactPage() {
                 id="contact-department"
                 value={values.department}
                 onChange={(event) => handleChange("department", event.target.value)}
-                className="rounded border border-gov-control-border bg-white px-3 py-2 text-sm text-gov-slate"
+                className="w-full min-w-0 rounded border border-gov-control-border bg-white px-3 py-2 text-sm text-gov-slate"
               >
                 <option value="">{strings.contactForm.departmentPlaceholder}</option>
                 {localizedDepartments.map((department) => (
@@ -267,8 +267,8 @@ export default function ContactPage() {
             </div>
           </fieldset>
 
-          <fieldset className="mt-6 rounded border border-gov-border p-4">
-            <legend className="px-1 text-sm font-bold uppercase tracking-wide text-gov-navy">
+          <fieldset className="min-w-0 mt-6 rounded border border-gov-border p-4">
+            <legend className="px-1 text-sm font-bold text-gov-navy">
               {strings.contactForm.legendYourMessage}
             </legend>
 

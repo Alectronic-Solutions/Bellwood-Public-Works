@@ -33,13 +33,13 @@ export function SiteFooter() {
             const listId = `footer-links-${columnIndex}`;
             return (
               <div key={column.heading} className="border-b border-white/20 sm:border-b-0">
-                <h2 className="text-sm font-bold uppercase tracking-wide text-white">
+                <h2 className="text-sm font-bold text-white">
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={listId}
                     onClick={() => setOpenColumn(isOpen ? null : columnIndex)}
-                    className="flex min-h-[52px] w-full items-center justify-between text-left uppercase tracking-wide sm:hidden"
+                    className="flex min-h-[52px] w-full items-center justify-between text-left sm:hidden"
                   >
                     {column.heading}
                     <ChevronDown
@@ -66,10 +66,10 @@ export function SiteFooter() {
           })}
 
           <div className="pt-6 sm:pt-0">
-            <h2 className="text-sm font-bold uppercase tracking-wide text-white">{strings.footer.connectHeading}</h2>
+            <h2 className="text-sm font-bold text-white">{strings.footer.connectHeading}</h2>
             <div className="mt-3 flex items-start gap-3">
               <CivicSeal variant="white" className="h-10 w-10 shrink-0" />
-              <address className="min-w-0 not-italic text-sm text-white/80">
+              <address className="min-w-0 break-words not-italic text-sm [overflow-wrap:anywhere] text-white/80">
                 {strings.footer.addressLine1}
                 <br />
                 {strings.footer.addressLine2}
@@ -83,7 +83,7 @@ export function SiteFooter() {
                 <EmailText email={strings.footer.email} />
               </address>
             </div>
-            <h3 className="mt-4 text-xs font-bold uppercase tracking-wide text-white">
+            <h3 className="mt-4 text-xs font-bold text-white">
               {strings.footer.officeHoursHeading}
             </h3>
             <p className="mt-1 text-sm text-white/80">{strings.footer.officeHours}</p>
@@ -142,7 +142,7 @@ export function SiteFooter() {
 
             <a
               href="#main-content"
-              className="inline-flex w-fit items-center gap-2 rounded border border-white/60 px-3 py-2 text-sm text-white/90 hover:bg-white/10 hover:text-white"
+              className="inline-flex w-fit items-center gap-2 rounded border border-white/60 sm:mr-44 px-3 py-2 text-sm text-white/90 hover:bg-white/10 hover:text-white"
             >
               <ArrowUp className="h-4 w-4" aria-hidden="true" />
               {strings.footer.backToTop}

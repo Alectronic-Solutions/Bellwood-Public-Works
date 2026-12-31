@@ -13,6 +13,7 @@ export default function PrivacyPage() {
   const bodySections = [
     { heading: strings.privacy.collectHeading, body: strings.privacy.collectBody },
     { heading: strings.privacy.cookiesHeading, body: strings.privacy.cookiesBody },
+    { heading: strings.privacy.chatHeading, body: strings.privacy.chatBody },
     { heading: strings.privacy.thirdPartyHeading, body: strings.privacy.thirdPartyBody },
     { heading: strings.privacy.retentionHeading, body: strings.privacy.retentionBody },
     { heading: strings.privacy.rightsHeading, body: strings.privacy.rightsBody },

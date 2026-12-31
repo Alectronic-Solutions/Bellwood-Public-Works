@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { PrimaryNav } from "@/components/layout/PrimaryNav";
 import { AlertBanner } from "@/components/layout/AlertBanner";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { ChatLoader } from "@/components/chat/ChatLoader";
 
 const publicSans = localFont({
   src: [
@@ -60,6 +61,7 @@ export default function RootLayout({
             <PrimaryNav />
             {children}
             <SiteFooter />
+            <ChatLoader />
           </TextSizeProvider>
         </LanguageProvider>
       </body>

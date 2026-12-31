@@ -12,7 +12,7 @@ export default function NotFound() {
   return (
     <main id="main-content" tabIndex={-1}>
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <p className="text-sm font-bold uppercase tracking-wide text-gov-alert">404</p>
+        <p className="text-sm font-bold text-gov-alert">404</p>
         <h1 className="mt-2 text-4xl font-bold text-gov-navy">{strings.notFound.heading}</h1>
         <p className="mt-3 max-w-[70ch] text-gov-slate">{strings.notFound.intro}</p>
 

@@ -28,7 +28,7 @@ export function SiteHeader() {
           <Link href="/" className="flex min-w-0 items-center gap-2.5 sm:gap-4" aria-label={strings.header.homeLink}>
             <CivicSeal className="h-11 w-11 shrink-0 sm:h-16 sm:w-16 lg:h-[4.5rem] lg:w-[4.5rem]" />
             <span className="flex min-w-0 flex-col leading-tight">
-              <span className="text-xs font-bold uppercase tracking-[0.14em] text-gov-slate sm:text-sm">
+              <span className="text-xs font-bold text-gov-slate sm:text-sm">
                 {strings.header.agencyName}
               </span>
               <span className="text-base font-bold text-gov-navy min-[400px]:text-lg sm:text-2xl">
@@ -55,7 +55,7 @@ export function SiteHeader() {
             ) : (
               <Menu className="h-6 w-6" aria-hidden="true" />
             )}
-            <span className="text-xs font-bold uppercase tracking-wide" aria-hidden="true">
+            <span className="text-xs font-bold" aria-hidden="true">
               {strings.header.menuButton}
             </span>
           </button>

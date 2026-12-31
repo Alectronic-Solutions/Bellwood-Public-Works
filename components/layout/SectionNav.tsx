@@ -49,7 +49,7 @@ export function SectionNav({ section, currentHref }: SectionNavProps) {
       <div className="hidden lg:block">
         {/* Not a heading: the nav already carries this text as its accessible name, and a
             heading here would sit above the page h1 in the document outline. */}
-        <p className="px-3 text-xs font-bold uppercase tracking-wide text-gov-slate">{heading}</p>
+        <p className="px-3 text-xs font-bold text-gov-slate">{heading}</p>
         <div className="mt-2">{renderList()}</div>
       </div>
 

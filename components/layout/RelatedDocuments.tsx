@@ -26,7 +26,7 @@ export function RelatedDocuments({ documents, showHeading = true, ariaLabelledBy
       className={showHeading ? "rounded-lg border border-gov-border p-4 shadow-card" : undefined}
     >
       {showHeading && (
-        <h2 id="related-documents-heading" className="text-xs font-bold uppercase tracking-wide text-gov-slate">
+        <h2 id="related-documents-heading" className="text-xs font-bold text-gov-slate">
           {strings.sidebar.relatedDocumentsHeading}
         </h2>
       )}

@@ -77,7 +77,7 @@ function SearchResults() {
         <ul className="mt-4 flex flex-col gap-4">
           {results.map((result) => (
             <li key={`${result.kind}-${result.href}-${result.title}`} className="border-b border-gov-border pb-4">
-              <p className="text-xs font-semibold uppercase tracking-wide text-gov-slate">
+              <p className="text-xs font-semibold text-gov-slate">
                 {kindLabel(result.kind, strings)}
               </p>
               <Link

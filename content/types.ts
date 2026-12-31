@@ -60,6 +60,30 @@ export interface Meeting {
   };
 }
 
+/** One thing you can point to in the street picture on the home page. */
+export interface Problem {
+  id: string;
+  label: string;
+  heading: string;
+  who: string;
+  body: string;
+  formId?: string;
+  /** Set when calling is the right first step. Shown before the division's own number. */
+  urgentPhone?: string;
+  serviceSlug: string;
+  /** On wide screens the label hangs below its spot, to stay clear of a neighbor. */
+  labelBelow?: boolean;
+  /** Position in the wide and the phone picture, in percent. */
+  wide: { x: number; y: number };
+  phone: { x: number; y: number };
+  es: {
+    label: string;
+    heading: string;
+    who: string;
+    body: string;
+  };
+}
+
 export interface FormDoc {
   id: string;
   title: string;
@@ -183,8 +207,6 @@ export interface UIStrings {
     languageAssistance: string;
   };
   alert: {
-    pauseScrolling: string;
-    resumeScrolling: string;
     urgentLabel: string;
     archivedLabel: string;
   };
@@ -217,11 +239,16 @@ export interface UIStrings {
     contactCtaHeading: string;
     contactCtaIntro: string;
     reportIssueCta: string;
-    heroEyebrow: string;
-    heroSearchLabel: string;
-    heroSearchPlaceholder: string;
-    popularSearchesLabel: string;
-    popularSearches: { label: string; query: string }[];
+    streetHeading: string;
+    streetIntro: string;
+    streetPictureAlt: string;
+    streetListLabel: string;
+    streetOther: string;
+    streetBack: string;
+    streetHandledBy: string;
+    streetCallNow: string;
+    streetCallOffice: string;
+    streetMore: string;
     reportHeading: string;
     reportBody: string;
     emergencyNote: string;
@@ -350,6 +377,8 @@ export interface UIStrings {
     collectBody: string;
     cookiesHeading: string;
     cookiesBody: string;
+    chatHeading: string;
+    chatBody: string;
     thirdPartyHeading: string;
     thirdPartyBody: string;
     retentionHeading: string;

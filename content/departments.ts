@@ -3,7 +3,7 @@ import type { Department } from "./types";
 export const departments: Department[] = [
   {
     name: "Water and Sewer Division",
-    phone: "(555) 011-2200",
+    phone: "(555) 555-0100",
     email: "waterservices@bellwoodpublicworks.example",
     hours: "Monday through Friday, 8:00 AM to 4:30 PM",
     es: {
@@ -13,7 +13,7 @@ export const departments: Department[] = [
   },
   {
     name: "Streets Division",
-    phone: "(555) 011-2210",
+    phone: "(555) 555-0110",
     email: "streets@bellwoodpublicworks.example",
     hours: "Monday through Friday, 7:00 AM to 3:30 PM",
     es: {
@@ -23,7 +23,7 @@ export const departments: Department[] = [
   },
   {
     name: "Building Permits and Inspections",
-    phone: "(555) 011-2220",
+    phone: "(555) 555-0120",
     email: "permits@bellwoodpublicworks.example",
     hours: "Monday through Friday, 8:00 AM to 4:30 PM",
     es: {
@@ -33,7 +33,7 @@ export const departments: Department[] = [
   },
   {
     name: "Sanitation Division",
-    phone: "(555) 011-2230",
+    phone: "(555) 555-0130",
     email: "sanitation@bellwoodpublicworks.example",
     hours: "Monday through Friday, 7:00 AM to 3:30 PM",
     es: {
@@ -43,7 +43,7 @@ export const departments: Department[] = [
   },
   {
     name: "Parks and Recreation",
-    phone: "(555) 011-2240",
+    phone: "(555) 555-0140",
     email: "parks@bellwoodpublicworks.example",
     hours: "Monday through Friday, 8:00 AM to 4:30 PM",
     es: {
@@ -53,7 +53,7 @@ export const departments: Department[] = [
   },
   {
     name: "Stormwater Division",
-    phone: "(555) 011-2260",
+    phone: "(555) 555-0160",
     email: "stormwater@bellwoodpublicworks.example",
     hours: "Monday through Friday, 8:00 AM to 4:30 PM",
     es: {
@@ -63,7 +63,7 @@ export const departments: Department[] = [
   },
   {
     name: "City Clerk's Office",
-    phone: "(555) 011-2200",
+    phone: "(555) 555-0100",
     email: "info@bellwoodpublicworks.example",
     hours: "Monday through Friday, 8:00 AM to 4:30 PM",
     es: {

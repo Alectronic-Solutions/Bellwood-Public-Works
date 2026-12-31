@@ -42,9 +42,9 @@ export const en: UIStrings = {
     officeHours: "Monday through Friday, 8:00 AM to 4:30 PM. Closed on observed city holidays.",
     addressLine1: "100 Municipal Way",
     addressLine2: "Bellwood, ST 55501",
-    phone: "(555) 011-2200",
-    tty: "TTY: (555) 011-2299",
-    phone2: "Non-emergency after hours: (555) 011-2911",
+    phone: "(555) 555-0100",
+    tty: "TTY: (555) 555-0199",
+    phone2: "Non-emergency after hours: (555) 555-0191",
     email: "info@bellwoodpublicworks.example",
     accessibilityStatement: "Accessibility Statement",
     nonDiscrimination:
@@ -61,11 +61,9 @@ export const en: UIStrings = {
     backToTop: "Back to top",
     navLabel: "Footer",
     languageAssistance:
-      "Language assistance: interpretation and translation services are available at no cost. Call (555) 011-2200 or ask at any Public Works service counter.",
+      "Language assistance: interpretation and translation services are available at no cost. Call (555) 555-0100 or ask at any Public Works service counter.",
   },
   alert: {
-    pauseScrolling: "Pause scrolling notices",
-    resumeScrolling: "Resume scrolling notices",
     urgentLabel: "Urgent notice",
     archivedLabel: "Archived",
   },
@@ -100,17 +98,16 @@ export const en: UIStrings = {
     contactCtaIntro:
       "Reach the Public Works office directly, or submit a service request for a pothole, streetlight outage, or other issue.",
     reportIssueCta: "Report a problem",
-    heroEyebrow: "City of Bellwood",
-    heroSearchLabel: "How can we help you today?",
-    heroSearchPlaceholder: "Search services, notices, and forms",
-    popularSearchesLabel: "Popular searches",
-    popularSearches: [
-      { label: "Trash pickup", query: "trash" },
-      { label: "Water bill", query: "billing" },
-      { label: "Potholes", query: "pothole" },
-      { label: "Building permits", query: "permit" },
-      { label: "Snow routes", query: "snow" },
-    ],
+    streetHeading: "See a problem on your street?",
+    streetIntro: "Point to it in the picture. You get the division that fixes it, the form to send and the number to call.",
+    streetPictureAlt: "A model of a Bellwood street with a pothole, a street light that is out, trash carts that were not collected, water in the road, a fallen tree limb and a bent stop sign.",
+    streetListLabel: "Choose the problem",
+    streetOther: "Something else? See all services",
+    streetBack: "Back to the whole street",
+    streetHandledBy: "Handled by",
+    streetCallNow: "Call now, any hour:",
+    streetCallOffice: "Call",
+    streetMore: "About",
     reportHeading: "See a problem? Let us know.",
     reportBody:
       "Report potholes, streetlight outages, missed collections, illegal dumping, and other non-emergency issues. Most requests are reviewed by the responsible division within one business day.",
@@ -211,7 +208,7 @@ export const en: UIStrings = {
     messageRequiredError: "Enter a message.",
     errorSummaryHeading: "There is a problem with your submission",
     submitLabel: "Send message",
-    successMessage: "Thank you. Your message has been received.",
+    successMessage: "This is a demonstration, so nothing was sent. On a real city site your message would now be with the department.",
     demoNote: "This is a demonstration form. Submissions are not sent or stored.",
     requiredMarker: "required",
   },
@@ -262,13 +259,16 @@ export const en: UIStrings = {
     intro:
       "Bellwood Public Works respects the privacy of everyone who visits this website. This policy explains what information the department collects online, how it is used, and the choices available to you.",
     demoNote:
-      "Because this is a demonstration site, no information you enter here is transmitted, stored, or reviewed by anyone. Forms are not connected to a server and search runs entirely in your browser.",
+      "This is a demonstration site. The forms on it are not connected to a server, and the site search runs entirely in your browser. The one exception is the chat, described below: what you type there is sent to an AI service so it can answer.",
     collectHeading: "Information we collect",
     collectBody:
       "The department does not require you to provide personal information to browse this website. When you submit a service request, a permit application, or a contact form, we collect only the information needed to respond, which typically includes your name, address, telephone number, and email address. Web servers routinely log the page requested, the date and time, and a truncated network address for security and capacity planning.",
     cookiesHeading: "Cookies and local storage",
     cookiesBody:
       "This website does not use advertising cookies or cross-site tracking. Your language selection and text size preference are saved in your browser's local storage so the site remembers them on your next visit. That information stays on your device and is never sent to the department. Clearing your browser data removes it.",
+    chatHeading: "The chat assistant",
+    chatBody:
+      "The chat is answered by an AI model, not by city staff, and it can be wrong. The words you type are sent to Cloudflare, which runs the model, and are used only to write the reply. The site keeps no copy of the conversation, and it clears when you leave the page. Do not type personal information into it.",
     thirdPartyHeading: "Third party services",
     thirdPartyBody:
       "Some pages link to services operated by other agencies or vendors, such as an online payment processor or a state records portal. Those services have their own privacy policies, and this policy does not apply once you leave this website. Review the policy of any site before providing personal information.",

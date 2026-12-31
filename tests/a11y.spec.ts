@@ -103,62 +103,68 @@ test("urgent alert is fully readable with reduced motion", async ({ page }) => {
   expect(results.violations, `\n${describeViolations(results)}`).toEqual([]);
 });
 
-test("scrolling alert shows one copy of each notice and never starts clipped", async ({ page }) => {
+test("urgent notices hold still and appear once each", async ({ page }) => {
+  // The banner used to scroll. The accessibility statement says nothing on the site moves
+  // by itself, so the notices must sit still even when motion is allowed.
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
 
   const alert = page.getByRole("region", { name: /urgent notice|aviso urgente/i });
   await expect(alert).toBeVisible();
 
-  // An earlier version tiled the list to fill the bar, which showed several copies at
-  // once with the leading one cut in half. Each notice must appear exactly once.
-  const links = await alert.evaluate((node) => {
-    const anchors = Array.from(node.querySelectorAll("a"));
-    return {
-      total: anchors.length,
-      tabbable: anchors.filter((a) => a.tabIndex >= 0).length,
-      unique: new Set(anchors.map((a) => a.getAttribute("href"))).size,
-    };
-  });
-  expect(links.total, "each notice should be rendered once").toBe(links.unique);
-  expect(links.tabbable, "every rendered notice must be reachable").toBe(links.total);
+  const places = () =>
+    alert.evaluate((node) =>
+      Array.from(node.querySelectorAll("a")).map((a) => {
+        const box = a.getBoundingClientRect();
+        return { href: a.getAttribute("href"), x: Math.round(box.x), right: Math.round(box.right), tabbable: a.tabIndex >= 0 };
+      }),
+    );
+  const before = await places();
+  await page.waitForTimeout(700);
+  expect(await places(), "an urgent notice moved").toEqual(before);
 
-  // The track has to be able to leave the viewport on both sides, or the notice either
-  // starts already clipped or never scrolls clear of the edge.
-  const travel = await alert.evaluate((node) => {
-    const viewport = node.querySelector(".marquee-viewport") as HTMLElement | null;
-    const track = node.querySelector(".marquee-track") as HTMLElement | null;
-    if (!viewport || !track) return null;
-    const span = getComputedStyle(track).getPropertyValue("--marquee-span").trim();
-    return { span, viewport: viewport.clientWidth };
-  });
-  expect(travel, "marquee elements are missing").not.toBeNull();
-  // The keyframe travels by the viewport's width, published in pixels by AlertBanner.
-  // A percentage here would resolve against the track and start a short notice inside
-  // the bar rather than off its right edge.
-  expect(travel!.span, "marquee span should be a pixel value").toMatch(/px$/);
-  expect(parseFloat(travel!.span)).toBeCloseTo(travel!.viewport, 0);
+  expect(new Set(before.map((link) => link.href)).size, "each notice should be rendered once").toBe(before.length);
+  const width = await page.evaluate(() => window.innerWidth);
+  for (const link of before) {
+    expect(link.tabbable).toBe(true);
+    expect(link.x).toBeGreaterThanOrEqual(0);
+    expect(link.right).toBeLessThanOrEqual(width);
+  }
 });
 
-test("scrolling alert can be paused", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
+test("the street picture answers every problem and returns focus", async ({ page }) => {
   await page.goto("/");
+  const list = page.locator(".street-list");
+  const count = await list.getByRole("button").count();
+  expect(count).toBeGreaterThanOrEqual(6);
 
-  // WCAG 2.2.2: movement lasting over five seconds needs a way to stop it. The button
-  // is located by aria-pressed rather than by name, because its accessible name flips
-  // to "Resume scrolling" once it is toggled.
-  const pause = page.locator("button[aria-pressed]");
-  await expect(pause).toBeVisible();
-  await expect(pause).toHaveAccessibleName(/pause scrolling|pausar avisos/i);
-  await pause.click();
-  await expect(pause).toHaveAttribute("aria-pressed", "true");
-  await expect(pause).toHaveAccessibleName(/resume scrolling|reanudar avisos/i);
+  for (let index = 0; index < count; index += 1) {
+    const button = list.getByRole("button").nth(index);
+    await button.focus();
+    await page.keyboard.press("Enter");
 
-  const track = page.locator(".marquee-track");
-  const before = await track.evaluate((n) => n.getBoundingClientRect().x);
-  await page.waitForTimeout(700);
-  const after = await track.evaluate((n) => n.getBoundingClientRect().x);
-  expect(Math.round(before), "track kept moving after pause").toBe(Math.round(after));
+    // The button is replaced by the answer, so focus has to land on the answer's heading.
+    const heading = page.locator("#street-answer-heading");
+    await expect(heading).toBeFocused();
+    await expect(page.locator(".street-answer a[href^='tel:']").first()).toBeVisible();
+
+    if (index === 0) {
+      const results = await analyze(page);
+      expect(results.violations, `\n${describeViolations(results)}`).toEqual([]);
+    }
+    // Escape and the button both go back, to the button that was used.
+    if (index % 2 === 0) await page.keyboard.press("Escape");
+    else await page.locator(".street-back").click();
+    await expect(button).toBeFocused();
+  }
+});
+
+test("the street picture is still when motion is reduced", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.locator(".street-list").getByRole("button").first().click();
+  await expect(page.locator(".street-close")).toBeVisible();
+  await expect(page.locator(".street-flight")).toHaveAttribute("data-on", "false");
 });
 
 test("mobile menu takes focus on open and returns it on Escape", async ({ page }) => {
