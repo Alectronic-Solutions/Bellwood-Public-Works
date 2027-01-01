@@ -134,6 +134,11 @@ export function expandDateTokens(text: string, language: Language): string {
   });
 }
 
+/** The months named in a project timeline, shifted and in order, for drawing it as a bar. */
+export function timelineMonths(text: string): string[] {
+  return Array.from(text.matchAll(DATE_TOKEN), (match) => shiftIso(match[2]));
+}
+
 // ---------------------------------------------------------------------------------
 // Observed city holidays
 // ---------------------------------------------------------------------------------

@@ -17,8 +17,14 @@ It is NOT a real government site and must never be mistaken for one.
 - All pages must carry noindex, nofollow meta tags.
 - No em dashes anywhere in copy or content.
 - No lorem ipsum. Write plausible municipal content.
-- Motion is minimal and always respects prefers-reduced-motion. Nothing moves by itself. The
-  camera move in the home page street picture answers a click, and phones never load it.
+- Motion is quiet and always respects prefers-reduced-motion (Alec asked for movement on 2026-12-31,
+  so this replaces the older "nothing moves by itself" rule). In the street picture, drops land in the
+  standing water and the leaves stir: `components/living/` redraws the photograph on a canvas,
+  starting a few seconds after load, only on screen, until "Pause motion" (`StillButton`). The camera
+  move still answers a click, and phones never load it. Section rules, photos and project bars move
+  only with the scroll, in CSS alone. Never hide text and fade it in.
+- No boxes around lists. Services are a photo and a name, projects are bars on one shared calendar
+  (`ProjectBars.tsx`, drawn from the `{month:...}` tokens in each timeline).
 - No uppercase labels or label lines above headings.
 
 ## Stack

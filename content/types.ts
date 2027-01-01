@@ -242,6 +242,9 @@ export interface UIStrings {
     projectsIntro: string;
     projectStatusLabel: string;
     projectBudgetLabel: string;
+    pauseMotion: string;
+    playMotion: string;
+    todayLabel: string;
     projectTimelineLabel: string;
     popularFormsHeading: string;
     viewAllForms: string;

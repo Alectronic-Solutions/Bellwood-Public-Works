@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, FileText, Phone } from "lucide-react";
-import { problems } from "@/content/problems";
+import { LivingPhoto } from "@/components/living/LivingPhoto";
+import { StillButton } from "@/components/living/StillButton";
+import { phonePools, problems, widePools } from "@/content/problems";
 import { services } from "@/content/services";
 import { forms } from "@/content/forms";
 import { useLanguage, localize } from "@/lib/i18n";
@@ -16,7 +18,8 @@ const digits = (phone: string) => phone.replace(/[^0-9+]/g, "");
  * The home page opens on a picture of a Bellwood street. Each problem in it is a button.
  * Choosing one moves the camera to it and shows who fixes it, the form and the number.
  *
- * Nothing moves until a person chooses something, the move lasts about one second, and
+ * A few seconds after the page loads, drops land in the standing water and the leaves stir
+ * (components/living), until "Pause motion". The camera waits for a choice. The move lasts about one second, and
  * the answer is on the page at once, without waiting for the pictures. The camera move is
  * only for wide screens with motion allowed: the street picture itself zooms, then a sharp
  * close picture of the same spot fades in over it. Phones, and anyone who asks for reduced
@@ -150,6 +153,7 @@ export function HomeHero() {
             <img src={picture(`${selected}-close`)} alt="" width={1680} height={1024} className="street-picture street-close" />
           </picture>
         ) : null}
+        {selected === null ? <LivingPhoto wide={widePools} phone={phonePools} /> : null}
         {/* Below the wide layout, the picture carries numbers that match the buttons and can
             be tapped. The buttons are the same control for the keyboard and screen readers. */}
         {selected === null
@@ -172,6 +176,7 @@ export function HomeHero() {
               </span>
             ))
           : null}
+        {selected === null ? <StillButton /> : null}
       </div>
 
       <div className="street-list" hidden={selected !== null}>

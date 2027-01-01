@@ -19,7 +19,7 @@ interface PageHeaderProps {
 export function PageHeader({ imageSrc }: PageHeaderProps) {
   return (
     <div
-      className="relative hidden h-44 w-full overflow-hidden border-b border-gov-border sm:block lg:h-52"
+      className="page-photo relative hidden h-44 w-full overflow-hidden border-b border-gov-border sm:block lg:h-52"
       aria-hidden="true"
     >
       <Image src={withBasePath(imageSrc)} alt="" fill priority sizes="100vw" className="object-cover object-center" />

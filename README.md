@@ -59,12 +59,14 @@ it, the form and the number to call. It is one very large picture, made with an 
 this demonstration, cut into a wide view and six close views (AVIF). The camera move is a CSS zoom
 of the wide view with the close one fading in over it, so there is no 3D library and no frame
 sequence. It is only for wide screens with motion allowed, lasts about a second, and only ever
-answers a choice the visitor made. Positions, zooms and answers live in
+answers a choice the visitor made. Between choices, drops land in the standing water and the leaves
+stir: [`components/living`](components/living) redraws the photo on a WebGL canvas, with a pause button,
+and never under reduced motion. Positions, zooms and answers live in
 [`content/problems.ts`](content/problems.ts).
 
 **Photos.** The page header and service photos come from Pexels (free license, no credit needed):
 21175606, 37500467, 32102996, 1370294, 17133575, 8205064, 20323932, 35030442 and 6169648. Lettering
-that named a real town or company is cropped out or blurred.
+that named a real town or company is cropped out or painted over.
 
 **The chat.** An AI assistant answers in English or Spanish from
 [`public/chat-profile.json`](public/chat-profile.json), which is built from these pages. Rebuild

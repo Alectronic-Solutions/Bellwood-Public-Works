@@ -87,19 +87,19 @@ export default function NoticesPage() {
         <>
           <ul className="mt-4 flex flex-col gap-3 sm:hidden">
             {filtered.map((notice) => (
-              <li key={notice.id} className="border border-gov-border p-4">
+              <li key={notice.id} className="border-t border-gov-border pt-4">
                 <Link href={`/notices/${notice.id}`} className="font-medium link-body">
                   {notice.title}
                 </Link>
                 <p className="mt-1 text-gov-slate">{expandDateTokens(notice.body, language)}</p>
                 <p className="mt-2 text-sm text-gov-slate">{formatDate(notice.date, language)}</p>
                 {notice.urgent && notice.active && (
-                  <span className="mt-2 inline-block rounded bg-gov-alert px-2 py-0.5 text-sm font-semibold text-white">
+                  <span className="mt-2 inline-block whitespace-nowrap bg-gov-alert px-2 py-0.5 text-sm font-semibold text-white">
                     {strings.alert.urgentLabel}
                   </span>
                 )}
                 {!notice.active && (
-                  <span className="mt-2 inline-block rounded border border-gov-border px-2 py-0.5 text-sm font-medium text-gov-slate">
+                  <span className="mt-2 inline-block text-sm text-gov-slate">
                     {strings.alert.archivedLabel}
                   </span>
                 )}
@@ -137,12 +137,12 @@ export default function NoticesPage() {
                     </td>
                     <td className="px-3 py-2 text-gov-slate">
                       {notice.urgent && notice.active && (
-                        <span className="rounded bg-gov-alert px-2 py-0.5 text-sm font-semibold text-white">
+                        <span className="whitespace-nowrap bg-gov-alert px-2 py-0.5 text-sm font-semibold text-white">
                           {strings.alert.urgentLabel}
                         </span>
                       )}
                       {!notice.active && (
-                        <span className="rounded border border-gov-border px-2 py-0.5 text-sm font-medium text-gov-slate">
+                        <span className="text-sm text-gov-slate">
                           {strings.alert.archivedLabel}
                         </span>
                       )}

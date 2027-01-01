@@ -19,8 +19,8 @@ export function RelatedLinks({ links }: RelatedLinksProps) {
   if (links.length === 0) return null;
 
   return (
-    <section aria-labelledby="related-links-heading" className="rounded border border-gov-border p-4">
-      <h2 id="related-links-heading" className="text-xs font-bold text-gov-slate">
+    <section aria-labelledby="related-links-heading" className="border-t border-gov-border pt-5">
+      <h2 id="related-links-heading" className="font-bold text-gov-navy">
         {strings.sidebar.relatedLinksHeading}
       </h2>
       <ul className="mt-3 flex flex-col gap-2">

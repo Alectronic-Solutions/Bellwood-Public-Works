@@ -28,7 +28,7 @@ export default function NotFound() {
           <li>
             <Link
               href="/"
-              className="flex min-h-[44px] items-center rounded-lg border border-gov-border bg-gov-surface px-5 py-4 font-medium text-gov-navy shadow-card hover:border-gov-blue"
+              className="flex min-h-[44px] items-center border-t border-gov-border py-4 font-medium text-gov-navy shadow-card hover:border-gov-blue"
             >
               {strings.nav.home}
             </Link>
@@ -37,7 +37,7 @@ export default function NotFound() {
             <li key={section.id}>
               <Link
                 href={section.href}
-                className="flex min-h-[44px] items-center rounded-lg border border-gov-border bg-gov-surface px-5 py-4 font-medium text-gov-navy shadow-card hover:border-gov-blue"
+                className="flex min-h-[44px] items-center border-t border-gov-border py-4 font-medium text-gov-navy shadow-card hover:border-gov-blue"
               >
                 {language === "es" ? section.labelEs : section.label}
               </Link>
@@ -46,7 +46,7 @@ export default function NotFound() {
           <li>
             <Link
               href="/site-map"
-              className="flex min-h-[44px] items-center rounded-lg border border-gov-border bg-gov-surface px-5 py-4 font-medium text-gov-navy shadow-card hover:border-gov-blue"
+              className="flex min-h-[44px] items-center border-t border-gov-border py-4 font-medium text-gov-navy shadow-card hover:border-gov-blue"
             >
               {strings.siteMap.heading}
             </Link>

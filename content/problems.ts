@@ -1,3 +1,4 @@
+import type { Pool } from "@/components/living/living";
 import type { Problem } from "./types";
 
 // Six things people report on a street, in the order the buttons appear under the picture
@@ -116,4 +117,17 @@ export const problems: Problem[] = [
       body: "Indique la dirección más cercana y qué impide el paso: una grieta, un borde levantado o un pedazo que falta. Avísenos si una silla de ruedas no puede pasar.",
     },
   },
+];
+
+/** Where water stands in each picture, for the drops (see components/living/living.ts). */
+export const widePools: readonly Pool[] = [
+  [0.405, 0.889, 0.062, 0.052],
+  [0.9, 0.965, 0.14, 0.1],
+  [0.728, 0.671, 0.06, 0.026],
+  [0.262, 0.682, 0.09, 0.024],
+];
+export const phonePools: readonly Pool[] = [
+  [0.516, 0.9, 0.078, 0.052],
+  [0.29, 0.672, 0.14, 0.03],
+  [0.925, 0.662, 0.05, 0.018],
 ];

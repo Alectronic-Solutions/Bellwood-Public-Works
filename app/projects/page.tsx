@@ -4,17 +4,10 @@ import { useMemo, useState } from "react";
 import { useLanguage } from "@/lib/i18n";
 import { expandDateTokens } from "@/lib/dates";
 import { InteriorLayout } from "@/components/layout/InteriorLayout";
+import { BarYears, ProjectBar, barRange } from "@/components/layout/ProjectBars";
 import { RelatedLinks } from "@/components/layout/RelatedLinks";
 import { sections } from "@/content/sections";
 import { projects } from "@/content/projects";
-
-// White text sits on each of these, and all four clear 4.5:1 against white.
-const statusStyles: Record<string, string> = {
-  Planning: "bg-gov-slate",
-  Design: "bg-gov-slate",
-  "In Construction": "bg-gov-blue",
-  Completed: "bg-gov-success",
-};
 
 export default function ProjectsPage() {
   const { strings, language } = useLanguage();
@@ -38,6 +31,9 @@ export default function ProjectsPage() {
     () => (status === "all" ? localized : localized.filter((project) => project.statusKey === status)),
     [localized, status],
   );
+
+  // One calendar for every project, whatever is filtered, so the bars never jump.
+  const range = useMemo(() => barRange(projects.map((project) => project.timeline)), []);
 
   return (
     <InteriorLayout
@@ -83,35 +79,37 @@ export default function ProjectsPage() {
       {filtered.length === 0 ? (
         <p className="mt-4 text-gov-slate">{strings.projects.empty}</p>
       ) : (
-        <ul className="mt-4 flex flex-col gap-4">
-          {filtered.map((project) => (
-            <li key={project.id} className="rounded-lg border border-gov-border bg-gov-surface p-4 shadow-card">
-              <span
-                className={`inline-block rounded px-2 py-0.5 text-xs font-semibold text-white ${
-                  statusStyles[project.statusKey] ?? "bg-gov-slate"
-                }`}
-              >
-                {project.status}
-              </span>
-              <h2 className="mt-2 text-lg font-semibold text-gov-navy">{project.name}</h2>
-              <p className="mt-1 text-sm text-gov-slate">{project.description}</p>
-              <dl className="mt-3 grid gap-1 text-sm sm:grid-cols-3">
+        <div className="bars mt-6">
+          <BarYears range={range} />
+          <ul>
+            {filtered.map((project) => (
+              <li key={project.id} className="bar-row">
                 <div>
-                  <dt className="font-medium text-gov-navy">{strings.projects.divisionLabel}</dt>
-                  <dd className="text-gov-slate">{project.division}</dd>
+                  <h2 className="text-xl font-bold leading-snug text-gov-navy">{project.name}</h2>
+                  <p className="mt-1 font-bold text-gov-slate">{project.status}</p>
                 </div>
-                <div>
-                  <dt className="font-medium text-gov-navy">{strings.projects.budgetLabel}</dt>
-                  <dd className="text-gov-slate">{project.budget}</dd>
+                <div className="bar-track">
+                  <ProjectBar timeline={project.timeline} range={range} done={project.statusKey === "Completed"} />
+                  <p className="text-gov-slate">{project.description}</p>
+                  <dl className="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[1fr_1fr_1.6fr]">
+                    <div>
+                      <dt className="font-bold text-gov-navy">{strings.projects.divisionLabel}</dt>
+                      <dd className="text-gov-slate">{project.division}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-bold text-gov-navy">{strings.projects.budgetLabel}</dt>
+                      <dd className="text-gov-slate">{project.budget}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-bold text-gov-navy">{strings.projects.timelineLabel}</dt>
+                      <dd className="text-gov-slate">{expandDateTokens(project.timeline, language)}</dd>
+                    </div>
+                  </dl>
                 </div>
-                <div>
-                  <dt className="font-medium text-gov-navy">{strings.projects.timelineLabel}</dt>
-                  <dd className="text-gov-slate">{expandDateTokens(project.timeline, language)}</dd>
-                </div>
-              </dl>
-            </li>
-          ))}
-        </ul>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </InteriorLayout>
   );

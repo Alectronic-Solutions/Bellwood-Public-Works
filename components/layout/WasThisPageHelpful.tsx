@@ -10,7 +10,7 @@ export function WasThisPageHelpful() {
   return (
     <section
       aria-labelledby="page-helpful-heading"
-      className="mt-8 rounded border border-gov-border bg-gov-surface p-4"
+      className="mt-10 border-t border-gov-border pt-5"
     >
       <h2 id="page-helpful-heading" className="font-medium text-gov-navy">
         {strings.pageHelpful.question}
