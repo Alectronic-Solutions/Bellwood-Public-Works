@@ -79,10 +79,11 @@ export function SiteFooter() {
                 {strings.footer.tty}
                 <br />
                 {strings.footer.phone2}
-                <br />
-                <EmailText email={strings.footer.email} />
               </address>
             </div>
+            <p className="mt-2 break-words text-sm text-white/80">
+              <EmailText email={strings.footer.email} />
+            </p>
             <h3 className="mt-4 text-xs font-bold text-white">
               {strings.footer.officeHoursHeading}
             </h3>
