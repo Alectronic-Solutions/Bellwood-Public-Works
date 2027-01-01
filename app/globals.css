@@ -512,7 +512,7 @@ canvas[data-living]:not([data-on]) {
   position: absolute;
   inset: auto 0 0;
   height: 2px;
-  background-color: var(--gov-navy);
+  background: var(--rule-firm);
   transform-origin: left;
 }
 
@@ -864,5 +864,35 @@ canvas[data-living]:not([data-on]) {
   .section-rule::after {
     forced-color-adjust: none;
     background: CanvasText;
+  }
+}
+
+/* Soft rules: even and quiet, easing out over the last stretch at each end. Controls keep a full border. */
+:root {
+  --rule-soft: linear-gradient(90deg, transparent, var(--gov-border) 6%, var(--gov-border) 94%, transparent);
+  --rule-firm: linear-gradient(90deg, var(--gov-blue), var(--gov-border) 60%, transparent);
+}
+:is(.border-t, .border-b, .border-y).border-gov-border:not(a, button, input, select, textarea, .border),
+.divide-gov-border > * + *,
+main :is(ul, a).border-gov-control-border:is(.border-t, .border-b),
+.division,
+.street,
+.page-photo {
+  border-image: var(--rule-soft) 1;
+}
+:is(.border-t-2, .border-b-2).border-gov-navy,
+.street-answer,
+.filter-tabs {
+  border-image: var(--rule-firm) 1;
+}
+footer :is(.border-t, .border-b):is([class*="border-white/20"]) {
+  border-image: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.24) 6%, rgb(255 255 255 / 0.24) 94%, transparent) 1;
+}
+.overflow-x-auto.border {
+  border-color: transparent transparent var(--gov-border);
+}
+@media (forced-colors: active) {
+  :is(ul, li, div, section, header, footer, a, h2, p) {
+    border-image: none !important;
   }
 }

@@ -112,9 +112,9 @@ export default function FormsPage() {
 
       {filtered.length > 0 ? (
         <>
-          <ul className="mt-4 flex flex-col gap-3 sm:hidden">
+          <ul className="mt-4 sm:hidden">
             {filtered.map((form) => (
-              <li key={form.id} className="border border-gov-border p-4">
+              <li key={form.id} className="border-t border-gov-border py-5">
                 <a href={withBasePath(form.fileUrl)} className="font-medium link-body">
                   {form.title}
                 </a>
@@ -172,7 +172,7 @@ export default function FormsPage() {
                       <p className="mt-1 text-gov-slate">{form.description}</p>
                     </td>
                     <td className="px-3 py-2 text-gov-slate">{form.category}</td>
-                    <td className="px-3 py-2 text-gov-slate">
+                    <td className="whitespace-nowrap px-3 py-2 text-gov-slate">
                       {form.fileType}, {form.fileSizeLabel}
                     </td>
                     <td className="whitespace-nowrap px-3 py-2 text-gov-slate">

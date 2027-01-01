@@ -50,7 +50,7 @@ export const es: UIStrings = {
     officeHoursHeading: "Horario de Oficina",
     officeHours: "Lunes a viernes, de 8:00 AM a 4:30 PM. Cerrado los días feriados observados por la ciudad.",
     addressLine1: "100 Municipal Way",
-    addressLine2: "Bellwood, ST 55501",
+    addressLine2: "Bellwood",
     phone: "(555) 555-0100",
     tty: "TTY: (555) 555-0199",
     phone2: "Línea no urgente fuera de horario: (555) 555-0191",

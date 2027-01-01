@@ -30,6 +30,8 @@ It is NOT a real government site and must never be mistaken for one.
   phones). `ServiceLinks` (photo and name, from 640 pixel copies in `public/images/thumbs`) and `FilterTabs` (every filter in view) are shared.
 - No boxes around lists. Services are a photo and a name, projects are bars on one shared calendar
   (`ProjectBars.tsx`, drawn from the `{month:...}` tokens in each timeline).
+- Divider lines ease out at both ends (`--rule-soft`, `--rule-firm` at the end of `globals.css`; Alec asked
+  on 2027-01-01). Buttons and form fields keep a full border. The address names no state or ZIP code.
 - No uppercase labels or label lines above headings.
 
 ## Stack
