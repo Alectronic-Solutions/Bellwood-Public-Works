@@ -206,6 +206,7 @@ export const es: UIStrings = {
     fileSizeLabel: "Tamaño del archivo",
   },
   contactForm: {
+    heading: "Envíe un mensaje",
     legendYourInfo: "Su información",
     legendYourMessage: "Su mensaje",
     nameLabel: "Nombre completo",

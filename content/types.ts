@@ -345,6 +345,7 @@ export interface UIStrings {
     fileSizeLabel: string;
   };
   contactForm: {
+    heading: string;
     legendYourInfo: string;
     legendYourMessage: string;
     nameLabel: string;

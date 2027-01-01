@@ -124,13 +124,13 @@ export default function DepartmentsPage() {
 
               <h3 className="mt-5 text-base font-bold text-gov-navy">{strings.departments.staffHeading}</h3>
               {members.length > 0 ? (
-                <ul className="mt-1 flex flex-col gap-1 text-base text-gov-slate">
+                <ul className="mt-1 flex flex-col gap-3 text-base text-gov-slate">
                   {members.map((member) => (
                     <li key={member.id}>
                       <span className="font-medium text-gov-navy">{member.name}</span>, {member.title}{" "}
                       <a
                         href={`mailto:${member.email}`}
-                        className="text-gov-blue underline underline-offset-2 hover:text-gov-navy"
+                        className="block w-fit text-gov-blue underline underline-offset-2 hover:text-gov-navy"
                       >
                         <EmailText email={member.email} />
                       </a>

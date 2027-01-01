@@ -896,3 +896,23 @@ footer :is(.border-t, .border-b):is([class*="border-white/20"]) {
     border-image: none !important;
   }
 }
+
+/* scroll bar: start (made by scroll-bar/bar.py) */
+:root { --sb-track: #e6ebf0; --sb-thumb: #1b3a5c; --sb-over: #2e5c8a; --sb-inner: #5f7186; }
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  :is(html, body)::-webkit-scrollbar { width: 14px; height: 14px; }
+  :is(html, body)::-webkit-scrollbar-track { background: var(--sb-track); }
+  :is(html, body)::-webkit-scrollbar-thumb { min-height: 64px; border: 3px solid transparent; border-radius: 2px; background: var(--sb-thumb) padding-box; }
+  :is(html, body)::-webkit-scrollbar-thumb:hover { border-width: 2px; background: var(--sb-over) padding-box; }
+  :is(html, body)::-webkit-scrollbar-thumb:active { border-width: 1px; background: var(--sb-over) padding-box; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 2px; background: var(--sb-inner) padding-box; }
+  ::-webkit-scrollbar-corner { background: transparent; }
+  /* Firefox has its own two settings. Chrome would let them win over the rules above, so they stay out of its way. */
+  @supports not selector(::-webkit-scrollbar) {
+    html { scrollbar-color: var(--sb-thumb) var(--sb-track); }
+    body * { scrollbar-color: var(--sb-inner) transparent; scrollbar-width: thin; }
+  }
+}
+/* scroll bar: end */

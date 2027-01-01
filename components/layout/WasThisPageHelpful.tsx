@@ -1,11 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n";
 
 export function WasThisPageHelpful() {
   const { strings } = useLanguage();
   const [response, setResponse] = useState<"yes" | "no" | null>(null);
+  const thanks = useRef<HTMLParagraphElement>(null);
+
+  // The thank-you replaces the button that was just pressed, so it takes the keyboard focus.
+  useEffect(() => {
+    if (response) thanks.current?.focus({ preventScroll: true });
+  }, [response]);
 
   return (
     <section
@@ -16,7 +22,7 @@ export function WasThisPageHelpful() {
         {strings.pageHelpful.question}
       </h2>
       {response ? (
-        <p role="status" className="mt-2 text-sm text-gov-slate">
+        <p ref={thanks} tabIndex={-1} role="status" className="mt-2 w-fit text-sm text-gov-slate">
           {response === "yes" ? strings.pageHelpful.thanksYes : strings.pageHelpful.thanksNo}
         </p>
       ) : (

@@ -8,6 +8,7 @@ import { buildDateIso } from "@/lib/dates";
 import { footerDepartmentLinks, footerServiceLinks, footerResourceLinks } from "@/content/nav";
 import { CivicSeal } from "./CivicSeal";
 import { EmailText } from "./EmailText";
+import { PhoneText } from "./PhoneText";
 
 export function SiteFooter() {
   const { strings, language } = useLanguage();
@@ -74,11 +75,11 @@ export function SiteFooter() {
                 <br />
                 {strings.footer.addressLine2}
                 <br />
-                {strings.footer.phone}
+                <PhoneText text={strings.footer.phone} />
                 <br />
-                {strings.footer.tty}
+                <PhoneText text={strings.footer.tty} />
                 <br />
-                {strings.footer.phone2}
+                <PhoneText text={strings.footer.phone2} />
               </address>
             </div>
             <p className="mt-2 break-words text-sm text-white/80">
@@ -119,7 +120,7 @@ export function SiteFooter() {
             </Link>
           </nav>
 
-          <p className="mt-4 max-w-3xl text-sm text-white/90">{strings.footer.languageAssistance}</p>
+          <p className="mt-4 max-w-3xl text-sm text-white/90"><PhoneText text={strings.footer.languageAssistance} /></p>
           <p className="mt-3 max-w-3xl text-xs text-white/80">{strings.footer.nonDiscrimination}</p>
 
           <div className="mt-6 flex flex-col gap-4 border-t border-white/20 pt-4 sm:flex-row sm:items-center sm:justify-between">
@@ -143,7 +144,7 @@ export function SiteFooter() {
 
             <a
               href="#main-content"
-              className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded border border-white/60 sm:mr-44 px-3 py-2 text-sm text-white/90 hover:bg-white/10 hover:text-white"
+              className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded border border-white/60 sm:mr-52 px-3 py-2 text-sm text-white/90 hover:bg-white/10 hover:text-white"
             >
               <ArrowUp className="h-4 w-4" aria-hidden="true" />
               {strings.footer.backToTop}

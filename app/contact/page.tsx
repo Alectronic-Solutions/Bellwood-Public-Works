@@ -38,6 +38,7 @@ export default function ContactPage() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
   const errorSummaryRef = useRef<HTMLDivElement>(null);
+  const resultRef = useRef<HTMLParagraphElement>(null);
 
   function validate(current: FormValues): Record<string, string> {
     const nextErrors: Record<string, string> = {};
@@ -68,6 +69,8 @@ export default function ContactPage() {
 
     setSubmitted(true);
     setValues(initialValues);
+    // The result sits above the form, out of sight on a phone, so bring the visitor to it.
+    requestAnimationFrame(() => resultRef.current?.focus());
   }
 
   function handleChange<K extends keyof FormValues>(field: K, value: FormValues[K]) {
@@ -155,11 +158,16 @@ export default function ContactPage() {
 
       <section className="mt-8" aria-labelledby="contact-form-heading">
         <h2 id="contact-form-heading" className="text-2xl font-bold text-gov-navy">
-          {strings.contactForm.legendYourMessage}
+          {strings.contactForm.heading}
         </h2>
 
         {submitted && (
-          <p role="status" className="mt-4 rounded border border-gov-success bg-gov-surface p-4 text-gov-success">
+          <p
+            ref={resultRef}
+            tabIndex={-1}
+            role="status"
+            className="mt-4 scroll-mt-28 rounded border border-gov-success bg-gov-surface p-4 text-gov-success"
+          >
             {strings.contactForm.successMessage}
           </p>
         )}

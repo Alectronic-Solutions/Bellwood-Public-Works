@@ -57,7 +57,8 @@ export function BarYears({ range: [from, to] }: { range: [number, number] }) {
   for (let year = start.getFullYear(); year <= new Date(to).getFullYear(); year += 1) {
     for (const month of quarterly ? [0, 3, 6, 9] : [0]) {
       const date = new Date(year, month, 1);
-      if (date.getTime() < from || date.getTime() > to - MONTH) continue;
+      // A mark in the last few percent would have its label cut by the edge of the page.
+      if (date.getTime() < from || date.getTime() > to - Math.max(MONTH, (to - from) * 0.07)) continue;
       const name = date.toLocaleDateString(dateLocaleTag(language), { month: "short" }).replace(".", "");
       marks.push({ ms: date.getTime(), label: month === 0 ? String(year) : name });
     }
