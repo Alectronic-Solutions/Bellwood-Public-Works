@@ -142,7 +142,7 @@ export function SiteFooter() {
 
             <a
               href="#main-content"
-              className="inline-flex w-fit items-center gap-2 rounded border border-white/60 sm:mr-44 px-3 py-2 text-sm text-white/90 hover:bg-white/10 hover:text-white"
+              className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded border border-white/60 sm:mr-44 px-3 py-2 text-sm text-white/90 hover:bg-white/10 hover:text-white"
             >
               <ArrowUp className="h-4 w-4" aria-hidden="true" />
               {strings.footer.backToTop}
