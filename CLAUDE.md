@@ -21,8 +21,13 @@ It is NOT a real government site and must never be mistaken for one.
   so this replaces the older "nothing moves by itself" rule). In the street picture, drops land in the
   standing water and the leaves stir: `components/living/` redraws the photograph on a canvas,
   starting a few seconds after load, only on screen, until "Pause motion" (`StillButton`). The camera
-  move still answers a click, and phones never load it. Section rules, photos and project bars move
-  only with the scroll, in CSS alone. Never hide text and fade it in.
+  move still answers a click, and phones never load it. Everything else moves only with the scroll, in
+  CSS alone (end of `globals.css`): rules and bars draw in, the top photo of an interior page drifts,
+  headings and service photos slide up into focus, table rows slide in. Alec asked for these reveals on
+  2026-12-31. They use position, blur and clipping, never opacity, and whatever has keyboard focus is
+  in place.
+- Interior pages take `headerImage` ("/images/headers/x.avif", with an "x-small.avif" beside it for
+  phones). `ServiceLinks` (photo and name, from 640 pixel copies in `public/images/thumbs`) and `FilterTabs` (every filter in view) are shared.
 - No boxes around lists. Services are a photo and a name, projects are bars on one shared calendar
   (`ProjectBars.tsx`, drawn from the `{month:...}` tokens in each timeline).
 - No uppercase labels or label lines above headings.

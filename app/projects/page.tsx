@@ -5,6 +5,7 @@ import { useLanguage } from "@/lib/i18n";
 import { expandDateTokens } from "@/lib/dates";
 import { InteriorLayout } from "@/components/layout/InteriorLayout";
 import { BarYears, ProjectBar, barRange } from "@/components/layout/ProjectBars";
+import { FilterTabs } from "@/components/layout/FilterTabs";
 import { RelatedLinks } from "@/components/layout/RelatedLinks";
 import { sections } from "@/content/sections";
 import { projects } from "@/content/projects";
@@ -15,7 +16,16 @@ export default function ProjectsPage() {
   const [status, setStatus] = useState("all");
 
   // Filter on the English status so the selection survives a language switch.
-  const statuses = useMemo(() => Array.from(new Set(projects.map((project) => project.status))), []);
+  const options = useMemo(() => {
+    const keys = Array.from(new Set(projects.map((project) => project.status)));
+    return [
+      { value: "all", label: strings.projects.allStatuses, count: projects.length },
+      ...keys.map((key) => {
+        const members = projects.filter((project) => project.status === key);
+        return { value: key as string, label: language === "es" ? members[0].es.status : key, count: members.length };
+      }),
+    ];
+  }, [language, strings]);
 
   const localized = useMemo(
     () =>
@@ -40,6 +50,7 @@ export default function ProjectsPage() {
       wide
       section={section}
       currentHref="/projects"
+      headerImage="/images/headers/paving.avif"
       breadcrumbs={[{ label: strings.projects.heading }]}
       heading={strings.projects.heading}
       intro={strings.projects.intro}
@@ -53,26 +64,9 @@ export default function ProjectsPage() {
         />
       }
     >
-      <div className="flex flex-col gap-1 sm:max-w-xs">
-        <label htmlFor="project-status-filter" className="text-sm font-medium text-gov-navy">
-          {strings.projects.statusFilterLabel}
-        </label>
-        <select
-          id="project-status-filter"
-          value={status}
-          onChange={(event) => setStatus(event.target.value)}
-          className="rounded border border-gov-control-border bg-white px-3 py-2 text-sm text-gov-slate"
-        >
-          <option value="all">{strings.projects.allStatuses}</option>
-          {statuses.map((value) => (
-            <option key={value} value={value}>
-              {value}
-            </option>
-          ))}
-        </select>
-      </div>
+      <FilterTabs label={strings.projects.statusFilterLabel} options={options} value={status} onChange={setStatus} />
 
-      <p aria-live="polite" className="mt-4 text-sm text-gov-slate">
+      <p aria-live="polite" className="mt-5 text-base text-gov-slate">
         {filtered.length} {strings.projects.countLabel}
       </p>
 
@@ -85,7 +79,7 @@ export default function ProjectsPage() {
             {filtered.map((project) => (
               <li key={project.id} className="bar-row">
                 <div>
-                  <h2 className="text-xl font-bold leading-snug text-gov-navy">{project.name}</h2>
+                  <h2 className="text-2xl font-bold leading-snug text-gov-navy">{project.name}</h2>
                   <p className="mt-1 font-bold text-gov-slate">{project.status}</p>
                 </div>
                 <div className="bar-track">

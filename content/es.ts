@@ -171,7 +171,7 @@ export const es: UIStrings = {
     categoryFilterLabel: "Filtrar por categoría",
     allCategoriesLabel: "Todas las categorías",
     resultsCount: "Mostrando {count} de {total} servicios",
-    emptyState: "Ningún servicio coincide con la categoría seleccionada.",
+    moreHeading: "Más de Obras Públicas",
   },
   notices: {
     yearFilterLabel: "Filtrar por año",
@@ -249,7 +249,7 @@ export const es: UIStrings = {
       "Un control de tamaño de texto que amplía toda la página hasta el 125 por ciento, recordado entre visitas y aplicado antes de que la página se dibuje.",
       "Contenido completo en inglés y español, incluidos los nombres accesibles de los puntos de referencia y los controles.",
       "Áreas táctiles de al menos 44 por 44 píxeles en todo el sitio.",
-      "Ningún contenido que se mueva automáticamente, y todas las transiciones restantes se desactivan cuando el sistema operativo solicita movimiento reducido.",
+      "Solo la imagen de la calle en la página de inicio se mueve por sí sola, y un botón \"Pausar movimiento\" a su lado la detiene. Todo lo demás se mueve únicamente al desplazarse, y nada se mueve cuando su dispositivo solicita movimiento reducido.",
       "Campos de formulario con etiquetas visibles permanentes, errores anunciados mediante un resumen de errores y ninguna dependencia del color por sí solo para transmitir información.",
     ],
     limitationsHeading: "Limitaciones conocidas",

@@ -58,10 +58,10 @@ export function InteriorLayout({
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-10">
         <div className={gridClass}>
           <main id="main-content" tabIndex={-1} className="min-w-0 lg:col-start-2 lg:row-start-1">
-            <h1 className="text-3xl font-bold text-gov-navy sm:text-4xl">{heading}</h1>
-            {intro && <p className="mt-3 max-w-[70ch] text-lg text-gov-slate">{intro}</p>}
+            <h1 className="text-balance text-4xl font-bold leading-[1.1] text-gov-navy lg:text-5xl">{heading}</h1>
+            {intro && <p className="mt-4 max-w-[62ch] text-xl leading-relaxed text-gov-slate">{intro}</p>}
 
-            <div className={wide ? "mt-6" : "mt-6 max-w-[70ch]"}>{children}</div>
+            <div className={wide ? "mt-8" : "mt-8 max-w-[70ch]"}>{children}</div>
 
             <div className="max-w-[70ch]">
               {lastUpdatedIso && <LastUpdated isoDate={lastUpdatedIso} />}

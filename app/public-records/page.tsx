@@ -58,7 +58,7 @@ export default function PublicRecordsPage() {
         </>
       }
     >
-      <h2 className="text-xl font-semibold text-gov-navy">{strings.publicRecords.howHeading}</h2>
+      <h2 className="text-2xl font-bold text-gov-navy">{strings.publicRecords.howHeading}</h2>
       <p className="mt-2 text-gov-slate">
         {strings.publicRecords.howBodyBefore}{" "}
         <Link href="/forms" className="text-gov-blue underline underline-offset-2 hover:text-gov-navy">
@@ -69,12 +69,12 @@ export default function PublicRecordsPage() {
 
       {bodySections.map((item) => (
         <div key={item.heading}>
-          <h2 className="mt-6 text-xl font-semibold text-gov-navy">{item.heading}</h2>
+          <h2 className="mt-6 text-2xl font-bold text-gov-navy">{item.heading}</h2>
           <p className="mt-2 text-gov-slate">{item.body}</p>
         </div>
       ))}
 
-      <h2 className="mt-6 text-xl font-semibold text-gov-navy">{strings.publicRecords.contactHeading}</h2>
+      <h2 className="mt-6 text-2xl font-bold text-gov-navy">{strings.publicRecords.contactHeading}</h2>
       <p className="mt-2 text-gov-slate">
         {strings.publicRecords.contactBody}{" "}
         <Link href="/contact" className="text-gov-blue underline underline-offset-2 hover:text-gov-navy">

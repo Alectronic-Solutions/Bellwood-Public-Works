@@ -169,7 +169,7 @@ export const en: UIStrings = {
     categoryFilterLabel: "Filter by category",
     allCategoriesLabel: "All categories",
     resultsCount: "Showing {count} of {total} services",
-    emptyState: "No services match the selected category.",
+    moreHeading: "More from Public Works",
   },
   notices: {
     yearFilterLabel: "Filter by year",
@@ -247,7 +247,7 @@ export const en: UIStrings = {
       "A text size control that scales the whole page up to 125 percent, remembered between visits and applied before the page paints.",
       "Full English and Spanish content, including the accessible names of landmarks and controls.",
       "Touch targets of at least 44 by 44 pixels throughout.",
-      "No automatically moving content, and all remaining transitions are disabled when the operating system requests reduced motion.",
+      "Only the street picture on the home page moves by itself, and a \"Pause motion\" button beside it stops that. Everything else moves only as you scroll, and nothing moves when your device asks for reduced motion.",
       "Form fields with persistent visible labels, errors announced through an error summary, and no reliance on color alone to convey meaning.",
     ],
     limitationsHeading: "Known limitations",

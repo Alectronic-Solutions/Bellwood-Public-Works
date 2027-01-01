@@ -95,10 +95,10 @@ export default function ContactPage() {
         />
       }
     >
-      <h2 className="text-xl font-semibold text-gov-navy">{strings.pages.contactDirectoryHeading}</h2>
-      <ul className="mt-4 flex flex-col gap-3 sm:hidden">
+      <h2 className="text-2xl font-bold text-gov-navy">{strings.pages.contactDirectoryHeading}</h2>
+      <ul className="mt-4 border-b border-gov-border sm:hidden">
         {localizedDepartments.map((department) => (
-          <li key={department.name} className="border border-gov-border p-4">
+          <li key={department.name} className="border-t border-gov-border py-4">
             <p className="font-medium text-gov-navy">{department.name}</p>
             <a href={`tel:${department.phone.replace(/[^0-9+]/g, "")}`} className="mt-1 block text-sm link-body">
               {department.phone}
@@ -154,7 +154,7 @@ export default function ContactPage() {
       <StaffDirectory />
 
       <section className="mt-8" aria-labelledby="contact-form-heading">
-        <h2 id="contact-form-heading" className="text-xl font-semibold text-gov-navy">
+        <h2 id="contact-form-heading" className="text-2xl font-bold text-gov-navy">
           {strings.contactForm.legendYourMessage}
         </h2>
 

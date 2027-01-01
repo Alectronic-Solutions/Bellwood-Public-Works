@@ -608,6 +608,132 @@ canvas[data-living]:not([data-on]) {
   }
 }
 
+/* The photograph across the top of interior pages. */
+.page-photo {
+  position: relative;
+  height: 9rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--gov-border);
+  background-color: var(--gov-surface);
+}
+
+.page-photo img {
+  position: absolute;
+  inset: -20% 0 auto;
+  width: 100%;
+  height: 140%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+/* The same, for a photograph inside a page. */
+.service-photo {
+  aspect-ratio: 16 / 9;
+}
+
+.service-photo > img {
+  width: 100%;
+  height: 125%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.service-links {
+  display: grid;
+  gap: 2rem 1.5rem;
+}
+
+/* Phones: a small photo beside the name, so eighteen services stay quick to scan. */
+.service-link {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.divisions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem;
+}
+
+.division {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem 2.5rem;
+  scroll-margin-top: 5rem;
+}
+
+/* Every filter in view at once, as plain words with a rule under the chosen one. */
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+  border-bottom: 1px solid var(--gov-control-border);
+}
+
+.filter-tabs > button {
+  min-height: 48px;
+  margin-bottom: -1px;
+  border-bottom: 4px solid transparent;
+  color: var(--gov-blue);
+  font-weight: 700;
+}
+
+.filter-tabs > button:hover {
+  border-color: var(--gov-control-border);
+  color: var(--gov-navy);
+}
+
+.filter-tabs > button[aria-pressed="true"] {
+  border-color: var(--gov-navy);
+  color: var(--gov-navy);
+}
+
+.filter-count {
+  color: var(--gov-slate);
+  font-weight: 400;
+}
+
+@media (min-width: 560px) {
+  .service-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .service-link {
+    display: block;
+  }
+
+  .service-links-text {
+    display: block;
+    margin-top: 0.75rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .page-photo {
+    height: 15rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .division {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-photo {
+    height: 19rem;
+  }
+
+  .service-links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem 1.75rem;
+  }
+}
+
 /* Movement that follows the scroll, in CSS alone. Without support for it, or with reduced
    motion, everything is simply in place. Text never fades or hides. */
 @media (prefers-reduced-motion: no-preference) {
@@ -619,11 +745,57 @@ canvas[data-living]:not([data-on]) {
       animation-range: entry 0% cover 30%;
     }
 
-    .photo > img,
-    .page-photo > img {
+    .photo > img {
       animation: settle linear both;
       animation-timeline: view();
       animation-range: entry 0% exit 100%;
+    }
+
+    /* The top photograph is taller than its band and slides inside it. */
+    .page-photo img {
+      animation: drift linear both;
+      animation-timeline: scroll();
+      animation-range: 0 40rem;
+    }
+
+    .service-photo > img {
+      animation-name: slide;
+    }
+
+    /* Alec asked on 2026-12-31 for things to come into view as the page scrolls. They slide and
+       come into focus; nothing is ever transparent, so text can always be read and found. */
+    main h2,
+    .service-links > li,
+    .division > .photo,
+    .bar-row > div:first-child,
+    main tbody tr {
+      animation: arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 16%;
+    }
+
+    .service-links > li:nth-child(3n + 2) {
+      animation-range: entry 0% cover 20%;
+    }
+
+    .service-links > li:nth-child(3n) {
+      animation-range: entry 0% cover 24%;
+    }
+
+    .division > .photo {
+      animation-name: open-up;
+      animation-range: entry 0% cover 34%;
+    }
+
+    main tbody tr {
+      animation-name: file-in;
+      animation-range: entry 0% cover 10%;
+    }
+
+    /* Whatever has the keyboard is in place and sharp. */
+    .service-links > li:focus-within,
+    main tbody tr:focus-within {
+      animation: none;
     }
   }
 }
@@ -634,6 +806,45 @@ canvas[data-living]:not([data-on]) {
   }
 }
 
+@keyframes drift {
+  from {
+    transform: translateY(-5%);
+  }
+
+  to {
+    transform: translateY(14%);
+  }
+}
+
+@keyframes slide {
+  from {
+    transform: translateY(-20%);
+  }
+}
+
+@keyframes arrive {
+  from {
+    filter: blur(5px);
+    transform: translateY(1.75rem);
+  }
+}
+
+@keyframes file-in {
+  from {
+    transform: translateX(-1.25rem);
+  }
+}
+
+@keyframes open-up {
+  from {
+    clip-path: inset(18% 24% 18% 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
 @keyframes settle {
   from {
     transform: scale(1.14);
@@ -641,6 +852,14 @@ canvas[data-living]:not([data-on]) {
 }
 
 @media (forced-colors: active) {
+  .filter-tabs > button {
+    border-color: Canvas;
+  }
+
+  .filter-tabs > button[aria-pressed="true"] {
+    border-color: Highlight;
+  }
+
   .bar > span,
   .section-rule::after {
     forced-color-adjust: none;

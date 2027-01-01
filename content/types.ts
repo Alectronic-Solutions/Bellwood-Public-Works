@@ -109,6 +109,8 @@ export interface Department {
   phone: string;
   email: string;
   hours: string;
+  /** Decorative photo of the work this division does. */
+  photo: string;
   es: {
     name: string;
     hours: string;
@@ -307,7 +309,8 @@ export interface UIStrings {
     categoryFilterLabel: string;
     allCategoriesLabel: string;
     resultsCount: string;
-    emptyState: string;
+    /** Heading over other services at the end of a service page. */
+    moreHeading: string;
   };
   notices: {
     yearFilterLabel: string;

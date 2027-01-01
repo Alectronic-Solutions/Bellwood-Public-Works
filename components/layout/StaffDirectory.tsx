@@ -24,7 +24,7 @@ export function StaffDirectory({ limit }: StaffDirectoryProps = {}) {
   // table would only fit by scrolling sideways, which buries the email address.
   return (
     <section aria-labelledby="staff-directory-heading" className="mt-8">
-      <h2 className="text-xl font-semibold text-gov-navy" id="staff-directory-heading">
+      <h2 className="text-2xl font-bold text-gov-navy" id="staff-directory-heading">
         {strings.pages.staffDirectoryHeading}
       </h2>
       <p className="mt-2 text-gov-slate">{strings.pages.staffDirectoryIntro}</p>

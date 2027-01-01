@@ -76,12 +76,12 @@ export const services: Service[] = [
     howToApply:
       "New devices must be registered with the Water and Sewer Division before use. Licensed testers submit the Backflow Prevention Device Test Report annually on the property owner's behalf.",
     relatedFormIds: ["backflow-prevention-test-report"],
-    photo: "/images/services/water-treatment-1.jpg",
-    photoAlt: "Close-up of stainless steel water treatment pipes, valves, and fittings at a treatment facility",
+    photo: "/images/services/backflow.avif",
+    photoAlt: "Large white water pipes on a building wall, with two pressure gauges and shutoff valves",
     contactPhone: "(555) 555-0100",
     contactEmail: "waterservices@bellwoodpublicworks.example",
     es: {
-      photoAlt: "Primer plano de tuberías, válvulas y conexiones de acero inoxidable en una planta de tratamiento de agua",
+      photoAlt: "Tuberías de agua blancas y grandes en la pared de un edificio, con dos manómetros y válvulas de cierre",
       name: "Programa de Prevención de Retroflujo",
       category: "Servicios Públicos",
       summary:
@@ -384,12 +384,12 @@ export const services: Service[] = [
     howToApply:
       "Submit the Illegal Dumping Report Form with the location and, if possible, photos of the material. Reports involving hazardous materials are forwarded to the appropriate environmental response agency.",
     relatedFormIds: ["illegal-dumping-report"],
-    photo: "/images/services/recycling-1.jpg",
-    photoAlt: "Four color-coded curbside collection bins, yellow, blue, red, and green, lined up along a sidewalk",
+    photo: "/images/services/dumping.avif",
+    photoAlt: "Trash bags, boxes and an old mattress dumped on gravel beside a stone wall",
     contactPhone: "(555) 555-0130",
     contactEmail: "sanitation@bellwoodpublicworks.example",
     es: {
-      photoAlt: "Cuatro contenedores de recolección de colores, amarillo, azul, rojo y verde, alineados en la acera",
+      photoAlt: "Bolsas de basura, cajas y un colchón viejo tirados sobre grava junto a un muro de piedra",
       name: "Aplicación contra el Vertido Ilegal",
       category: "Saneamiento",
       summary: "Reporte vertido ilegal en propiedad pública, a lo largo de vías fluviales o en drenajes pluviales.",
