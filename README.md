@@ -53,12 +53,18 @@ That includes both languages: [`en.ts`](content/en.ts) and [`es.ts`](content/es.
 translations covering not just visible copy but the accessible names of landmarks and controls, so
 a Spanish screen reader user is not read English page structure.
 
-**The street.** The home page opens on a 3D model of a Bellwood block with six problems on it.
+**The street.** The home page opens on a picture of a Bellwood block with six problems in it.
 Each one is a real button. Choosing it moves the camera there and shows the division that fixes
-it, the form and the number to call. The pictures are rendered ahead of time and shipped as AVIF,
-so there is no 3D library to load. The camera move is only for wide screens with motion allowed,
-lasts about a second, and only ever answers a choice the visitor made. The answers live in
+it, the form and the number to call. It is one very large picture, made with an AI image tool for
+this demonstration, cut into a wide view and six close views (AVIF). The camera move is a CSS zoom
+of the wide view with the close one fading in over it, so there is no 3D library and no frame
+sequence. It is only for wide screens with motion allowed, lasts about a second, and only ever
+answers a choice the visitor made. Positions, zooms and answers live in
 [`content/problems.ts`](content/problems.ts).
+
+**Photos.** The page header and service photos come from Pexels (free license, no credit needed):
+21175606, 37500467, 32102996, 1370294, 17133575, 8205064, 20323932, 35030442 and 6169648. Lettering
+that named a real town or company is cropped out or blurred.
 
 **The chat.** An AI assistant answers in English or Spanish from
 [`public/chat-profile.json`](public/chat-profile.json), which is built from these pages. Rebuild

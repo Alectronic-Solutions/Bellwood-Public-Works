@@ -1,6 +1,15 @@
 import type { UIStrings } from "./types";
 
 export const en: UIStrings = {
+  sampleBar: {
+    label: "About this sample site",
+    long: "This is a sample site. Yours could look this good.",
+    short: "Sample site. Want one like it?",
+    text: "Text Alec at (209) 920-7285",
+    textShort: "Text Alec",
+    more: "See what I build",
+    close: "Close the sample site bar",
+  },
   nav: {
     home: "Home",
     services: "Services",
@@ -100,7 +109,7 @@ export const en: UIStrings = {
     reportIssueCta: "Report a problem",
     streetHeading: "See a problem on your street?",
     streetIntro: "Point to it in the picture. You get the division that fixes it, the form to send and the number to call.",
-    streetPictureAlt: "A model of a Bellwood street with a pothole, a street light that is out, trash carts that were not collected, water in the road, a fallen tree limb and a bent stop sign.",
+    streetPictureAlt: "A residential street in Bellwood after rain, with a pothole, a street light on a rusted pole, trash carts left at the curb, water running from a crack in the road, a fallen tree limb and a cracked sidewalk.",
     streetListLabel: "Choose the problem",
     streetOther: "Something else? See all services",
     streetBack: "Back to the whole street",

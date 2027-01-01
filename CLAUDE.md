@@ -11,9 +11,9 @@ It is NOT a real government site and must never be mistaken for one.
   heading order with no skipped levels.
 - A persistent demo disclosure must appear on every page. It lives in the footer
   copyright line (footer.copyright in /content), which reads "This is a
-  demonstration website and does not represent a real municipality." The separate
-  header and footer notice banners were removed on request, so this line is now the
-  only disclosure on the site and must not be removed as well.
+  demonstration website and does not represent a real municipality." It must
+  not be removed. A thin bar at the top (SampleBar.tsx) also says it is a sample site; the visitor
+  can close that one, so it never replaces the footer line.
 - All pages must carry noindex, nofollow meta tags.
 - No em dashes anywhere in copy or content.
 - No lorem ipsum. Write plausible municipal content.

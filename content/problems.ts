@@ -1,8 +1,9 @@
 import type { Problem } from "./types";
 
 // Six things people report on a street, in the order the buttons appear under the picture
-// on phones. x and y say where the thing sits in the wide picture and the
-// phone picture, in percent. They come from the 3D scene (see README, "The street").
+// on phones. x and y say where the thing sits in the wide picture and the phone picture, in
+// percent. camera says how the wide picture moves to land on the close one. All of them
+// come from the script that cuts the photo (see README, "The street").
 export const problems: Problem[] = [
   {
     id: "pothole",
@@ -12,8 +13,9 @@ export const problems: Problem[] = [
     body: "Tell us the street, the nearest address and which lane it is in. If you can do it safely, note how wide it is.",
     formId: "service-request-form",
     serviceSlug: "streets-sidewalks",
-    wide: { x: 62.4, y: 60.2 },
-    phone: { x: 36.8, y: 62.9 },
+    wide: { x: 40.4, y: 86 },
+    phone: { x: 51.1, y: 88 },
+    camera: { zoom: 2.782, x: -22.46, y: -64.06 },
     es: {
       label: "Bache",
       heading: "Un bache en la calle",
@@ -29,8 +31,10 @@ export const problems: Problem[] = [
     body: "Look for the number on the pole and include it. Without a number, the nearest address and side of the street are enough.",
     formId: "streetlight-outage-report",
     serviceSlug: "traffic-signals-signs",
-    wide: { x: 71.9, y: 29.0 },
-    phone: { x: 48.1, y: 33.0 },
+    labelBelow: true,
+    wide: { x: 59.7, y: 5.5 },
+    phone: { x: 78.5, y: 7 },
+    camera: { zoom: 3.895, x: -44.93, y: 0 },
     es: {
       label: "Luz apagada",
       heading: "Una luz de calle apagada",
@@ -46,9 +50,9 @@ export const problems: Problem[] = [
     body: "Leave the cart at the curb. Give us the address, your collection day and whether it was trash or recycling.",
     formId: "service-request-form",
     serviceSlug: "waste-recycling",
-    labelBelow: true,
-    wide: { x: 72.3, y: 61.7 },
-    phone: { x: 55.2, y: 60.6 },
+    wide: { x: 59.4, y: 44.5 },
+    phone: { x: 78, y: 47 },
+    camera: { zoom: 3.315, x: -44.61, y: -32.81 },
     es: {
       label: "Basura no recogida",
       heading: "Basura o reciclaje sin recoger",
@@ -64,8 +68,10 @@ export const problems: Problem[] = [
     body: "Call instead of using a form. This can be a broken main, and the after hours line is answered nights and weekends.",
     urgentPhone: "(555) 555-0191",
     serviceSlug: "water-sewer",
-    wide: { x: 78.8, y: 57.0 },
-    phone: { x: 62.6, y: 53.9 },
+    labelBelow: true,
+    wide: { x: 66.1, y: 65.5 },
+    phone: { x: 87.6, y: 65 },
+    camera: { zoom: 2.782, x: -48.14, y: -47.29 },
     es: {
       label: "Agua en la calle",
       heading: "Agua que sale en la calle",
@@ -81,8 +87,9 @@ export const problems: Problem[] = [
     body: "Stay clear if it is touching a wire and call 911. Otherwise tell us where it fell and what it is blocking.",
     formId: "tree-hazard-report",
     serviceSlug: "hazardous-tree-removal",
-    wide: { x: 56.6, y: 45.9 },
-    phone: { x: 21.7, y: 52.4 },
+    wide: { x: 17.3, y: 43 },
+    phone: { x: 18.2, y: 45 },
+    camera: { zoom: 1.9, x: 8.99, y: -18.42 },
     es: {
       label: "Rama caída",
       heading: "Una rama atravesada en la acera",
@@ -91,21 +98,22 @@ export const problems: Problem[] = [
     },
   },
   {
-    id: "damaged-sign",
-    label: "Damaged sign",
-    heading: "A street sign that is down or bent",
+    id: "broken-sidewalk",
+    label: "Broken sidewalk",
+    heading: "A cracked or raised sidewalk",
     who: "Streets Division",
-    body: "A missing stop sign is a safety problem, so call during office hours. For other signs, send the form with the corner it is on.",
+    body: "Give us the nearest address and say what makes it hard to pass: a crack, a raised edge or a missing piece. Tell us if a wheelchair cannot get by.",
     formId: "service-request-form",
-    serviceSlug: "traffic-signals-signs",
+    serviceSlug: "streets-sidewalks",
     labelBelow: true,
-    wide: { x: 80.7, y: 32.9 },
-    phone: { x: 58.6, y: 33.5 },
+    wide: { x: 14.8, y: 62.5 },
+    phone: { x: 14.6, y: 63 },
+    camera: { zoom: 2.996, x: 1.93, y: -45.42 },
     es: {
-      label: "Señal dañada",
-      heading: "Una señal de tránsito caída o doblada",
+      label: "Acera rota",
+      heading: "Una acera agrietada o levantada",
       who: "División de Calles",
-      body: "La falta de una señal de alto es un peligro, así que llame en horario de oficina. Para otras señales, envíe el formulario e indique la esquina.",
+      body: "Indique la dirección más cercana y qué impide el paso: una grieta, un borde levantado o un pedazo que falta. Avísenos si una silla de ruedas no puede pasar.",
     },
   },
 ];

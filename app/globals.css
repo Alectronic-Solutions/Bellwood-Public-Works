@@ -116,10 +116,10 @@ main:focus-visible {
   }
 }
 
-/* The street: a model of a Bellwood block that opens the home page. The pictures are
-   rendered on exactly this ground color, so the model stands on the page itself. */
+/* The street: a picture of a Bellwood block that opens the home page, beside the question on
+   wide screens and under it on small ones. */
 .street {
-  --street-ground: #dbe5ee;
+  --street-ground: #ffffff;
   position: relative;
   overflow: hidden;
   background-color: var(--street-ground);
@@ -197,6 +197,8 @@ main:focus-visible {
   position: relative;
   width: 100%;
   aspect-ratio: 900 / 780;
+  overflow: hidden;
+  background-color: #4d5148;
 }
 
 .street-picture {
@@ -207,12 +209,25 @@ main:focus-visible {
   object-fit: cover;
 }
 
-.street-flight {
-  visibility: hidden;
+/* The camera: the wide picture zooms to the spot, then the sharp close picture fades in. */
+.street-wide {
+  transform-origin: 0 0;
 }
 
-.street-flight[data-on="true"] {
-  visibility: visible;
+@media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+  .street-wide {
+    transition: transform 1000ms cubic-bezier(0.45, 0, 0.2, 1);
+  }
+
+  .street-close {
+    animation: street-close 300ms 800ms linear both;
+  }
+}
+
+@keyframes street-close {
+  from {
+    opacity: 0;
+  }
 }
 
 .street-dot {
@@ -310,13 +325,6 @@ main:focus-visible {
   }
 }
 
-/* The top of the phone picture is empty ground, so the text can sit over it. */
-@media (max-width: 699px) {
-  .street[data-open="false"] .street-stage {
-    margin-top: -15vw;
-  }
-}
-
 @media (max-width: 340px) {
   .street-list ul {
     grid-template-columns: minmax(0, 1fr);
@@ -330,7 +338,7 @@ main:focus-visible {
   }
 
   .street-stage {
-    aspect-ratio: 1760 / 750;
+    aspect-ratio: 1558 / 950;
   }
 
   .street-dot {
@@ -343,40 +351,32 @@ main:focus-visible {
   }
 }
 
-/* Wide screens: the picture fills the band, the panel sits in its empty left third, and
-   every button stands on a stem over the thing it names. */
+/* Wide screens: the question on the left, the street on the right up to the edge, and
+   every button on a stem over the thing it names. */
 @media (min-width: 1200px) {
   .street {
     display: grid;
-    align-items: start;
+    grid-template-columns: calc(max(1.5rem, 50vw - 34.5rem) + 24rem) minmax(0, 1fr);
   }
 
-  .street-panel,
+  .street-panel {
+    align-self: center;
+    padding: 1.5rem 2rem 1.5rem max(1.5rem, calc(50vw - 34.5rem));
+  }
+
   .street-stage,
   .street-list {
-    grid-area: 1 / 1;
+    grid-area: 1 / 2;
   }
 
-  /* An answer can be taller than the picture. The picture then grows to stay behind it. */
-  .street[data-open="true"] .street-stage {
-    height: 100%;
-    min-height: calc(100vw * 750 / 1760);
-    aspect-ratio: auto;
+  /* An answer can be taller than the picture. The picture then grows to stay beside it. */
+  .street-stage {
+    min-height: 100%;
   }
 
   .street[data-open="true"] .street-answer {
     margin-top: 0.75rem;
     padding-top: 0.75rem;
-  }
-
-  .street-panel {
-    z-index: 2;
-    margin: clamp(1.5rem, 2.6vw, 3rem) 0 1.5rem max(1.5rem, calc(50% - 34.5rem));
-    width: 23.5rem;
-    padding: 1.5rem;
-    border: 1px solid var(--gov-border);
-    border-top: 4px solid var(--gov-navy);
-    background-color: #ffffff;
   }
 
   .street-dot {
@@ -386,7 +386,7 @@ main:focus-visible {
   .street-list {
     position: relative;
     width: 100%;
-    aspect-ratio: 1760 / 750;
+    aspect-ratio: 1558 / 950;
     padding: 0;
     pointer-events: none;
   }

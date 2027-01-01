@@ -44,8 +44,8 @@ test("every internal link in the export resolves to a real file", async () => {
     const html = await readFile(file, "utf8");
     for (const match of html.matchAll(/<a[^>]+href="([^"]+)"/g)) {
       const href = match[1];
-      // Skip external links, mail and telephone links, and pure fragments.
-      if (/^(https?:|mailto:|tel:|#)/.test(href)) continue;
+      // Skip external links, mail, telephone and text message links, and pure fragments.
+      if (/^(https?:|mailto:|tel:|sms:|#)/.test(href)) continue;
       if (!hrefs.has(href)) hrefs.set(href, file);
     }
   }

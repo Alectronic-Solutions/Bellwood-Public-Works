@@ -164,7 +164,11 @@ test("the street picture is still when motion is reduced", async ({ page }) => {
   await page.goto("/");
   await page.locator(".street-list").getByRole("button").first().click();
   await expect(page.locator(".street-close")).toBeVisible();
-  await expect(page.locator(".street-flight")).toHaveAttribute("data-on", "false");
+  // Nothing may take time: no zoom on the wide picture and no fade on the close one.
+  const longest = await page.locator(".street-stage").evaluate((stage) =>
+    Math.max(0, ...stage.getAnimations({ subtree: true }).map((item) => Number(item.effect?.getComputedTiming().endTime ?? 0))),
+  );
+  expect(longest).toBeLessThan(20);
 });
 
 test("mobile menu takes focus on open and returns it on Escape", async ({ page }) => {

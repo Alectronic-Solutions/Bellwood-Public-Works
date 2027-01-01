@@ -77,6 +77,8 @@ export interface Problem {
   /** Position in the wide and the phone picture, in percent. */
   wide: { x: number; y: number };
   phone: { x: number; y: number };
+  /** How the wide picture is scaled and then shifted, in percent of itself, to show the spot up close. */
+  camera: { zoom: number; x: number; y: number };
   es: {
     label: string;
     heading: string;
@@ -145,6 +147,15 @@ export interface Project {
 }
 
 export interface UIStrings {
+  sampleBar: {
+    label: string;
+    long: string;
+    short: string;
+    text: string;
+    textShort: string;
+    more: string;
+    close: string;
+  };
   nav: {
     home: string;
     services: string;

@@ -1,6 +1,15 @@
 import type { UIStrings } from "./types";
 
 export const es: UIStrings = {
+  sampleBar: {
+    label: "Sobre este sitio de muestra",
+    long: "Este es un sitio de muestra. El suyo podría verse así de bien.",
+    short: "Sitio de muestra. ¿Quiere uno así?",
+    text: "Escriba a Alec al (209) 920-7285",
+    textShort: "Escriba a Alec",
+    more: "Vea lo que hago",
+    close: "Cerrar la barra de sitio de muestra",
+  },
   nav: {
     home: "Inicio",
     services: "Servicios",
@@ -100,7 +109,7 @@ export const es: UIStrings = {
     reportIssueCta: "Reportar un problema",
     streetHeading: "¿Ve un problema en su calle?",
     streetIntro: "Señálelo en la imagen. Verá qué división lo arregla, el formulario que debe enviar y el número al que puede llamar.",
-    streetPictureAlt: "Una maqueta de una calle de Bellwood con un bache, una luz apagada, contenedores de basura sin recoger, agua en la calle, una rama caída y una señal de alto doblada.",
+    streetPictureAlt: "Una calle residencial de Bellwood después de la lluvia, con un bache, una luz de calle en un poste oxidado, contenedores junto a la acera, agua que sale de una grieta, una rama caída y una acera agrietada.",
     streetListLabel: "Elija el problema",
     streetOther: "¿Es otra cosa? Vea todos los servicios",
     streetBack: "Volver a toda la calle",
