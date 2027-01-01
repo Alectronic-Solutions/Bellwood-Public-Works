@@ -3,8 +3,8 @@ import type { UIStrings } from "./types";
 export const es: UIStrings = {
   sampleBar: {
     label: "Sobre este sitio de muestra",
-    long: "Este es un sitio de muestra. El suyo podría verse así de bien.",
-    short: "Sitio de muestra. ¿Quiere uno así?",
+    long: "Sitio de muestra. El suyo podría verse así.",
+    short: "Sitio de muestra.",
     text: "Escriba a Alec al (209) 920-7285",
     textShort: "Escriba a Alec",
     more: "Vea lo que hago",
