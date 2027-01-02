@@ -8,6 +8,7 @@ import { ContactCard } from "@/components/layout/ContactCard";
 import { StaffDirectory } from "@/components/layout/StaffDirectory";
 import { sections } from "@/content/sections";
 import { EmailText } from "@/components/layout/EmailText";
+import ThankYou from "@/components/layout/ThankYou";
 
 interface FormValues {
   name: string;
@@ -81,7 +82,7 @@ export default function ContactPage() {
       wide
       section={section}
       currentHref="/contact"
-      headerImage="/images/headers/contact.jpg"
+      headerImage="/images/headers/city-hall.avif"
       breadcrumbs={[{ label: strings.pages.contactHeading }]}
       heading={strings.pages.contactHeading}
       intro={strings.pages.contactIntro}
@@ -95,10 +96,10 @@ export default function ContactPage() {
         />
       }
     >
-      <h2 className="text-xl font-semibold text-gov-navy">{strings.pages.contactDirectoryHeading}</h2>
-      <ul className="mt-4 flex flex-col gap-3 sm:hidden">
+      <h2 className="text-2xl font-bold text-gov-navy">{strings.pages.contactDirectoryHeading}</h2>
+      <ul className="mt-4 border-b border-gov-border sm:hidden">
         {localizedDepartments.map((department) => (
-          <li key={department.name} className="border border-gov-border p-4">
+          <li key={department.name} className="border-t border-gov-border py-4">
             <p className="font-medium text-gov-navy">{department.name}</p>
             <a href={`tel:${department.phone.replace(/[^0-9+]/g, "")}`} className="mt-1 block text-sm link-body">
               {department.phone}
@@ -154,15 +155,9 @@ export default function ContactPage() {
       <StaffDirectory />
 
       <section className="mt-8" aria-labelledby="contact-form-heading">
-        <h2 id="contact-form-heading" className="text-xl font-semibold text-gov-navy">
-          {strings.contactForm.legendYourMessage}
+        <h2 id="contact-form-heading" className="text-2xl font-bold text-gov-navy">
+          {strings.contactForm.heading}
         </h2>
-
-        {submitted && (
-          <p role="status" className="mt-4 rounded border border-gov-success bg-gov-surface p-4 text-gov-success">
-            {strings.contactForm.successMessage}
-          </p>
-        )}
 
         {errorEntries.length > 0 && (
           <div
@@ -184,9 +179,12 @@ export default function ContactPage() {
           </div>
         )}
 
+        <p className="mt-3">{strings.contactForm.requiredNote}</p>
+        <p className="mt-1">{strings.contactForm.demoNote}</p>
+
         <form onSubmit={handleSubmit} noValidate className="mt-4">
-          <fieldset className="rounded border border-gov-border p-4">
-            <legend className="px-1 text-sm font-bold uppercase tracking-wide text-gov-navy">
+          <fieldset className="min-w-0 rounded border border-gov-border p-4">
+            <legend className="px-1 text-sm font-bold text-gov-navy">
               {strings.contactForm.legendYourInfo}
             </legend>
 
@@ -255,7 +253,7 @@ export default function ContactPage() {
                 id="contact-department"
                 value={values.department}
                 onChange={(event) => handleChange("department", event.target.value)}
-                className="rounded border border-gov-control-border bg-white px-3 py-2 text-sm text-gov-slate"
+                className="w-full min-w-0 rounded border border-gov-control-border bg-white px-3 py-2 text-sm text-gov-slate"
               >
                 <option value="">{strings.contactForm.departmentPlaceholder}</option>
                 {localizedDepartments.map((department) => (
@@ -267,8 +265,8 @@ export default function ContactPage() {
             </div>
           </fieldset>
 
-          <fieldset className="mt-6 rounded border border-gov-border p-4">
-            <legend className="px-1 text-sm font-bold uppercase tracking-wide text-gov-navy">
+          <fieldset className="min-w-0 mt-6 rounded border border-gov-border p-4">
+            <legend className="px-1 text-sm font-bold text-gov-navy">
               {strings.contactForm.legendYourMessage}
             </legend>
 
@@ -300,8 +298,8 @@ export default function ContactPage() {
           >
             {strings.contactForm.submitLabel}
           </button>
-          <p className="mt-3 text-xs text-gov-slate">{strings.contactForm.demoNote}</p>
         </form>
+        <ThankYou open={submitted} onClose={() => setSubmitted(false)} lang={language} />
       </section>
     </InteriorLayout>
   );

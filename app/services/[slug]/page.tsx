@@ -4,20 +4,22 @@ import { services } from "@/content/services";
 import { ServiceDetail } from "@/components/services/ServiceDetail";
 
 interface ServicePageProps {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
 }
 
-export function generateMetadata({ params }: ServicePageProps): Metadata {
-  const service = services.find((item) => item.slug === params.slug);
+export async function generateMetadata({ params }: ServicePageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const service = services.find((item) => item.slug === slug);
   return { title: service ? service.name : "Service" };
 }
 
-export default function ServicePage({ params }: ServicePageProps) {
-  const service = services.find((item) => item.slug === params.slug);
+export default async function ServicePage({ params }: ServicePageProps) {
+  const { slug } = await params;
+  const service = services.find((item) => item.slug === slug);
 
   if (!service) {
     notFound();

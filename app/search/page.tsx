@@ -32,7 +32,7 @@ function SearchResults() {
 
   return (
     <>
-      <form role="search" onSubmit={handleSubmit} className="flex flex-col gap-2 sm:flex-row sm:items-end">
+      <form role="search" aria-label={strings.search.heading} onSubmit={handleSubmit} className="flex flex-col gap-2 sm:flex-row sm:items-end">
         <div className="flex flex-1 flex-col gap-1">
           <label htmlFor="site-search" className="text-sm font-medium text-gov-navy">
             {strings.search.inputLabel}
@@ -77,7 +77,7 @@ function SearchResults() {
         <ul className="mt-4 flex flex-col gap-4">
           {results.map((result) => (
             <li key={`${result.kind}-${result.href}-${result.title}`} className="border-b border-gov-border pb-4">
-              <p className="text-xs font-semibold uppercase tracking-wide text-gov-slate">
+              <p className="text-xs font-semibold text-gov-slate">
                 {kindLabel(result.kind, strings)}
               </p>
               <Link

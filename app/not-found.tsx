@@ -12,7 +12,7 @@ export default function NotFound() {
   return (
     <main id="main-content" tabIndex={-1}>
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <p className="text-sm font-bold uppercase tracking-wide text-gov-alert">404</p>
+        <p className="text-sm font-bold text-gov-alert">404</p>
         <h1 className="mt-2 text-4xl font-bold text-gov-navy">{strings.notFound.heading}</h1>
         <p className="mt-3 max-w-[70ch] text-gov-slate">{strings.notFound.intro}</p>
 
@@ -28,7 +28,7 @@ export default function NotFound() {
           <li>
             <Link
               href="/"
-              className="flex min-h-[44px] items-center rounded-lg border border-gov-border bg-gov-surface px-5 py-4 font-medium text-gov-navy shadow-card hover:border-gov-blue"
+              className="flex min-h-[44px] items-center border-t border-gov-border py-4 font-medium text-gov-navy shadow-card hover:border-gov-blue"
             >
               {strings.nav.home}
             </Link>
@@ -37,7 +37,7 @@ export default function NotFound() {
             <li key={section.id}>
               <Link
                 href={section.href}
-                className="flex min-h-[44px] items-center rounded-lg border border-gov-border bg-gov-surface px-5 py-4 font-medium text-gov-navy shadow-card hover:border-gov-blue"
+                className="flex min-h-[44px] items-center border-t border-gov-border py-4 font-medium text-gov-navy shadow-card hover:border-gov-blue"
               >
                 {language === "es" ? section.labelEs : section.label}
               </Link>
@@ -46,7 +46,7 @@ export default function NotFound() {
           <li>
             <Link
               href="/site-map"
-              className="flex min-h-[44px] items-center rounded-lg border border-gov-border bg-gov-surface px-5 py-4 font-medium text-gov-navy shadow-card hover:border-gov-blue"
+              className="flex min-h-[44px] items-center border-t border-gov-border py-4 font-medium text-gov-navy shadow-card hover:border-gov-blue"
             >
               {strings.siteMap.heading}
             </Link>

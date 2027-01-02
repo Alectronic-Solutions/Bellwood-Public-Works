@@ -13,6 +13,7 @@ export interface Service {
   contactPhone?: string;
   contactEmail?: string;
   es: {
+    photoAlt: string;
     name: string;
     category: string;
     summary: string;
@@ -60,6 +61,32 @@ export interface Meeting {
   };
 }
 
+/** One thing you can point to in the street picture on the home page. */
+export interface Problem {
+  id: string;
+  label: string;
+  heading: string;
+  who: string;
+  body: string;
+  formId?: string;
+  /** Set when calling is the right first step. Shown before the division's own number. */
+  urgentPhone?: string;
+  serviceSlug: string;
+  /** On wide screens the label hangs below its spot, to stay clear of a neighbor. */
+  labelBelow?: boolean;
+  /** Position in the wide and the phone picture, in percent. */
+  wide: { x: number; y: number };
+  phone: { x: number; y: number };
+  /** How the wide picture is scaled and then shifted, in percent of itself, to show the spot up close. */
+  camera: { zoom: number; x: number; y: number };
+  es: {
+    label: string;
+    heading: string;
+    who: string;
+    body: string;
+  };
+}
+
 export interface FormDoc {
   id: string;
   title: string;
@@ -82,6 +109,8 @@ export interface Department {
   phone: string;
   email: string;
   hours: string;
+  /** Decorative photo of the work this division does. */
+  photo: string;
   es: {
     name: string;
     hours: string;
@@ -95,8 +124,6 @@ export interface StaffMember {
   department: string;
   extension: string;
   email: string;
-  photo: string;
-  photoAlt: string;
   es: {
     title: string;
     department: string;
@@ -122,6 +149,15 @@ export interface Project {
 }
 
 export interface UIStrings {
+  sampleBar: {
+    label: string;
+    long: string;
+    short: string;
+    text: string;
+    textShort: string;
+    more: string;
+    close: string;
+  };
   nav: {
     home: string;
     services: string;
@@ -183,8 +219,6 @@ export interface UIStrings {
     languageAssistance: string;
   };
   alert: {
-    pauseScrolling: string;
-    resumeScrolling: string;
     urgentLabel: string;
     archivedLabel: string;
   };
@@ -210,6 +244,9 @@ export interface UIStrings {
     projectsIntro: string;
     projectStatusLabel: string;
     projectBudgetLabel: string;
+    pauseMotion: string;
+    playMotion: string;
+    todayLabel: string;
     projectTimelineLabel: string;
     popularFormsHeading: string;
     viewAllForms: string;
@@ -217,11 +254,16 @@ export interface UIStrings {
     contactCtaHeading: string;
     contactCtaIntro: string;
     reportIssueCta: string;
-    heroEyebrow: string;
-    heroSearchLabel: string;
-    heroSearchPlaceholder: string;
-    popularSearchesLabel: string;
-    popularSearches: { label: string; query: string }[];
+    streetHeading: string;
+    streetIntro: string;
+    streetPictureAlt: string;
+    streetListLabel: string;
+    streetOther: string;
+    streetBack: string;
+    streetHandledBy: string;
+    streetCallNow: string;
+    streetCallOffice: string;
+    streetMore: string;
     reportHeading: string;
     reportBody: string;
     emergencyNote: string;
@@ -267,7 +309,8 @@ export interface UIStrings {
     categoryFilterLabel: string;
     allCategoriesLabel: string;
     resultsCount: string;
-    emptyState: string;
+    /** Heading over other services at the end of a service page. */
+    moreHeading: string;
   };
   notices: {
     yearFilterLabel: string;
@@ -302,6 +345,7 @@ export interface UIStrings {
     fileSizeLabel: string;
   };
   contactForm: {
+    heading: string;
     legendYourInfo: string;
     legendYourMessage: string;
     nameLabel: string;
@@ -318,7 +362,7 @@ export interface UIStrings {
     messageRequiredError: string;
     errorSummaryHeading: string;
     submitLabel: string;
-    successMessage: string;
+    requiredNote: string;
     demoNote: string;
     requiredMarker: string;
   };
@@ -350,6 +394,8 @@ export interface UIStrings {
     collectBody: string;
     cookiesHeading: string;
     cookiesBody: string;
+    chatHeading: string;
+    chatBody: string;
     thirdPartyHeading: string;
     thirdPartyBody: string;
     retentionHeading: string;

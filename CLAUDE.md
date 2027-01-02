@@ -11,16 +11,33 @@ It is NOT a real government site and must never be mistaken for one.
   heading order with no skipped levels.
 - A persistent demo disclosure must appear on every page. It lives in the footer
   copyright line (footer.copyright in /content), which reads "This is a
-  demonstration website and does not represent a real municipality." The separate
-  header and footer notice banners were removed on request, so this line is now the
-  only disclosure on the site and must not be removed as well.
+  demonstration website and does not represent a real municipality." It must
+  not be removed. A thin bar at the top (SampleBar.tsx) also says it is a sample site; the visitor
+  can close that one, so it never replaces the footer line.
 - All pages must carry noindex, nofollow meta tags.
 - No em dashes anywhere in copy or content.
 - No lorem ipsum. Write plausible municipal content.
-- Motion is minimal and always respects prefers-reduced-motion.
+- Motion is quiet and always respects prefers-reduced-motion (Alec asked for movement on 2026-12-31,
+  so this replaces the older "nothing moves by itself" rule). In the street picture, drops land in the
+  standing water and the leaves stir: `components/living/` redraws the photograph on a canvas,
+  starting a few seconds after load, only on screen, until "Pause motion" (`StillButton`). The camera
+  move still answers a click, and phones never load it. Everything else moves only with the scroll, in
+  CSS alone (end of `globals.css`): rules and bars draw in, the top photo of an interior page drifts,
+  headings and service photos slide up into focus, table rows slide in. Alec asked for these reveals on
+  2026-12-31. They use position, blur and clipping, never opacity, and whatever has keyboard focus is
+  in place.
+- Interior pages take `headerImage` ("/images/headers/x.avif", with an "x-small.avif" beside it for
+  phones). `ServiceLinks` (photo and name, from 640 pixel copies in `public/images/thumbs`) and `FilterTabs` (every filter in view) are shared.
+- No boxes around lists. Services are a photo and a name, projects are bars on one shared calendar
+  (`ProjectBars.tsx`, drawn from the `{month:...}` tokens in each timeline).
+- The scroll bar at the right is plain navy on grey (end of `globals.css`). There is no progress line on top: this is a city site.
+- Phone numbers inside a sentence go through `PhoneText`, so they are tap-to-call and never split over two lines.
+- Divider lines ease out at both ends (`--rule-soft`, `--rule-firm` at the end of `globals.css`; Alec asked
+  on 2027-01-01). Buttons and form fields keep a full border. The address names no state or ZIP code.
+- No uppercase labels or label lines above headings.
 
 ## Stack
-Next.js 14 App Router, TypeScript, Tailwind CSS, lucide-react.
+Next.js 15 App Router, TypeScript, Tailwind CSS, lucide-react.
 Static export (output: 'export') deployed to GitHub Pages under /Bellwood-Public-Works.
 The base path comes from the BASE_PATH env var, set only by the deploy job.
 No Framer Motion. No shadcn/ui. Components are handcoded.
@@ -70,7 +87,24 @@ per variant. No hardcoded content inside components.
 - /content/notices.ts
 - /content/meetings.ts
 - /content/forms.ts
+- /content/problems.ts (the six problems in the street picture, with their positions)
+- /content/chat.ts (chat wording)
 - /content/en.ts and /content/es.ts for UI strings
+
+The chat reads public/chat-profile.json. Rebuild it after changing phones, hours or services.
+
+## Forms, chat and security (Alec, 2027-01-01)
+- Every form is for trying out. It checks the answers, then opens one window ("Thank you. If you like this demo, contact Alec."
+  with the text and email links). It also says nothing was sent or saved, because nothing is. `ThankYou.tsx` is the window; the same one is on every demo.
+- The chat opens from a plain "Ask a question" link that sits flat on the bottom edge, and from the same link in the footer
+  (`data-chat-slot`).  No bubble, icon or shadow. The link hides while the footer one is on screen.
+- The build ends with `scripts/secure.mjs`. It writes a security policy into every page (only this site's own scripts run, each named by its
+  hash, and no form can post anywhere) and into `out/_headers`. A new outside address has to be added there or the browser blocks it.
+- Before publishing: `npm audit` shows 0, axe finds nothing on any page, and the keyboard focus is never under the header or the chat link.
+  In Windows high contrast a filled button keeps an edge and a chosen one keeps its own colour (end of `globals.css`).
+- PDFs are written at build time as tagged, accessible files (PDF/UA-1) by `lib/pdf/pdf.ts` from `lib/documents.ts`, `content/form-fields.ts` and `content/meeting-records.ts`, with no package. Real headings, tables, reading
+  order and labelled boxes that can be filled in. After changing them, check with veraPDF and look at the pages.
+- `content/forms.ts` lists each file's true size, and a test compares them.
 
 ## Working style
 Provide complete file replacements. Never partial edits, snippets, or

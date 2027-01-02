@@ -3,17 +3,19 @@ import { useId } from "react";
 interface CivicSealProps {
   className?: string;
   variant?: "navy" | "white";
+  /** Set when the words beside it already say whose seal it is. */
+  decorative?: boolean;
 }
 
-export function CivicSeal({ className, variant = "navy" }: CivicSealProps) {
+export function CivicSeal({ className, variant = "navy", decorative = false }: CivicSealProps) {
   const uid = useId();
   const topArcId = `${uid}-seal-top-arc`;
   const bottomArcId = `${uid}-seal-bottom-arc`;
   const color = variant === "white" ? "#FFFFFF" : "#1B3A5C";
 
   return (
-    <svg viewBox="0 0 100 100" role="img" aria-labelledby={`${uid}-title`} className={className}>
-      <title id={`${uid}-title`}>Seal of the City of Bellwood, founded 1889</title>
+    <svg viewBox="0 0 100 100" {...(decorative ? { "aria-hidden": true } : { role: "img", "aria-labelledby": `${uid}-title` })} className={`${variant === "navy" ? "city-seal " : ""}${className ?? ""}`}>
+      {decorative ? null : <title id={`${uid}-title`}>Seal of the City of Bellwood, founded 1889</title>}
       <circle cx="50" cy="50" r="47" fill="none" stroke={color} strokeWidth="3" />
       <circle cx="50" cy="50" r="39" fill="none" stroke={color} strokeWidth="1.5" />
       <path id={topArcId} d="M 15 50 A 35 35 0 0 1 85 50" fill="none" />

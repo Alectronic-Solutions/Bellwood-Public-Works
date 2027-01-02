@@ -1,6 +1,15 @@
 import type { UIStrings } from "./types";
 
 export const en: UIStrings = {
+  sampleBar: {
+    label: "About this sample site",
+    long: "This is a sample site. Yours could look this good.",
+    short: "Sample site. Want one like it?",
+    text: "Text Alec at (209) 920-7285",
+    textShort: "Text Alec",
+    more: "See what I build",
+    close: "Close the sample site bar",
+  },
   nav: {
     home: "Home",
     services: "Services",
@@ -19,10 +28,10 @@ export const en: UIStrings = {
     mobileNavClose: "Close menu",
     agencyName: "City of Bellwood",
     agencyParent: "Department of Public Works",
-    homeLink: "Bellwood Public Works home",
-    seatUnder: "Decrease text size",
-    seatOver: "Increase text size",
-    seatReset: "Reset text size",
+    homeLink: "home page",
+    seatUnder: "A-, smaller text",
+    seatOver: "A+, larger text",
+    seatReset: "A, normal text size",
     textSizeGroupLabel: "Text size",
     textSizeNormal: "Text size: normal",
     textSizeLarge: "Text size: large",
@@ -41,10 +50,10 @@ export const en: UIStrings = {
     officeHoursHeading: "Office Hours",
     officeHours: "Monday through Friday, 8:00 AM to 4:30 PM. Closed on observed city holidays.",
     addressLine1: "100 Municipal Way",
-    addressLine2: "Bellwood, ST 55501",
-    phone: "(555) 011-2200",
-    tty: "TTY: (555) 011-2299",
-    phone2: "Non-emergency after hours: (555) 011-2911",
+    addressLine2: "Bellwood",
+    phone: "(555) 555-0100",
+    tty: "TTY: (555) 555-0199",
+    phone2: "Non-emergency after hours: (555) 555-0191",
     email: "info@bellwoodpublicworks.example",
     accessibilityStatement: "Accessibility Statement",
     nonDiscrimination:
@@ -61,11 +70,9 @@ export const en: UIStrings = {
     backToTop: "Back to top",
     navLabel: "Footer",
     languageAssistance:
-      "Language assistance: interpretation and translation services are available at no cost. Call (555) 011-2200 or ask at any Public Works service counter.",
+      "Language assistance: interpretation and translation services are available at no cost. Call (555) 555-0100 or ask at any Public Works service counter.",
   },
   alert: {
-    pauseScrolling: "Pause scrolling notices",
-    resumeScrolling: "Resume scrolling notices",
     urgentLabel: "Urgent notice",
     archivedLabel: "Archived",
   },
@@ -92,6 +99,9 @@ export const en: UIStrings = {
     projectsIntro: "A look at active infrastructure work happening around Bellwood.",
     projectStatusLabel: "Status",
     projectBudgetLabel: "Budget",
+    pauseMotion: "Pause motion",
+    playMotion: "Play motion",
+    todayLabel: "Today",
     projectTimelineLabel: "Timeline",
     popularFormsHeading: "Popular Forms",
     viewAllForms: "View all forms",
@@ -100,17 +110,16 @@ export const en: UIStrings = {
     contactCtaIntro:
       "Reach the Public Works office directly, or submit a service request for a pothole, streetlight outage, or other issue.",
     reportIssueCta: "Report a problem",
-    heroEyebrow: "City of Bellwood",
-    heroSearchLabel: "How can we help you today?",
-    heroSearchPlaceholder: "Search services, notices, and forms",
-    popularSearchesLabel: "Popular searches",
-    popularSearches: [
-      { label: "Trash pickup", query: "trash" },
-      { label: "Water bill", query: "billing" },
-      { label: "Potholes", query: "pothole" },
-      { label: "Building permits", query: "permit" },
-      { label: "Snow routes", query: "snow" },
-    ],
+    streetHeading: "See a problem on your street?",
+    streetIntro: "Point to it in the picture. You get the division that fixes it, the form to send and the number to call.",
+    streetPictureAlt: "A residential street in Bellwood after rain, with a pothole, a street light on a rusted pole, trash carts left at the curb, water running from a crack in the road, a fallen tree limb and a cracked sidewalk.",
+    streetListLabel: "Choose the problem",
+    streetOther: "Something else? See all services",
+    streetBack: "Back to the whole street",
+    streetHandledBy: "Handled by",
+    streetCallNow: "Call now, any hour:",
+    streetCallOffice: "Call",
+    streetMore: "About",
     reportHeading: "See a problem? Let us know.",
     reportBody:
       "Report potholes, streetlight outages, missed collections, illegal dumping, and other non-emergency issues. Most requests are reviewed by the responsible division within one business day.",
@@ -160,7 +169,7 @@ export const en: UIStrings = {
     categoryFilterLabel: "Filter by category",
     allCategoriesLabel: "All categories",
     resultsCount: "Showing {count} of {total} services",
-    emptyState: "No services match the selected category.",
+    moreHeading: "More from Public Works",
   },
   notices: {
     yearFilterLabel: "Filter by year",
@@ -195,6 +204,7 @@ export const en: UIStrings = {
     fileSizeLabel: "File size",
   },
   contactForm: {
+    heading: "Send a message",
     legendYourInfo: "Your information",
     legendYourMessage: "Your message",
     nameLabel: "Full name",
@@ -211,8 +221,8 @@ export const en: UIStrings = {
     messageRequiredError: "Enter a message.",
     errorSummaryHeading: "There is a problem with your submission",
     submitLabel: "Send message",
-    successMessage: "Thank you. Your message has been received.",
-    demoNote: "This is a demonstration form. Submissions are not sent or stored.",
+    requiredNote: "Fields marked * are required.",
+    demoNote: "This is a sample form. Nothing you type is sent or saved.",
     requiredMarker: "required",
   },
   accessibility: {
@@ -221,14 +231,14 @@ export const en: UIStrings = {
       "Bellwood Public Works is committed to ensuring digital accessibility for people of all abilities. We are actively working to increase the accessibility and usability of this website.",
     standardsHeading: "Conformance status",
     standardsBody:
-      "This website is designed to conform to the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA and Section 508 of the Rehabilitation Act. These standards cover keyboard navigation, visible focus indicators, sufficient color contrast, semantic landmarks, meaningful alternative text for images, and a logical heading structure. We consider the site substantially conformant, with the exceptions listed under known limitations below.",
+      "This website is designed to conform to the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA and Section 508 of the Rehabilitation Act. These standards cover keyboard navigation, visible focus indicators, sufficient color contrast, semantic landmarks, meaningful alternative text for images, and a logical heading structure. We found nothing that fails these standards in our latest checks. What we could not check, and what we would like to do better, is listed under known limitations below.",
     testingHeading: "How this site is tested",
     testingBody:
       "Accessibility is verified on every change rather than reviewed once. Both of the following run before any update reaches this site.",
     testingAutomated:
       "Automated: every page template is checked with axe-core against the WCAG 2.1 A and AA rule sets, plus the Section 508 rules, in a real browser at both desktop and mobile widths. Interactive states are included, such as the mobile menu opened, a navigation dropdown expanded, and the contact form after a failed submission. A single violation fails the build and blocks the deployment.",
     testingManual:
-      "Manual: keyboard-only navigation from the skip link through the footer, screen reader review of landmarks and heading order in both English and Spanish, the page at 200 percent browser zoom combined with the text size control, and the site under an operating system setting of reduced motion. Automated tools catch only part of what matters, so this pass is what confirms the site is genuinely usable.",
+      "Manual: keyboard-only navigation from the skip link through the footer, review of the landmarks, headings and control names that a screen reader is given in both English and Spanish, the page at 200 percent browser zoom combined with the text size control, and the site with reduced motion and high contrast colors switched on. Every PDF is also checked against the PDF/UA-1 standard with veraPDF. Automated tools catch only part of what matters, so both kinds of check are needed.",
     featuresHeading: "Accessibility features",
     features: [
       "A skip link that moves keyboard focus directly to the main content of every page.",
@@ -238,14 +248,16 @@ export const en: UIStrings = {
       "A text size control that scales the whole page up to 125 percent, remembered between visits and applied before the page paints.",
       "Full English and Spanish content, including the accessible names of landmarks and controls.",
       "Touch targets of at least 44 by 44 pixels throughout.",
-      "No automatically moving content, and all remaining transitions are disabled when the operating system requests reduced motion.",
+      "Only the street picture on the home page moves by itself, and a \"Pause motion\" button beside it stops that. Everything else moves only as you scroll, and nothing moves when your device asks for reduced motion.",
+      "Agendas, minutes and forms in PDF with real headings, lists and reading order, and boxes that can be filled in with a keyboard and announce their own labels.",
       "Form fields with persistent visible labels, errors announced through an error summary, and no reliance on color alone to convey meaning.",
     ],
     limitationsHeading: "Known limitations",
     limitationsBody:
       "We would rather name these plainly than claim full conformance. Each one is something we can help with directly in the meantime.",
     limitations: [
-      "Downloadable documents are provided as plain PDFs and are not tagged to the PDF/UA standard. If you need the contents of any form or agenda in an accessible format, contact us and we will provide it as accessible HTML, large print, or plain text.",
+      "The site has not yet been tested by people who use screen readers, switches or magnifiers every day. Our own checks cannot stand in for that.",
+      "The PDF documents are in English only. Call us for a Spanish copy, or for large print or plain text.",
       "The language toggle changes the page in place rather than switching to a separate Spanish web address, so a Spanish version cannot yet be bookmarked or shared as its own link.",
       "Site search matches on words rather than meaning, so a phrase that does not appear in the page text may return nothing even when a relevant page exists. The site map lists every page as an alternative.",
     ],
@@ -262,13 +274,16 @@ export const en: UIStrings = {
     intro:
       "Bellwood Public Works respects the privacy of everyone who visits this website. This policy explains what information the department collects online, how it is used, and the choices available to you.",
     demoNote:
-      "Because this is a demonstration site, no information you enter here is transmitted, stored, or reviewed by anyone. Forms are not connected to a server and search runs entirely in your browser.",
+      "This is a demonstration site. The forms on it are not connected to a server, and the site search runs entirely in your browser. The one exception is the chat, described below: what you type there is sent to an AI service so it can answer.",
     collectHeading: "Information we collect",
     collectBody:
       "The department does not require you to provide personal information to browse this website. When you submit a service request, a permit application, or a contact form, we collect only the information needed to respond, which typically includes your name, address, telephone number, and email address. Web servers routinely log the page requested, the date and time, and a truncated network address for security and capacity planning.",
     cookiesHeading: "Cookies and local storage",
     cookiesBody:
       "This website does not use advertising cookies or cross-site tracking. Your language selection and text size preference are saved in your browser's local storage so the site remembers them on your next visit. That information stays on your device and is never sent to the department. Clearing your browser data removes it.",
+    chatHeading: "The chat assistant",
+    chatBody:
+      "The chat is answered by an AI model, not by city staff, and it can be wrong. The words you type are sent to Cloudflare, which runs the model, and are used only to write the reply. The site keeps no copy of the conversation, and it clears when you leave the page. Do not type personal information into it.",
     thirdPartyHeading: "Third party services",
     thirdPartyBody:
       "Some pages link to services operated by other agencies or vendors, such as an online payment processor or a state records portal. Those services have their own privacy policies, and this policy does not apply once you leave this website. Review the policy of any site before providing personal information.",

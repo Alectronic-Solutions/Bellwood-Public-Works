@@ -54,7 +54,7 @@ export default function FormsPage() {
       wide
       section={section}
       currentHref="/forms"
-      headerImage="/images/headers/forms.jpg"
+      headerImage="/images/headers/paperwork.avif"
       breadcrumbs={[{ label: strings.pages.formsHeading }]}
       heading={strings.pages.formsHeading}
       intro={strings.pages.formsIntro}
@@ -112,22 +112,22 @@ export default function FormsPage() {
 
       {filtered.length > 0 ? (
         <>
-          <ul className="mt-4 flex flex-col gap-3 sm:hidden">
+          <ul className="mt-4 sm:hidden">
             {filtered.map((form) => (
-              <li key={form.id} className="border border-gov-border p-4">
+              <li key={form.id} className="border-t border-gov-border py-5">
                 <a href={withBasePath(form.fileUrl)} className="font-medium link-body">
                   {form.title}
                 </a>
                 <p className="mt-1 text-gov-slate">{form.description}</p>
                 <dl className="mt-2 space-y-1 text-sm text-gov-slate">
                   <div className="flex gap-2">
-                    <dt className="font-semibold">Category:</dt>
+                    <dt className="font-semibold">{strings.tables.category}:</dt>
                     <dd>{form.category}</dd>
                   </div>
                   <div className="flex gap-2">
                     <dt className="font-semibold">{strings.forms.fileSizeLabel}:</dt>
                     <dd>
-                      {form.fileType}, {form.fileSizeLabel}
+                      {strings.meetings.pdfFormat}, {form.fileSizeLabel}
                     </dd>
                   </div>
                   <div className="flex gap-2">
@@ -166,14 +166,14 @@ export default function FormsPage() {
                         {form.title}
                         <span className="sr-only">
                           {" "}
-                          ({form.fileType}, {form.fileSizeLabel})
+                          ({strings.meetings.pdfFormat}, {form.fileSizeLabel})
                         </span>
                       </a>
                       <p className="mt-1 text-gov-slate">{form.description}</p>
                     </td>
                     <td className="px-3 py-2 text-gov-slate">{form.category}</td>
-                    <td className="px-3 py-2 text-gov-slate">
-                      {form.fileType}, {form.fileSizeLabel}
+                    <td className="whitespace-nowrap px-3 py-2 text-gov-slate">
+                      {strings.meetings.pdfFormat}, {form.fileSizeLabel}
                     </td>
                     <td className="whitespace-nowrap px-3 py-2 text-gov-slate">
                       {formatDate(form.lastUpdated, language)}

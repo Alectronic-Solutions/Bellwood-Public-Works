@@ -34,7 +34,7 @@ A single violation fails the build and blocks the deploy.
 
 | | |
 |---|---|
-| Framework | Next.js 14, App Router, `output: 'export'` |
+| Framework | Next.js 15, App Router, `output: 'export'` |
 | Language | TypeScript, strict |
 | Styling | Tailwind CSS, no component library |
 | Icons | lucide-react |
@@ -53,6 +53,26 @@ That includes both languages: [`en.ts`](content/en.ts) and [`es.ts`](content/es.
 translations covering not just visible copy but the accessible names of landmarks and controls, so
 a Spanish screen reader user is not read English page structure.
 
+**The street.** The home page opens on a picture of a Bellwood block with six problems in it.
+Each one is a real button. Choosing it moves the camera there and shows the division that fixes
+it, the form and the number to call. It is one very large picture, made with an AI image tool for
+this demonstration, cut into a wide view and six close views (AVIF). The camera move is a CSS zoom
+of the wide view with the close one fading in over it, so there is no 3D library and no frame
+sequence. It is only for wide screens with motion allowed, lasts about a second, and only ever
+answers a choice the visitor made. Between choices, drops land in the standing water and the leaves
+stir: [`components/living`](components/living) redraws the photo on a WebGL canvas, with a pause button,
+and never under reduced motion. Positions, zooms and answers live in
+[`content/problems.ts`](content/problems.ts).
+
+**Photos.** The page header and service photos come from Pexels (free license, no credit needed):
+21175606, 37500467, 32102996, 1370294, 17133575, 8205064, 20323932, 35030442 and 6169648. Lettering
+that named a real town or company is cropped out or painted over.
+
+**The chat.** An AI assistant answers in English or Spanish from
+[`public/chat-profile.json`](public/chat-profile.json), which is built from these pages. Rebuild
+that file after changing phone numbers, hours or services. It says it is an AI for a fictional
+city, and gas leaks, downed wires and similar emergencies get a fixed reply to call 911.
+
 **Dates keep themselves current.** A demo whose "Upcoming Meetings" list is empty looks abandoned.
 Content dates are stored against a fixed anchor and shifted forward at build time by whole weeks,
 so recurring meetings keep their weekday and the schedule always has genuinely upcoming entries.
@@ -61,8 +81,10 @@ moves with the notice rather than contradicting it. See [`lib/dates.ts`](lib/dat
 scheduled rebuild keeps the deployed site current without anyone touching the repo.
 
 **Downloads are real.** The site advertises 60+ agendas, minutes, and forms with a file type and
-size beside each one. [`scripts/generate-documents.mjs`](scripts/generate-documents.mjs) reads the
-built HTML and writes a real PDF for every one of them, so no download is a dead link.
+size beside each one. [`lib/documents.ts`](lib/documents.ts) makes every one of them during the build
+from the same content as the pages, through the route in `app/documents/`. They are tagged to PDF/UA-1
+(headings, lists, reading order) and the forms can be filled in. What each form asks is in
+`content/form-fields.ts`, and what each meeting took up is in `content/meeting-records.ts`.
 
 **Search runs in the browser.** There is no server, so [`lib/search.ts`](lib/search.ts) indexes the
 content files directly and matches accent-folded terms across services, notices, meetings, forms,

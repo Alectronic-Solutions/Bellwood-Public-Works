@@ -1,13 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./sample-bar.css";
 import { LanguageProvider } from "@/lib/i18n";
 import { TextSizeProvider } from "@/lib/textSize";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { PrimaryNav } from "@/components/layout/PrimaryNav";
+import SampleBar from "@/components/layout/SampleBar";
 import { AlertBanner } from "@/components/layout/AlertBanner";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { ChatLoader } from "@/components/chat/ChatLoader";
 
 const publicSans = localFont({
   src: [
@@ -55,11 +58,13 @@ export default function RootLayout({
         <LanguageProvider>
           <TextSizeProvider>
             <SkipLink />
+            <SampleBar />
             <AlertBanner />
             <SiteHeader />
             <PrimaryNav />
             {children}
             <SiteFooter />
+            <ChatLoader />
           </TextSizeProvider>
         </LanguageProvider>
       </body>

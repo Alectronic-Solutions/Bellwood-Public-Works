@@ -9,7 +9,7 @@ export const forms: FormDoc[] = [
     category: "Permits",
     fileUrl: "/documents/forms/residential-building-permit.pdf",
     fileType: "PDF",
-    fileSizeLabel: "210 KB",
+    fileSizeLabel: "56 KB",
     lastUpdated: "2026-02-10",
     featured: true,
     es: {
@@ -26,7 +26,7 @@ export const forms: FormDoc[] = [
     category: "Permits",
     fileUrl: "/documents/forms/commercial-building-permit.pdf",
     fileType: "PDF",
-    fileSizeLabel: "268 KB",
+    fileSizeLabel: "58 KB",
     lastUpdated: "2026-02-10",
     es: {
       title: "Solicitud de Permiso de Construcción Comercial",
@@ -43,7 +43,7 @@ export const forms: FormDoc[] = [
     category: "Permits",
     fileUrl: "/documents/forms/right-of-way-permit.pdf",
     fileType: "PDF",
-    fileSizeLabel: "224 KB",
+    fileSizeLabel: "52 KB",
     lastUpdated: "2026-01-08",
     es: {
       title: "Permiso de Trabajo en Derecho de Vía",
@@ -60,7 +60,7 @@ export const forms: FormDoc[] = [
     category: "Permits",
     fileUrl: "/documents/forms/driveway-apron-permit.pdf",
     fileType: "PDF",
-    fileSizeLabel: "142 KB",
+    fileSizeLabel: "51 KB",
     lastUpdated: "2025-09-19",
     es: {
       title: "Solicitud de Permiso de Entrada de Vehículos",
@@ -76,7 +76,7 @@ export const forms: FormDoc[] = [
     category: "Permits",
     fileUrl: "/documents/forms/encroachment-permit.pdf",
     fileType: "PDF",
-    fileSizeLabel: "176 KB",
+    fileSizeLabel: "50 KB",
     lastUpdated: "2025-11-03",
     es: {
       title: "Permiso de Invasión del Derecho de Vía",
@@ -91,7 +91,7 @@ export const forms: FormDoc[] = [
     category: "Permits",
     fileUrl: "/documents/forms/sign-permit-application.pdf",
     fileType: "PDF",
-    fileSizeLabel: "188 KB",
+    fileSizeLabel: "55 KB",
     lastUpdated: "2025-05-27",
     es: {
       title: "Solicitud de Permiso de Letrero Comercial",
@@ -106,7 +106,7 @@ export const forms: FormDoc[] = [
     category: "Permits",
     fileUrl: "/documents/forms/demolition-permit.pdf",
     fileType: "PDF",
-    fileSizeLabel: "154 KB",
+    fileSizeLabel: "56 KB",
     lastUpdated: "2025-07-14",
     es: {
       title: "Solicitud de Permiso de Demolición",
@@ -121,7 +121,7 @@ export const forms: FormDoc[] = [
     category: "Applications",
     fileUrl: "/documents/forms/variance-application.pdf",
     fileType: "PDF",
-    fileSizeLabel: "204 KB",
+    fileSizeLabel: "46 KB",
     lastUpdated: "2025-10-16",
     es: {
       title: "Solicitud de Variancia de Zonificación",
@@ -137,7 +137,7 @@ export const forms: FormDoc[] = [
     category: "Applications",
     fileUrl: "/documents/forms/rezoning-application.pdf",
     fileType: "PDF",
-    fileSizeLabel: "232 KB",
+    fileSizeLabel: "49 KB",
     lastUpdated: "2026-03-01",
     es: {
       title: "Solicitud de Recalificación de Zonificación",
@@ -153,7 +153,7 @@ export const forms: FormDoc[] = [
     category: "Applications",
     fileUrl: "/documents/forms/pavilion-reservation.pdf",
     fileType: "PDF",
-    fileSizeLabel: "158 KB",
+    fileSizeLabel: "48 KB",
     lastUpdated: "2026-04-01",
     featured: true,
     es: {
@@ -170,7 +170,7 @@ export const forms: FormDoc[] = [
     category: "Applications",
     fileUrl: "/documents/forms/special-event-application.pdf",
     fileType: "PDF",
-    fileSizeLabel: "246 KB",
+    fileSizeLabel: "50 KB",
     lastUpdated: "2026-05-11",
     es: {
       title: "Solicitud de Permiso para Evento Especial",
@@ -187,7 +187,7 @@ export const forms: FormDoc[] = [
     category: "Applications",
     fileUrl: "/documents/forms/recreation-program-registration.pdf",
     fileType: "PDF",
-    fileSizeLabel: "132 KB",
+    fileSizeLabel: "46 KB",
     lastUpdated: "2026-01-15",
     es: {
       title: "Formulario de Inscripción a Programa Recreativo",
@@ -203,7 +203,7 @@ export const forms: FormDoc[] = [
     category: "Applications",
     fileUrl: "/documents/forms/employment-application.pdf",
     fileType: "PDF",
-    fileSizeLabel: "198 KB",
+    fileSizeLabel: "52 KB",
     lastUpdated: "2025-08-22",
     es: {
       title: "Solicitud de Empleo en Obras Públicas",
@@ -219,7 +219,7 @@ export const forms: FormDoc[] = [
     category: "Reports",
     fileUrl: "/documents/forms/service-request-form.pdf",
     fileType: "PDF",
-    fileSizeLabel: "112 KB",
+    fileSizeLabel: "49 KB",
     lastUpdated: "2026-03-05",
     featured: true,
     es: {
@@ -236,7 +236,7 @@ export const forms: FormDoc[] = [
     category: "Reports",
     fileUrl: "/documents/forms/sewer-backup-report.pdf",
     fileType: "PDF",
-    fileSizeLabel: "118 KB",
+    fileSizeLabel: "51 KB",
     lastUpdated: "2025-06-30",
     es: {
       title: "Formulario de Reporte de Retroceso de Alcantarillado",
@@ -252,7 +252,7 @@ export const forms: FormDoc[] = [
     category: "Reports",
     fileUrl: "/documents/forms/water-quality-complaint.pdf",
     fileType: "PDF",
-    fileSizeLabel: "108 KB",
+    fileSizeLabel: "53 KB",
     lastUpdated: "2025-07-08",
     es: {
       title: "Formulario de Queja por Calidad del Agua",
@@ -268,7 +268,7 @@ export const forms: FormDoc[] = [
     category: "Reports",
     fileUrl: "/documents/forms/streetlight-outage-report.pdf",
     fileType: "PDF",
-    fileSizeLabel: "96 KB",
+    fileSizeLabel: "42 KB",
     lastUpdated: "2025-04-21",
     es: {
       title: "Formulario de Reporte de Luz de Calle Apagada",
@@ -284,7 +284,7 @@ export const forms: FormDoc[] = [
     category: "Reports",
     fileUrl: "/documents/forms/illegal-dumping-report.pdf",
     fileType: "PDF",
-    fileSizeLabel: "104 KB",
+    fileSizeLabel: "45 KB",
     lastUpdated: "2025-05-06",
     es: {
       title: "Formulario de Reporte de Vertido Ilegal",
@@ -300,7 +300,7 @@ export const forms: FormDoc[] = [
     category: "Reports",
     fileUrl: "/documents/forms/tree-hazard-report.pdf",
     fileType: "PDF",
-    fileSizeLabel: "116 KB",
+    fileSizeLabel: "47 KB",
     lastUpdated: "2025-09-02",
     es: {
       title: "Formulario de Reporte de Árbol Peligroso",
@@ -317,7 +317,7 @@ export const forms: FormDoc[] = [
     category: "Public Records",
     fileUrl: "/documents/forms/public-records-request.pdf",
     fileType: "PDF",
-    fileSizeLabel: "134 KB",
+    fileSizeLabel: "48 KB",
     lastUpdated: "2025-11-14",
     es: {
       title: "Formulario de Solicitud de Registros Públicos",
@@ -333,7 +333,7 @@ export const forms: FormDoc[] = [
     category: "Public Records",
     fileUrl: "/documents/forms/records-request-fee-waiver.pdf",
     fileType: "PDF",
-    fileSizeLabel: "88 KB",
+    fileSizeLabel: "45 KB",
     lastUpdated: "2025-11-14",
     es: {
       title: "Solicitud de Exención de Tarifas de Registros Públicos",
@@ -349,7 +349,7 @@ export const forms: FormDoc[] = [
     category: "Public Records",
     fileUrl: "/documents/forms/meeting-minutes-archive-request.pdf",
     fileType: "PDF",
-    fileSizeLabel: "92 KB",
+    fileSizeLabel: "46 KB",
     lastUpdated: "2025-02-18",
     es: {
       title: "Formulario de Solicitud de Actas Históricas de Reuniones",
@@ -365,7 +365,7 @@ export const forms: FormDoc[] = [
     category: "Public Records",
     fileUrl: "/documents/forms/gis-data-request.pdf",
     fileType: "PDF",
-    fileSizeLabel: "126 KB",
+    fileSizeLabel: "48 KB",
     lastUpdated: "2025-12-09",
     es: {
       title: "Solicitud de Datos GIS y Mapas de Infraestructura",
@@ -381,7 +381,7 @@ export const forms: FormDoc[] = [
     category: "Utility Services",
     fileUrl: "/documents/forms/water-service-application.pdf",
     fileType: "PDF",
-    fileSizeLabel: "148 KB",
+    fileSizeLabel: "49 KB",
     lastUpdated: "2026-01-22",
     featured: true,
     es: {
@@ -397,7 +397,7 @@ export const forms: FormDoc[] = [
     category: "Utility Services",
     fileUrl: "/documents/forms/water-service-transfer.pdf",
     fileType: "PDF",
-    fileSizeLabel: "120 KB",
+    fileSizeLabel: "45 KB",
     lastUpdated: "2025-08-13",
     es: {
       title: "Formulario de Transferencia de Servicio de Agua",
@@ -413,7 +413,7 @@ export const forms: FormDoc[] = [
     category: "Utility Services",
     fileUrl: "/documents/forms/final-read-request.pdf",
     fileType: "PDF",
-    fileSizeLabel: "94 KB",
+    fileSizeLabel: "45 KB",
     lastUpdated: "2025-03-27",
     es: {
       title: "Solicitud de Lectura Final del Medidor",
@@ -429,7 +429,7 @@ export const forms: FormDoc[] = [
     category: "Utility Services",
     fileUrl: "/documents/forms/stormwater-credit-application.pdf",
     fileType: "PDF",
-    fileSizeLabel: "196 KB",
+    fileSizeLabel: "50 KB",
     lastUpdated: "2026-06-02",
     es: {
       title: "Solicitud de Crédito de Servicio de Aguas Pluviales",
@@ -445,7 +445,7 @@ export const forms: FormDoc[] = [
     category: "Utility Services",
     fileUrl: "/documents/forms/utility-billing-payment-plan.pdf",
     fileType: "PDF",
-    fileSizeLabel: "102 KB",
+    fileSizeLabel: "47 KB",
     lastUpdated: "2025-01-30",
     es: {
       title: "Solicitud de Plan de Pago de Facturación de Servicios",
@@ -462,7 +462,7 @@ export const forms: FormDoc[] = [
     category: "Contractor Documents",
     fileUrl: "/documents/forms/backflow-prevention-test-report.pdf",
     fileType: "PDF",
-    fileSizeLabel: "142 KB",
+    fileSizeLabel: "54 KB",
     lastUpdated: "2025-10-01",
     es: {
       title: "Informe de Prueba de Dispositivo de Prevención de Retroflujo",
@@ -478,7 +478,7 @@ export const forms: FormDoc[] = [
     category: "Contractor Documents",
     fileUrl: "/documents/forms/contractor-registration.pdf",
     fileType: "PDF",
-    fileSizeLabel: "168 KB",
+    fileSizeLabel: "46 KB",
     lastUpdated: "2026-01-05",
     es: {
       title: "Formulario de Registro de Contratista",
@@ -495,7 +495,7 @@ export const forms: FormDoc[] = [
     category: "Contractor Documents",
     fileUrl: "/documents/forms/certificate-of-insurance-form.pdf",
     fileType: "PDF",
-    fileSizeLabel: "86 KB",
+    fileSizeLabel: "48 KB",
     lastUpdated: "2025-06-11",
     es: {
       title: "Formulario de Presentación de Certificado de Seguro",
@@ -511,7 +511,7 @@ export const forms: FormDoc[] = [
     category: "Contractor Documents",
     fileUrl: "/documents/forms/prevailing-wage-certification.pdf",
     fileType: "PDF",
-    fileSizeLabel: "156 KB",
+    fileSizeLabel: "48 KB",
     lastUpdated: "2025-07-28",
     es: {
       title: "Formulario de Certificación de Salario Predominante",
@@ -527,7 +527,7 @@ export const forms: FormDoc[] = [
     category: "Contractor Documents",
     fileUrl: "/documents/forms/bid-bond-form.pdf",
     fileType: "PDF",
-    fileSizeLabel: "112 KB",
+    fileSizeLabel: "47 KB",
     lastUpdated: "2025-04-09",
     es: {
       title: "Formulario de Fianza de Oferta",

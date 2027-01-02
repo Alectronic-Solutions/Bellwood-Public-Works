@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { useLanguage, localize } from "@/lib/i18n";
@@ -11,17 +12,15 @@ import { projects } from "@/content/projects";
 import { forms } from "@/content/forms";
 import { quickActions } from "@/content/nav";
 import { HomeHero } from "@/components/layout/HomeHero";
+import { BarYears, ProjectBar, barRange } from "@/components/layout/ProjectBars";
 import { RelatedDocuments } from "@/components/layout/RelatedDocuments";
-import { quickActionIcons, serviceIcons } from "@/lib/icons";
+import { quickActionIcons } from "@/lib/icons";
 import { withBasePath } from "@/lib/basePath";
 
-// White text sits on each of these, and all four clear 4.5:1 against white.
-const projectStatusStyles: Record<string, string> = {
-  Planning: "bg-gov-slate",
-  Design: "bg-gov-slate",
-  "In Construction": "bg-gov-blue",
-  Completed: "bg-gov-success",
-};
+/** Enough of a notice to know whether to open it. */
+function firstSentence(body: string) {
+  return body.match(/^.*?[a-z]\.(?= |$)/)?.[0] ?? body;
+}
 
 function SectionHeader({
   id,
@@ -35,8 +34,8 @@ function SectionHeader({
   linkLabel?: string;
 }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1 border-b-2 border-gov-navy pb-2">
-      <h2 id={id} className="text-2xl font-bold text-gov-navy">
+    <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-1 section-rule pb-2">
+      <h2 id={id} className="text-2xl font-bold text-gov-navy sm:text-[1.75rem]">
         {title}
       </h2>
       {href && linkLabel ? (
@@ -66,7 +65,7 @@ export default function HomePage() {
   const upcomingMeetings = [...localizedMeetings]
     .filter((meeting) => meeting.date >= todayIso)
     .sort((a, b) => (a.date > b.date ? 1 : -1))
-    .slice(0, 4);
+    .slice(0, 3);
 
   const featuredServices = localizedServices.filter(
     (service, index, all) => all.findIndex((s) => s.category === service.category) === index,
@@ -78,8 +77,9 @@ export default function HomePage() {
     .map((project) => ({
       ...project,
       ...(language === "es" ? project.es : {}),
-      statusKey: project.status,
     }));
+
+  const projectRange = barRange(activeProjects.map((project) => project.timeline));
 
   const featuredForms = localizedForms.filter((form) => form.featured);
   const mainPhone = strings.footer.phone;
@@ -90,10 +90,10 @@ export default function HomePage() {
 
       <section aria-labelledby="home-actions-heading" className="border-b border-gov-border bg-gov-surface">
         <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
-          <h2 id="home-actions-heading" className="text-2xl font-bold text-gov-navy">
+          <h2 id="home-actions-heading" className="text-2xl font-bold text-gov-navy sm:text-[1.75rem]">
             {strings.header.quickActionsHeading}
           </h2>
-          <ul className="mt-5 grid grid-cols-1 gap-2 min-[400px]:grid-cols-2 sm:gap-4 md:grid-cols-4">
+          <ul className="mt-5 grid grid-cols-1 gap-x-8 border-b border-gov-control-border min-[400px]:grid-cols-2 md:grid-cols-4">
             {quickActions.map((action) => {
               const Icon = quickActionIcons[action.icon];
               const label = language === "es" ? action.labelEs : action.label;
@@ -101,11 +101,9 @@ export default function HomePage() {
                 <li key={action.label}>
                   <Link
                     href={action.href}
-                    className="group flex h-full min-h-[64px] items-center gap-3 rounded border border-gov-border bg-white px-3 py-3 shadow-card hover:border-gov-blue sm:flex-col sm:justify-center sm:gap-3 sm:px-4 sm:py-6 sm:text-center"
+                    className="action group flex h-full min-h-[72px] items-center gap-3 border-t border-gov-control-border py-4"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gov-navy text-white group-hover:bg-gov-blue sm:h-14 sm:w-14">
-                      {Icon ? <Icon className="h-5 w-5 sm:h-7 sm:w-7" aria-hidden="true" /> : null}
-                    </span>
+                    {Icon ? <Icon className="h-7 w-7 shrink-0 text-gov-blue" aria-hidden="true" /> : null}
                     <span className="text-base font-bold leading-snug text-gov-navy group-hover:underline">
                       {label}
                     </span>
@@ -118,8 +116,8 @@ export default function HomePage() {
       </section>
 
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-        <div className="grid gap-10 lg:grid-cols-3 lg:gap-12">
-          <section aria-labelledby="home-notices-heading" className="lg:col-span-2">
+        <div className="grid gap-10 lg:grid-cols-5 lg:gap-12">
+          <section aria-labelledby="home-notices-heading" className="lg:col-span-3">
             <SectionHeader
               id="home-notices-heading"
               title={strings.home.recentNoticesHeading}
@@ -129,15 +127,7 @@ export default function HomePage() {
             <ul className="divide-y divide-gov-border">
               {recentNotices.map((notice) => (
                 <li key={notice.id} className="py-5">
-                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-                    <span className="font-bold uppercase tracking-wide text-gov-slate">{notice.department}</span>
-                    {notice.urgent && notice.active ? (
-                      <span className="rounded bg-gov-alert px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-white">
-                        {strings.alert.urgentLabel}
-                      </span>
-                    ) : null}
-                  </p>
-                  <h3 className="mt-1 text-lg font-bold leading-snug">
+                  <h3 className="text-lg font-bold leading-snug">
                     <Link
                       href={`/notices/${notice.id}`}
                       className="text-gov-blue underline underline-offset-2 hover:text-gov-navy"
@@ -145,16 +135,19 @@ export default function HomePage() {
                       {notice.title}
                     </Link>
                   </h3>
-                  <p className="mt-1 line-clamp-2 text-gov-slate">{expandDateTokens(notice.body, language)}</p>
+                  <p className="mt-1 text-gov-slate">{firstSentence(expandDateTokens(notice.body, language))}</p>
                   <p className="mt-2 text-sm text-gov-slate">
-                    <time dateTime={notice.date}>{formatLongDate(notice.date, language)}</time>
+                    {notice.urgent && notice.active ? (
+                      <span className="font-bold text-gov-alert">{strings.alert.urgentLabel}. </span>
+                    ) : null}
+                    {notice.department}, <time dateTime={notice.date}>{formatLongDate(notice.date, language)}</time>
                   </p>
                 </li>
               ))}
             </ul>
           </section>
 
-          <section aria-labelledby="home-meetings-heading">
+          <section aria-labelledby="home-meetings-heading" className="lg:col-span-2">
             <SectionHeader
               id="home-meetings-heading"
               title={strings.home.upcomingMeetingsHeading}
@@ -170,10 +163,10 @@ export default function HomePage() {
                       {/* The date block repeats the date that follows in full, so it is
                           hidden from assistive technology to avoid reading it twice. */}
                       <div
-                        className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded bg-gov-navy text-white"
+                        className="flex h-16 w-16 shrink-0 flex-col items-center justify-center bg-gov-navy text-white"
                         aria-hidden="true"
                       >
-                        <span className="text-xs font-bold tracking-wide">{parts.month}</span>
+                        <span className="text-xs font-bold">{parts.month}</span>
                         <span className="text-2xl font-bold leading-none">{parts.day}</span>
                       </div>
                       <div className="min-w-0">
@@ -212,40 +205,38 @@ export default function HomePage() {
           </section>
         </div>
 
-        <section aria-labelledby="home-services-heading" className="mt-12">
+        <section aria-labelledby="home-services-heading" className="mt-16">
           <SectionHeader
             id="home-services-heading"
             title={strings.home.servicesShowcaseHeading}
             href="/services"
             linkLabel={strings.home.viewAllServices}
           />
-          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredServices.map((service) => {
-              const Icon = serviceIcons[service.icon];
-              return (
-                <li key={service.slug}>
-                  <Link
-                    href={`/services/${service.slug}`}
-                    className="group flex h-full gap-4 rounded border border-gov-border bg-white p-5 shadow-card hover:border-gov-blue"
-                  >
-                    {Icon ? <Icon className="mt-1 h-8 w-8 shrink-0 text-gov-blue" aria-hidden="true" /> : null}
-                    <span className="min-w-0">
-                      <span className="block text-xs font-bold uppercase tracking-wide text-gov-slate">
-                        {service.category}
-                      </span>
-                      <span className="mt-1 block text-lg font-bold leading-snug text-gov-navy group-hover:underline">
-                        {service.name}
-                      </span>
-                      <span className="mt-1 block text-sm text-gov-slate">{service.summary}</span>
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
+          <ul className="mt-6 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredServices.map((service) => (
+              <li key={service.slug}>
+                <Link href={`/services/${service.slug}`} className="group block">
+                  <span className="photo block aspect-[3/2]">
+                    {/* Decorative: the service name beside it says what it is. */}
+                    <Image
+                      src={withBasePath(service.photo)}
+                      alt=""
+                      width={1200}
+                      height={800}
+                      className="h-full w-full object-cover"
+                    />
+                  </span>
+                  <span className="mt-4 block text-xl font-bold leading-snug text-gov-navy underline-offset-4 group-hover:underline">
+                    {service.name}
+                  </span>
+                  <span className="mt-1 block text-gov-slate">{service.summary}</span>
+                </Link>
+              </li>
+            ))}
           </ul>
         </section>
 
-        <section aria-labelledby="home-projects-heading" className="mt-12">
+        <section aria-labelledby="home-projects-heading" className="mt-16">
           <SectionHeader
             id="home-projects-heading"
             title={strings.home.projectsHeading}
@@ -253,33 +244,25 @@ export default function HomePage() {
             linkLabel={strings.home.viewAllProjects}
           />
           <p className="mt-4 text-gov-slate">{strings.home.projectsIntro}</p>
-          <ul className="mt-5 grid gap-4 md:grid-cols-3">
-            {activeProjects.map((project) => (
-              <li key={project.id} className="flex flex-col rounded border border-gov-border bg-white shadow-card">
-                <div className="border-b border-gov-border p-5">
-                  <span
-                    className={`inline-block rounded px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-white ${
-                      projectStatusStyles[project.statusKey] ?? "bg-gov-slate"
-                    }`}
-                  >
-                    {project.status}
-                  </span>
-                  <h3 className="mt-3 text-lg font-bold leading-snug text-gov-navy">{project.name}</h3>
-                  <p className="mt-1 text-sm text-gov-slate">{project.division}</p>
-                </div>
-                <dl className="grid gap-3 bg-gov-surface p-5 text-sm">
+          <div className="bars mt-6">
+            <BarYears range={projectRange} />
+            <ul>
+              {activeProjects.map((project) => (
+                <li key={project.id} className="bar-row">
                   <div>
-                    <dt className="font-bold text-gov-navy">{strings.home.projectBudgetLabel}</dt>
-                    <dd className="text-gov-slate">{project.budget}</dd>
+                    <h3 className="text-lg font-bold leading-snug text-gov-navy">{project.name}</h3>
+                    <p className="mt-1 text-gov-slate">
+                      {project.status}, {project.budget}
+                    </p>
                   </div>
-                  <div>
-                    <dt className="font-bold text-gov-navy">{strings.home.projectTimelineLabel}</dt>
-                    <dd className="text-gov-slate">{expandDateTokens(project.timeline, language)}</dd>
+                  <div className="bar-track">
+                    <ProjectBar timeline={project.timeline} range={projectRange} done={false} />
+                    <p className="text-gov-slate">{expandDateTokens(project.timeline, language)}</p>
                   </div>
-                </dl>
-              </li>
-            ))}
-          </ul>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
       </div>
 
@@ -312,7 +295,7 @@ export default function HomePage() {
 
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
         <div className="grid gap-10 md:grid-cols-2 md:gap-12">
-          <section aria-labelledby="home-forms-heading">
+          <section aria-labelledby="home-forms-heading" className="min-w-0">
             <SectionHeader
               id="home-forms-heading"
               title={strings.home.popularFormsHeading}
@@ -322,11 +305,10 @@ export default function HomePage() {
             <div className="mt-2">
               <RelatedDocuments
                 showHeading={false}
-                ariaLabelledBy="home-forms-heading"
                 documents={featuredForms.map((form) => ({
                   href: withBasePath(form.fileUrl),
                   title: form.title,
-                  meta: `${form.fileType} · ${form.fileSizeLabel}`,
+                  meta: `${strings.meetings.pdfFormat}, ${form.fileSizeLabel}`,
                 }))}
               />
             </div>

@@ -45,6 +45,14 @@ export function PrimaryNav() {
     };
   }, [openIndex]);
 
+  // With larger text a wide menu can reach past the right edge of a small laptop. Slide it back into view.
+  useEffect(() => {
+    const menu = openIndex === null ? null : document.getElementById(`nav-menu-${openIndex}`);
+    if (!menu) return;
+    const over = menu.getBoundingClientRect().right - (document.documentElement.clientWidth - 16);
+    if (over > 0) menu.style.marginLeft = `${-over}px`;
+  }, [openIndex]);
+
   // A route change from inside a menu should never leave the menu hanging open.
   useEffect(() => {
     setOpenIndex(null);
@@ -68,7 +76,7 @@ export function PrimaryNav() {
 
           // The current section carries a white rule along its base, and expanded menus
           // a lighter fill, so the state never depends on color alone.
-          const triggerClass = `relative flex h-full items-center gap-1 px-3 py-3.5 text-sm font-bold uppercase tracking-wide text-white hover:bg-white/10 xl:px-4 ${
+          const triggerClass = `relative flex h-full items-center gap-1 px-3 py-3.5 text-sm font-bold text-white hover:bg-white/10 xl:px-4 ${
             isOpen ? "bg-white/15" : ""
           } ${
             isCurrent
@@ -134,7 +142,7 @@ export function PrimaryNav() {
                               takes its accessible name from this text instead. */}
                           <p
                             id={columnLabelId}
-                            className="mb-3 border-b border-gov-border pb-2 text-xs font-bold uppercase tracking-wide text-gov-navy"
+                            className="mb-3 border-b border-gov-border pb-2 text-xs font-bold text-gov-navy"
                           >
                             {columnHeading}
                           </p>

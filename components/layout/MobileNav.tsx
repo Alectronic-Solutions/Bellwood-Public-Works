@@ -91,7 +91,7 @@ export function MobileNav({ open, onNavigate }: MobileNavProps) {
                                 heading here would break the document outline. */}
                             <p
                               id={columnLabelId}
-                              className="mb-1 text-xs font-bold uppercase tracking-wide text-gov-slate"
+                              className="mb-1 text-xs font-bold text-gov-slate"
                             >
                               {columnHeading}
                             </p>

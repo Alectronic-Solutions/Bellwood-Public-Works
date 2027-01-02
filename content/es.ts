@@ -1,6 +1,15 @@
 import type { UIStrings } from "./types";
 
 export const es: UIStrings = {
+  sampleBar: {
+    label: "Sobre este sitio de muestra",
+    long: "Sitio de muestra. El suyo podría verse así.",
+    short: "Sitio de muestra.",
+    text: "Escriba a Alec al (209) 920-7285",
+    textShort: "Escriba a Alec",
+    more: "Vea lo que hago",
+    close: "Cerrar la barra de sitio de muestra",
+  },
   nav: {
     home: "Inicio",
     services: "Servicios",
@@ -19,10 +28,10 @@ export const es: UIStrings = {
     mobileNavClose: "Cerrar menú",
     agencyName: "Ciudad de Bellwood",
     agencyParent: "Departamento de Obras Públicas",
-    homeLink: "Inicio de Bellwood Public Works",
-    seatUnder: "Disminuir tamaño de texto",
-    seatOver: "Aumentar tamaño de texto",
-    seatReset: "Restablecer tamaño de texto",
+    homeLink: "página de inicio",
+    seatUnder: "A-, texto más pequeño",
+    seatOver: "A+, texto más grande",
+    seatReset: "A, tamaño de texto normal",
     textSizeGroupLabel: "Tamaño de texto",
     textSizeNormal: "Tamaño de texto: normal",
     textSizeLarge: "Tamaño de texto: grande",
@@ -41,10 +50,10 @@ export const es: UIStrings = {
     officeHoursHeading: "Horario de Oficina",
     officeHours: "Lunes a viernes, de 8:00 AM a 4:30 PM. Cerrado los días feriados observados por la ciudad.",
     addressLine1: "100 Municipal Way",
-    addressLine2: "Bellwood, ST 55501",
-    phone: "(555) 011-2200",
-    tty: "TTY: (555) 011-2299",
-    phone2: "Línea no urgente fuera de horario: (555) 011-2911",
+    addressLine2: "Bellwood",
+    phone: "(555) 555-0100",
+    tty: "TTY: (555) 555-0199",
+    phone2: "Línea no urgente fuera de horario: (555) 555-0191",
     email: "info@bellwoodpublicworks.example",
     accessibilityStatement: "Declaración de Accesibilidad",
     nonDiscrimination:
@@ -61,11 +70,9 @@ export const es: UIStrings = {
     backToTop: "Volver arriba",
     navLabel: "Pie de página",
     languageAssistance:
-      "Asistencia lingüística: los servicios de interpretación y traducción están disponibles sin costo. Llame al (555) 011-2200 o pregunte en cualquier mostrador de servicio de Obras Públicas.",
+      "Asistencia lingüística: los servicios de interpretación y traducción están disponibles sin costo. Llame al (555) 555-0100 o pregunte en cualquier mostrador de servicio de Obras Públicas.",
   },
   alert: {
-    pauseScrolling: "Pausar avisos en movimiento",
-    resumeScrolling: "Reanudar avisos en movimiento",
     urgentLabel: "Aviso urgente",
     archivedLabel: "Archivado",
   },
@@ -92,6 +99,9 @@ export const es: UIStrings = {
     projectsIntro: "Un vistazo a los trabajos de infraestructura activos en Bellwood.",
     projectStatusLabel: "Estado",
     projectBudgetLabel: "Presupuesto",
+    pauseMotion: "Pausar movimiento",
+    playMotion: "Reanudar movimiento",
+    todayLabel: "Hoy",
     projectTimelineLabel: "Cronograma",
     popularFormsHeading: "Formularios más solicitados",
     viewAllForms: "Ver todos los formularios",
@@ -100,17 +110,16 @@ export const es: UIStrings = {
     contactCtaIntro:
       "Comuníquese directamente con la oficina de Obras Públicas, o presente una solicitud de servicio por un bache, una luz de calle apagada u otro problema.",
     reportIssueCta: "Reportar un problema",
-    heroEyebrow: "Ciudad de Bellwood",
-    heroSearchLabel: "¿Cómo podemos ayudarle hoy?",
-    heroSearchPlaceholder: "Buscar servicios, avisos y formularios",
-    popularSearchesLabel: "Búsquedas populares",
-    popularSearches: [
-      { label: "Recolección de basura", query: "basura" },
-      { label: "Factura de agua", query: "factura" },
-      { label: "Baches", query: "bache" },
-      { label: "Permisos de construcción", query: "permiso" },
-      { label: "Rutas de nieve", query: "nieve" },
-    ],
+    streetHeading: "¿Ve un problema en su calle?",
+    streetIntro: "Señálelo en la imagen. Verá qué división lo arregla, el formulario que debe enviar y el número al que puede llamar.",
+    streetPictureAlt: "Una calle residencial de Bellwood después de la lluvia, con un bache, una luz de calle en un poste oxidado, contenedores junto a la acera, agua que sale de una grieta, una rama caída y una acera agrietada.",
+    streetListLabel: "Elija el problema",
+    streetOther: "¿Es otra cosa? Vea todos los servicios",
+    streetBack: "Volver a toda la calle",
+    streetHandledBy: "A cargo de",
+    streetCallNow: "Llame ahora, a cualquier hora:",
+    streetCallOffice: "Llamar",
+    streetMore: "Más sobre",
     reportHeading: "¿Ve un problema? Avísenos.",
     reportBody:
       "Reporte baches, luces de calle apagadas, recolecciones omitidas, vertidos ilegales y otros problemas que no sean emergencias. La mayoría de las solicitudes son revisadas por la división responsable dentro de un día hábil.",
@@ -162,7 +171,7 @@ export const es: UIStrings = {
     categoryFilterLabel: "Filtrar por categoría",
     allCategoriesLabel: "Todas las categorías",
     resultsCount: "Mostrando {count} de {total} servicios",
-    emptyState: "Ningún servicio coincide con la categoría seleccionada.",
+    moreHeading: "Más de Obras Públicas",
   },
   notices: {
     yearFilterLabel: "Filtrar por año",
@@ -179,7 +188,7 @@ export const es: UIStrings = {
     noPast: "No hay reuniones pasadas para mostrar.",
     atTime: "a las",
     forLabel: "de",
-    pdfFormat: "PDF",
+    pdfFormat: "PDF en inglés",
     bodyFilterLabel: "Órgano de gobierno",
     allBodiesLabel: "Todos los órganos",
     showAllPast: "Mostrar las {count} reuniones anteriores",
@@ -197,6 +206,7 @@ export const es: UIStrings = {
     fileSizeLabel: "Tamaño del archivo",
   },
   contactForm: {
+    heading: "Envíe un mensaje",
     legendYourInfo: "Su información",
     legendYourMessage: "Su mensaje",
     nameLabel: "Nombre completo",
@@ -213,8 +223,8 @@ export const es: UIStrings = {
     messageRequiredError: "Ingrese un mensaje.",
     errorSummaryHeading: "Hay un problema con su envío",
     submitLabel: "Enviar mensaje",
-    successMessage: "Gracias. Su mensaje ha sido recibido.",
-    demoNote: "Este es un formulario de demostración. Los envíos no se envían ni se almacenan.",
+    requiredNote: "Los campos marcados con * son obligatorios.",
+    demoNote: "Este es un formulario de muestra. Nada de lo que escriba se envía ni se guarda.",
     requiredMarker: "obligatorio",
   },
   accessibility: {
@@ -223,14 +233,14 @@ export const es: UIStrings = {
       "Bellwood Public Works se compromete a garantizar la accesibilidad digital para personas de todas las capacidades. Estamos trabajando activamente para aumentar la accesibilidad y usabilidad de este sitio web.",
     standardsHeading: "Estado de conformidad",
     standardsBody:
-      "Este sitio web está diseñado para cumplir con las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.1 Nivel AA y la Sección 508 de la Ley de Rehabilitación. Estos estándares cubren la navegación por teclado, indicadores de enfoque visibles, contraste de color suficiente, puntos de referencia semánticos, texto alternativo significativo para imágenes y una estructura de encabezados lógica. Consideramos que el sitio cumple sustancialmente, con las excepciones que se indican en las limitaciones conocidas a continuación.",
+      "Este sitio web está diseñado para cumplir con las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.1 Nivel AA y la Sección 508 de la Ley de Rehabilitación. Estos estándares cubren la navegación por teclado, indicadores de enfoque visibles, contraste de color suficiente, puntos de referencia semánticos, texto alternativo significativo para imágenes y una estructura de encabezados lógica. En nuestras revisiones más recientes no encontramos nada que incumpla estos estándares. Lo que no pudimos comprobar y lo que queremos mejorar figura en las limitaciones conocidas a continuación.",
     testingHeading: "Cómo se prueba este sitio",
     testingBody:
       "La accesibilidad se verifica con cada cambio, no se revisa una sola vez. Ambos procesos siguientes se ejecutan antes de que cualquier actualización llegue a este sitio.",
     testingAutomated:
       "Automatizado: cada plantilla de página se comprueba con axe-core frente a los conjuntos de reglas WCAG 2.1 A y AA, además de las reglas de la Sección 508, en un navegador real y en anchos de escritorio y móvil. Se incluyen los estados interactivos, como el menú móvil abierto, un menú desplegable de navegación expandido y el formulario de contacto tras un envío fallido. Una sola infracción hace fallar la compilación y bloquea la publicación.",
     testingManual:
-      "Manual: navegación solo con teclado desde el enlace de salto hasta el pie de página, revisión con lector de pantalla de los puntos de referencia y el orden de encabezados en inglés y español, la página con un zoom del navegador del 200 por ciento combinado con el control de tamaño de texto, y el sitio con la configuración del sistema operativo de movimiento reducido. Las herramientas automatizadas detectan solo una parte de lo importante, por lo que esta revisión es la que confirma que el sitio es realmente utilizable.",
+      "Manual: navegación solo con teclado desde el enlace de salto hasta el pie de página, revisión de los puntos de referencia, encabezados y nombres de controles que recibe un lector de pantalla en inglés y español, la página con un zoom del navegador del 200 por ciento combinado con el control de tamaño de texto, y el sitio con movimiento reducido y colores de alto contraste activados. Cada PDF también se comprueba con la norma PDF/UA-1 mediante veraPDF. Las herramientas automatizadas detectan solo una parte de lo importante, por lo que se necesitan ambos tipos de revisión.",
     featuresHeading: "Características de accesibilidad",
     features: [
       "Un enlace de salto que lleva el enfoque del teclado directamente al contenido principal de cada página.",
@@ -240,14 +250,16 @@ export const es: UIStrings = {
       "Un control de tamaño de texto que amplía toda la página hasta el 125 por ciento, recordado entre visitas y aplicado antes de que la página se dibuje.",
       "Contenido completo en inglés y español, incluidos los nombres accesibles de los puntos de referencia y los controles.",
       "Áreas táctiles de al menos 44 por 44 píxeles en todo el sitio.",
-      "Ningún contenido que se mueva automáticamente, y todas las transiciones restantes se desactivan cuando el sistema operativo solicita movimiento reducido.",
+      "Solo la imagen de la calle en la página de inicio se mueve por sí sola, y un botón \"Pausar movimiento\" a su lado la detiene. Todo lo demás se mueve únicamente al desplazarse, y nada se mueve cuando su dispositivo solicita movimiento reducido.",
+      "Agendas, actas y formularios en PDF con encabezados, listas y orden de lectura reales, y casillas que se pueden llenar con el teclado y que anuncian su propia etiqueta.",
       "Campos de formulario con etiquetas visibles permanentes, errores anunciados mediante un resumen de errores y ninguna dependencia del color por sí solo para transmitir información.",
     ],
     limitationsHeading: "Limitaciones conocidas",
     limitationsBody:
       "Preferimos nombrarlas con claridad antes que declarar una conformidad total. Mientras tanto, podemos ayudarle directamente con cada una de ellas.",
     limitations: [
-      "Los documentos descargables se ofrecen como archivos PDF simples y no están etiquetados según la norma PDF/UA. Si necesita el contenido de algún formulario o agenda en un formato accesible, comuníquese con nosotros y se lo proporcionaremos como HTML accesible, letra grande o texto sin formato.",
+      "El sitio aún no ha sido probado por personas que usan a diario lectores de pantalla, pulsadores o ampliadores. Nuestras propias revisiones no pueden sustituir eso.",
+      "Los documentos PDF están solo en inglés. Llámenos si necesita una copia en español, en letra grande o en texto sin formato.",
       "El selector de idioma cambia la página en el mismo lugar en vez de cambiar a una dirección web independiente en español, por lo que la versión en español aún no puede guardarse ni compartirse como su propio enlace.",
       "La búsqueda del sitio concuerda con palabras y no con significados, por lo que una frase que no aparece en el texto de la página puede no devolver resultados aunque exista una página relevante. El mapa del sitio enumera todas las páginas como alternativa.",
     ],
@@ -264,13 +276,16 @@ export const es: UIStrings = {
     intro:
       "Bellwood Public Works respeta la privacidad de todas las personas que visitan este sitio web. Esta política explica qué información recopila el departamento en línea, cómo se utiliza y las opciones disponibles para usted.",
     demoNote:
-      "Debido a que este es un sitio de demostración, ninguna información que ingrese aquí se transmite, almacena ni es revisada por nadie. Los formularios no están conectados a un servidor y la búsqueda funciona completamente en su navegador.",
+      "Este es un sitio de demostración. Sus formularios no están conectados a un servidor y la búsqueda funciona completamente en su navegador. La única excepción es el chat, descrito más abajo: lo que escribe allí se envía a un servicio de IA para poder responder.",
     collectHeading: "Información que recopilamos",
     collectBody:
       "El departamento no requiere que usted proporcione información personal para navegar por este sitio web. Cuando envía una solicitud de servicio, una solicitud de permiso o un formulario de contacto, recopilamos únicamente la información necesaria para responder, que generalmente incluye su nombre, dirección, número de teléfono y correo electrónico. Los servidores web registran de forma rutinaria la página solicitada, la fecha y hora, y una dirección de red truncada para fines de seguridad y planificación de capacidad.",
     cookiesHeading: "Cookies y almacenamiento local",
     cookiesBody:
       "Este sitio web no utiliza cookies publicitarias ni rastreo entre sitios. Su selección de idioma y su preferencia de tamaño de texto se guardan en el almacenamiento local de su navegador para que el sitio las recuerde en su próxima visita. Esa información permanece en su dispositivo y nunca se envía al departamento. Borrar los datos de su navegador la elimina.",
+    chatHeading: "El asistente de chat",
+    chatBody:
+      "El chat lo responde un modelo de IA, no el personal de la ciudad, y puede equivocarse. Lo que escribe se envía a Cloudflare, que ejecuta el modelo, y se usa solo para redactar la respuesta. El sitio no guarda copia de la conversación y esta se borra cuando sale de la página. No escriba información personal en el chat.",
     thirdPartyHeading: "Servicios de terceros",
     thirdPartyBody:
       "Algunas páginas enlazan a servicios operados por otras agencias o proveedores, como un procesador de pagos en línea o un portal estatal de registros. Esos servicios tienen sus propias políticas de privacidad, y esta política deja de aplicarse una vez que usted sale de este sitio web. Revise la política de cualquier sitio antes de proporcionar información personal.",

@@ -21,6 +21,11 @@
   --gov-control-border: #7c8794;
 }
 
+/* Whatever gets the keyboard focus stays clear of the sticky menu and of the chat link at the bottom. */
+:focus {
+  scroll-margin-block: 5rem;
+}
+
 body {
   background-color: var(--gov-bg);
   color: var(--gov-slate);
@@ -29,6 +34,7 @@ body {
 }
 
 .link-body {
+  overflow-wrap: anywhere;
   color: var(--gov-blue);
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -115,91 +121,839 @@ main:focus-visible {
   }
 }
 
-/* Urgent notice marquee. The viewport clips and the track moves, so suppressing the
-   animation leaves the text laid out normally instead of cut off at the clip edge.
-   AlertBanner only mounts these elements when the viewer accepts motion; the rules
-   below are a second line of defence for anyone who changes the setting mid-session. */
-.marquee-viewport {
+/* The street: a picture of a Bellwood block that opens the home page, beside the question on
+   wide screens and under it on small ones. */
+.street {
+  --street-ground: #ffffff;
+  position: relative;
   overflow: hidden;
+  background-color: var(--street-ground);
+  border-bottom: 1px solid var(--gov-border);
+  display: flex;
+  flex-direction: column;
 }
 
-/* One copy of the notices crosses the bar at a time. It enters at the right edge and
-   leaves at the left, so the run starts with the text fully off screen rather than
-   already clipped in half. width:max-content keeps the notices on one line. */
-.marquee-track {
-  width: max-content;
-  animation: marquee-scroll 26s linear infinite;
-  will-change: transform;
+.street-title {
+  color: var(--gov-navy);
+  font-size: clamp(1.875rem, 1.5rem + 1.6vw, 2.625rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
 }
 
-.marquee-track[data-paused="true"] {
-  animation-play-state: paused;
+/* Once an answer is open, the question steps back. */
+.street[data-open="true"] .street-title {
+  font-size: 1.1875rem;
+  letter-spacing: 0;
 }
 
-/* Pausing on hover and on keyboard focus gives mouse and keyboard users a way to stop
-   the movement without hunting for the button. */
-.marquee-track:hover,
-.marquee-track:focus-within {
-  animation-play-state: paused;
+.street-panel {
+  padding: 1.5rem 1rem 1rem;
 }
 
-/* translateX percentages resolve against the moving element's own width, so a short
-   notice would start already inside the bar and leave before reaching the left edge.
-   The travel is therefore expressed in the viewport's width, published by AlertBanner
-   as --marquee-span, with the track's own width subtracted on the outgoing side. */
-@keyframes marquee-scroll {
-  from {
-    transform: translateX(var(--marquee-span, 100%));
+.street-answer {
+  margin-top: 1rem;
+  border-top: 2px solid var(--gov-navy);
+  padding-top: 1rem;
+}
+
+.street-action {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 48px;
+  margin-top: 0.75rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--gov-navy);
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: var(--gov-navy);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.street-action-main {
+  background-color: var(--gov-navy);
+  color: #ffffff;
+}
+
+.street-action:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.street-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin-top: 0.25rem;
+  color: var(--gov-navy);
+  font-weight: 700;
+}
+
+.street-back:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.street-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 900 / 780;
+  overflow: hidden;
+  background-color: #4d5148;
+}
+
+.street-picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The camera: the wide picture zooms to the spot, then the sharp close picture fades in. */
+.street-wide {
+  transform-origin: 0 0;
+}
+
+@media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+  .street-wide {
+    transition: transform 1000ms cubic-bezier(0.45, 0, 0.2, 1);
   }
-  to {
-    transform: translateX(-100%);
+
+  .street-close {
+    animation: street-close 300ms 800ms linear both;
+  }
+}
+
+@keyframes street-close {
+  from {
+    opacity: 0;
+  }
+}
+
+.street-dot {
+  position: absolute;
+  left: var(--px);
+  top: var(--py);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.street-dot > span,
+.street-key {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background-color: var(--gov-navy);
+  color: #ffffff;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.street-dot > span {
+  outline: 2px solid #ffffff;
+}
+
+.street-list {
+  padding: 1rem 1rem 1.5rem;
+}
+
+.street-list[hidden] {
+  display: none;
+}
+
+.street-list-heading {
+  color: var(--gov-navy);
+  font-size: 1.1875rem;
+  font-weight: 700;
+}
+
+.street-list ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.625rem;
+}
+
+.street-list button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 100%;
+  min-height: 52px;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--gov-control-border);
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: var(--gov-navy);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.street-list button:hover {
+  background-color: var(--gov-navy);
+  color: #ffffff;
+}
+
+.street-list button:hover .street-key {
+  background-color: #ffffff;
+  color: var(--gov-navy);
+}
+
+/* On a phone the close picture comes first and the answer sits right under it. */
+@media (max-width: 1199px) {
+  .street[data-open="true"] .street-stage {
+    order: -1;
+  }
+
+  .street[data-open="false"] .street-panel {
+    position: relative;
+    z-index: 1;
+  }
+
+  .street-answer h2 {
+    scroll-margin-top: calc(100vw * 780 / 900 + 5.5rem);
+  }
+}
+
+@media (max-width: 340px) {
+  .street-list ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 700px) {
+  .street-panel,
+  .street-list {
+    padding-inline: 1.5rem;
+  }
+
+  .street-stage {
+    aspect-ratio: 1558 / 950;
+  }
+
+  .street-dot {
+    left: var(--x);
+    top: var(--y);
+  }
+
+  .street-list ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Wide screens: the question on the left, the street on the right up to the edge, and
+   every button on a stem over the thing it names. */
+@media (min-width: 1200px) {
+  .street {
+    display: grid;
+    grid-template-columns: calc(max(1.5rem, 50vw - 34.5rem) + 24rem) minmax(0, 1fr);
+  }
+
+  .street-panel {
+    align-self: center;
+    padding: 1.5rem 2rem 1.5rem max(1.5rem, calc(50vw - 34.5rem));
+  }
+
+  .street-stage,
+  .street-list {
+    grid-area: 1 / 2;
+  }
+
+  /* An answer can be taller than the picture. The picture then grows to stay beside it. */
+  .street-stage {
+    min-height: 100%;
+  }
+
+  .street[data-open="true"] .street-answer {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+  }
+
+  .street-dot {
+    display: none;
+  }
+
+  .street-list {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1558 / 950;
+    padding: 0;
+    pointer-events: none;
+  }
+
+  .street-list-heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .street-list ul {
+    display: block;
+    margin: 0;
+  }
+
+  .street-list li {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    transform: translate(-50%, calc(-100% - 1.75rem));
+  }
+
+  .street-list li::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 2px;
+    height: 1.75rem;
+    margin-left: -1px;
+    background-color: var(--gov-navy);
+  }
+
+  .street-list li[data-below="true"] {
+    transform: translate(-50%, 1.75rem);
+  }
+
+  .street-list li[data-below="true"]::after {
+    top: auto;
+    bottom: 100%;
+  }
+
+  .street-list button {
+    pointer-events: auto;
+    min-height: 44px;
+    padding: 0.25rem 0.75rem;
+    border: 2px solid var(--gov-navy);
+    white-space: nowrap;
+  }
+
+  .street-key {
+    display: none;
+  }
+}
+
+@media (min-width: 700px) and (forced-colors: active) {
+  .street-list li::after {
+    background-color: CanvasText;
+  }
+}
+
+/* The street photograph redrawn on a canvas, so rain lands in the water (components/living).
+   It shows only while it is drawing. The plain photograph is always underneath. */
+canvas[data-living] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+canvas[data-living]:not([data-on]) {
+  visibility: hidden;
+}
+
+.still-button {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid #ffffff;
+  background-color: var(--gov-navy);
+  color: #ffffff;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.still-button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 700px) {
+  .still-button {
+    top: auto;
+    bottom: 1rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  /* The buttons lie over the picture here; keep this one above them. */
+  .street-stage {
+    z-index: auto;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-viewport {
-    overflow: visible;
-  }
-
-  .marquee-track {
-    animation: none;
-    width: auto;
-    flex-wrap: wrap;
-    transform: none;
+  .still-button {
+    display: none;
   }
 }
 
-/* Home hero wash over the backdrop photo. Tailwind opacity modifiers such as
-   bg-gov-navy/90 generate nothing for palette colors defined as CSS variables, so the
-   translucency is written here with color-mix on the same variable, after a plain rgba
-   fallback. Small screens get a near-solid wash because the text spans the full width;
-   wide screens keep the text column above 90 percent navy and let the photo show on
-   the right, where there is no text. */
-.hero-scrim {
-  background-color: rgba(27, 58, 92, 0.93);
-  background-color: color-mix(in srgb, var(--gov-navy) 93%, transparent);
+/* The rule under a section heading. */
+.section-rule {
+  position: relative;
+}
+
+.section-rule::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--rule-firm);
+  transform-origin: left;
+}
+
+/* A photograph in a fixed frame. */
+.photo {
+  overflow: hidden;
+}
+
+/* Projects on a shared calendar. */
+.bars {
+  position: relative;
+}
+
+.bar-years {
+  display: none;
+}
+
+.bar-row {
+  display: grid;
+  gap: 1rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--gov-border);
+}
+
+.bar {
+  position: relative;
+  height: 1.25rem;
+  margin: 1.5rem 0 1rem;
+  background-color: var(--gov-surface);
+}
+
+.bar > span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transform-origin: left;
+}
+
+.bar-plan {
+  border: 2px solid var(--gov-blue);
+  background-color: #ffffff;
+}
+
+.bar-work {
+  background-color: var(--gov-blue);
+}
+
+.bar-open {
+  background: linear-gradient(90deg, var(--gov-blue), transparent);
+}
+
+.bar-done {
+  background-color: var(--gov-success);
+}
+
+.bar > .bar-today {
+  top: -0.25rem;
+  bottom: -0.25rem;
+  width: 2px;
+  background-color: var(--gov-alert);
+}
+
+.bar-today > span {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  transform: translateX(-50%);
+  color: var(--gov-alert);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+@media (min-width: 768px) {
+  .bar-row {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 2.5rem;
+  }
+
+  .bar-years {
+    display: block;
+    position: relative;
+    height: 2rem;
+    margin-left: calc((100% - 2.5rem) / 3 + 2.5rem);
+  }
+
+  .bar-years > span {
+    position: absolute;
+    padding-left: 0.375rem;
+    border-left: 1px solid var(--gov-control-border);
+    color: var(--gov-slate);
+    font-size: 0.875rem;
+  }
+}
+
+/* The photograph across the top of interior pages. */
+.page-photo {
+  position: relative;
+  height: 9rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--gov-border);
+  background-color: var(--gov-surface);
+}
+
+.page-photo img {
+  position: absolute;
+  inset: -20% 0 auto;
+  width: 100%;
+  height: 140%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+/* The same, for a photograph inside a page. */
+.service-photo {
+  aspect-ratio: 16 / 9;
+}
+
+.service-photo > img {
+  width: 100%;
+  height: 125%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.service-links {
+  display: grid;
+  gap: 2rem 1.5rem;
+}
+
+/* Phones: a small photo beside the name, so eighteen services stay quick to scan. */
+.service-link {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.divisions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem;
+}
+
+.division {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem 2.5rem;
+  scroll-margin-top: 5rem;
+}
+
+/* Every filter in view at once, as plain words with a rule under the chosen one. */
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+  border-bottom: 1px solid var(--gov-control-border);
+}
+
+.filter-tabs > button {
+  min-height: 48px;
+  margin-bottom: -1px;
+  border-bottom: 4px solid transparent;
+  color: var(--gov-blue);
+  font-weight: 700;
+}
+
+.filter-tabs > button:hover {
+  border-color: var(--gov-control-border);
+  color: var(--gov-navy);
+}
+
+.filter-tabs > button[aria-pressed="true"] {
+  border-color: var(--gov-navy);
+  color: var(--gov-navy);
+}
+
+.filter-count {
+  color: var(--gov-slate);
+  font-weight: 400;
+}
+
+@media (min-width: 560px) {
+  .service-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .service-link {
+    display: block;
+  }
+
+  .service-links-text {
+    display: block;
+    margin-top: 0.75rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .page-photo {
+    height: 15rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .division {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
 }
 
 @media (min-width: 1024px) {
-  .hero-scrim {
-    background-color: transparent;
-    background-image: linear-gradient(
-      90deg,
-      rgba(27, 58, 92, 0.97) 0%,
-      rgba(27, 58, 92, 0.92) 55%,
-      rgba(27, 58, 92, 0.3) 100%
-    );
-    background-image: linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--gov-navy) 97%, transparent) 0%,
-      color-mix(in srgb, var(--gov-navy) 92%, transparent) 55%,
-      color-mix(in srgb, var(--gov-navy) 30%, transparent) 100%
-    );
+  .page-photo {
+    height: 19rem;
+  }
+
+  .service-links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem 1.75rem;
+  }
+}
+
+/* Movement that follows the scroll, in CSS alone. Without support for it, or with reduced
+   motion, everything is simply in place. Text never fades or hides. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .section-rule::after,
+    .bar > span:not(.bar-today) {
+      animation: grow-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    .photo > img {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+
+    /* The top photograph is taller than its band and slides inside it. */
+    .page-photo img {
+      animation: drift linear both;
+      animation-timeline: scroll();
+      animation-range: 0 40rem;
+    }
+
+    .service-photo > img {
+      animation-name: slide;
+    }
+
+    /* Alec asked on 2026-12-31 for things to come into view as the page scrolls. They slide and
+       come into focus; nothing is ever transparent, so text can always be read and found. */
+    main h2,
+    .service-links > li,
+    .division > .photo,
+    .bar-row > div:first-child,
+    main tbody tr {
+      animation: arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 16%;
+    }
+
+    .service-links > li:nth-child(3n + 2) {
+      animation-range: entry 0% cover 20%;
+    }
+
+    .service-links > li:nth-child(3n) {
+      animation-range: entry 0% cover 24%;
+    }
+
+    .division > .photo {
+      animation-name: open-up;
+      animation-range: entry 0% cover 34%;
+    }
+
+    main tbody tr {
+      animation-name: file-in;
+      animation-range: entry 0% cover 10%;
+    }
+
+    /* Whatever has the keyboard is in place and sharp. */
+    .service-links > li:focus-within,
+    main tbody tr:focus-within {
+      animation: none;
+    }
+  }
+}
+
+@keyframes grow-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(-5%);
+  }
+
+  to {
+    transform: translateY(14%);
+  }
+}
+
+@keyframes slide {
+  from {
+    transform: translateY(-20%);
+  }
+}
+
+@keyframes arrive {
+  from {
+    filter: blur(5px);
+    transform: translateY(1.75rem);
+  }
+}
+
+@keyframes file-in {
+  from {
+    transform: translateX(-1.25rem);
+  }
+}
+
+@keyframes open-up {
+  from {
+    clip-path: inset(18% 24% 18% 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.14);
   }
 }
 
 @media (forced-colors: active) {
-  .hero-scrim {
-    background: Canvas;
+  .filter-tabs > button {
+    border-color: Canvas;
+  }
+
+  .filter-tabs > button[aria-pressed="true"] {
+    border-color: Highlight;
+  }
+
+  .bar > span,
+  .section-rule::after {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}
+
+/* Soft rules: even and quiet, easing out over the last stretch at each end. Controls keep a full border. */
+:root {
+  --rule-soft: linear-gradient(90deg, transparent, var(--gov-border) 6%, var(--gov-border) 94%, transparent);
+  --rule-firm: linear-gradient(90deg, var(--gov-blue), var(--gov-border) 60%, transparent);
+}
+:is(.border-t, .border-b, .border-y).border-gov-border:not(a, button, input, select, textarea, .border),
+.divide-gov-border > * + *,
+main :is(ul, a).border-gov-control-border:is(.border-t, .border-b),
+.division,
+.street,
+.page-photo {
+  border-image: var(--rule-soft) 1;
+}
+:is(.border-t-2, .border-b-2).border-gov-navy,
+.street-answer,
+.filter-tabs {
+  border-image: var(--rule-firm) 1;
+}
+footer :is(.border-t, .border-b):is([class*="border-white/20"]) {
+  border-image: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.24) 6%, rgb(255 255 255 / 0.24) 94%, transparent) 1;
+}
+.overflow-x-auto.border {
+  border-color: transparent transparent var(--gov-border);
+}
+@media (forced-colors: active) {
+  :is(ul, li, div, section, header, footer, a, h2, p) {
+    border-image: none !important;
+  }
+}
+
+/* scroll bar: start (made by scroll-bar/bar.py) */
+:root { --sb-track: #e6ebf0; --sb-thumb: #1b3a5c; --sb-over: #2e5c8a; --sb-inner: #5f7186; }
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  :is(html, body)::-webkit-scrollbar { width: 14px; height: 14px; }
+  :is(html, body)::-webkit-scrollbar-track { background: var(--sb-track); }
+  :is(html, body)::-webkit-scrollbar-thumb { min-height: 64px; border: 3px solid transparent; border-radius: 2px; background: var(--sb-thumb) padding-box; }
+  :is(html, body)::-webkit-scrollbar-thumb:hover { border-width: 2px; background: var(--sb-over) padding-box; }
+  :is(html, body)::-webkit-scrollbar-thumb:active { border-width: 1px; background: var(--sb-over) padding-box; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 2px; background: var(--sb-inner) padding-box; }
+  ::-webkit-scrollbar-corner { background: transparent; }
+  /* Firefox has its own two settings. Chrome would let them win over the rules above, so they stay out of its way. */
+  @supports not selector(::-webkit-scrollbar) {
+    html { scrollbar-color: var(--sb-thumb) var(--sb-track); }
+    body * { scrollbar-color: var(--sb-inner) transparent; scrollbar-width: thin; }
+  }
+}
+/* scroll bar: end */
+
+/* Thank-you window. It opens when a form on this sample site has been filled in (ThankYou). */
+.thanks{--ty-paper:#fff;--ty-ink:#111;--ty-main:#111;--ty-on:#fff;--ty-edge:currentColor;--ty-font:system-ui,sans-serif;--ty-head:system-ui,sans-serif;--ty-weight:700;--ty-radius:0px}
+.thanks{box-sizing:border-box;position:fixed;inset:0;width:min(33rem,calc(100vw - 2rem));max-width:none;height:fit-content;max-height:calc(100dvh - 2rem);margin:auto;padding:0;overflow:auto;border:0;border-top:5px solid var(--ty-edge);border-radius:var(--ty-radius);background:var(--ty-paper);color:var(--ty-ink);font:400 1.0625rem/1.55 var(--ty-font);letter-spacing:normal;text-align:left;text-transform:none}
+.thanks:not([open]){display:none}
+.thanks::backdrop{background:rgb(0 0 0/.62)}
+.thanks-in{padding:clamp(1.25rem,5vw,2.25rem)}
+.thanks-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.thanks h2{margin:0;color:inherit;font:var(--ty-weight) clamp(2.1rem,8vw,3rem)/1.05 var(--ty-head);letter-spacing:-.01em;text-transform:none}
+.thanks h2:focus{outline:none}
+.thanks p{max-width:none;margin:0;color:inherit}
+.thanks .thanks-lead{margin-top:1.1rem;font-size:1.3rem;line-height:1.4}
+.thanks .thanks-note{margin-top:.6rem}
+.thanks-close{flex:none;min-width:44px;min-height:44px;margin:-.35rem -.5rem 0 0;padding:0 .5rem;border:0;background:none;color:inherit;font:600 1rem/1 var(--ty-font);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.thanks .thanks-acts{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;margin-top:1.6rem}
+.thanks-acts a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.thanks-acts a.thanks-main{min-height:54px;padding:.5rem 1.35rem;border-radius:var(--ty-radius);background:var(--ty-main);color:var(--ty-on);text-decoration:none}
+.thanks-acts a.thanks-main:hover{text-decoration:underline}
+.thanks-close:hover,.thanks-acts a:hover{text-decoration-thickness:2px}
+.thanks :is(a,button):focus-visible{outline:3px solid var(--ty-ink);outline-offset:3px}
+@media (max-width:480px){.thanks-acts a.thanks-main{align-self:stretch;justify-content:center;padding-inline:.75rem;text-align:center}}
+@media (prefers-reduced-motion:no-preference){.thanks[open]{animation:thanks-in .32s cubic-bezier(.2,.8,.2,1)}@keyframes thanks-in{from{transform:translateY(1.25rem)}}}
+@media (forced-colors:active){.thanks{border:2px solid CanvasText}.thanks-acts a.thanks-main{border:2px solid LinkText}}
+@media print{.thanks{display:none}}
+.thanks{--ty-paper:#FFFFFF;--ty-ink:#1B3A5C;--ty-main:#1B3A5C;--ty-on:#FFFFFF;--ty-edge:#1B3A5C;--ty-font:var(--font-public-sans),system-ui,sans-serif;--ty-head:var(--font-public-sans),system-ui,sans-serif;--ty-radius:4px}
+
+/* Windows high contrast takes background colours away, so a filled button needs an edge and a chosen one its own colour. */
+@media (forced-colors: active) {
+  :is(a, button):is([class^="bg-"], [class*=" bg-"]) {
+    border: 2px solid ButtonBorder;
+  }
+  .city-seal {
+    background: #fff;
+    border-radius: 50%;
   }
 }
