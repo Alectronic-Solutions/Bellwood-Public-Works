@@ -69,9 +69,9 @@ export function InteriorLayout({
             </div>
           </main>
 
-          <aside className="lg:col-start-1 lg:row-span-2 lg:row-start-1">
+          <div className="lg:col-start-1 lg:row-span-2 lg:row-start-1">
             <SectionNav section={section} currentHref={currentHref} />
-          </aside>
+          </div>
 
           {sidebar && <aside className={sidebarClass}>{sidebar}</aside>}
         </div>

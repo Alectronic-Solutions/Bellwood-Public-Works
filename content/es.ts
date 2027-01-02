@@ -28,10 +28,10 @@ export const es: UIStrings = {
     mobileNavClose: "Cerrar menú",
     agencyName: "Ciudad de Bellwood",
     agencyParent: "Departamento de Obras Públicas",
-    homeLink: "Inicio de Bellwood Public Works",
-    seatUnder: "Disminuir tamaño de texto",
-    seatOver: "Aumentar tamaño de texto",
-    seatReset: "Restablecer tamaño de texto",
+    homeLink: "página de inicio",
+    seatUnder: "A-, texto más pequeño",
+    seatOver: "A+, texto más grande",
+    seatReset: "A, tamaño de texto normal",
     textSizeGroupLabel: "Tamaño de texto",
     textSizeNormal: "Tamaño de texto: normal",
     textSizeLarge: "Tamaño de texto: grande",
@@ -188,7 +188,7 @@ export const es: UIStrings = {
     noPast: "No hay reuniones pasadas para mostrar.",
     atTime: "a las",
     forLabel: "de",
-    pdfFormat: "PDF",
+    pdfFormat: "PDF en inglés",
     bodyFilterLabel: "Órgano de gobierno",
     allBodiesLabel: "Todos los órganos",
     showAllPast: "Mostrar las {count} reuniones anteriores",
@@ -223,8 +223,8 @@ export const es: UIStrings = {
     messageRequiredError: "Ingrese un mensaje.",
     errorSummaryHeading: "Hay un problema con su envío",
     submitLabel: "Enviar mensaje",
-    successMessage: "Esto es una demostración, así que no se envió nada. En el sitio de una ciudad real, su mensaje ya estaría en manos del departamento.",
-    demoNote: "Este es un formulario de demostración. Los envíos no se envían ni se almacenan.",
+    requiredNote: "Los campos marcados con * son obligatorios.",
+    demoNote: "Este es un formulario de muestra. Nada de lo que escriba se envía ni se guarda.",
     requiredMarker: "obligatorio",
   },
   accessibility: {
@@ -233,14 +233,14 @@ export const es: UIStrings = {
       "Bellwood Public Works se compromete a garantizar la accesibilidad digital para personas de todas las capacidades. Estamos trabajando activamente para aumentar la accesibilidad y usabilidad de este sitio web.",
     standardsHeading: "Estado de conformidad",
     standardsBody:
-      "Este sitio web está diseñado para cumplir con las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.1 Nivel AA y la Sección 508 de la Ley de Rehabilitación. Estos estándares cubren la navegación por teclado, indicadores de enfoque visibles, contraste de color suficiente, puntos de referencia semánticos, texto alternativo significativo para imágenes y una estructura de encabezados lógica. Consideramos que el sitio cumple sustancialmente, con las excepciones que se indican en las limitaciones conocidas a continuación.",
+      "Este sitio web está diseñado para cumplir con las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.1 Nivel AA y la Sección 508 de la Ley de Rehabilitación. Estos estándares cubren la navegación por teclado, indicadores de enfoque visibles, contraste de color suficiente, puntos de referencia semánticos, texto alternativo significativo para imágenes y una estructura de encabezados lógica. En nuestras revisiones más recientes no encontramos nada que incumpla estos estándares. Lo que no pudimos comprobar y lo que queremos mejorar figura en las limitaciones conocidas a continuación.",
     testingHeading: "Cómo se prueba este sitio",
     testingBody:
       "La accesibilidad se verifica con cada cambio, no se revisa una sola vez. Ambos procesos siguientes se ejecutan antes de que cualquier actualización llegue a este sitio.",
     testingAutomated:
       "Automatizado: cada plantilla de página se comprueba con axe-core frente a los conjuntos de reglas WCAG 2.1 A y AA, además de las reglas de la Sección 508, en un navegador real y en anchos de escritorio y móvil. Se incluyen los estados interactivos, como el menú móvil abierto, un menú desplegable de navegación expandido y el formulario de contacto tras un envío fallido. Una sola infracción hace fallar la compilación y bloquea la publicación.",
     testingManual:
-      "Manual: navegación solo con teclado desde el enlace de salto hasta el pie de página, revisión con lector de pantalla de los puntos de referencia y el orden de encabezados en inglés y español, la página con un zoom del navegador del 200 por ciento combinado con el control de tamaño de texto, y el sitio con la configuración del sistema operativo de movimiento reducido. Las herramientas automatizadas detectan solo una parte de lo importante, por lo que esta revisión es la que confirma que el sitio es realmente utilizable.",
+      "Manual: navegación solo con teclado desde el enlace de salto hasta el pie de página, revisión de los puntos de referencia, encabezados y nombres de controles que recibe un lector de pantalla en inglés y español, la página con un zoom del navegador del 200 por ciento combinado con el control de tamaño de texto, y el sitio con movimiento reducido y colores de alto contraste activados. Cada PDF también se comprueba con la norma PDF/UA-1 mediante veraPDF. Las herramientas automatizadas detectan solo una parte de lo importante, por lo que se necesitan ambos tipos de revisión.",
     featuresHeading: "Características de accesibilidad",
     features: [
       "Un enlace de salto que lleva el enfoque del teclado directamente al contenido principal de cada página.",
@@ -251,13 +251,15 @@ export const es: UIStrings = {
       "Contenido completo en inglés y español, incluidos los nombres accesibles de los puntos de referencia y los controles.",
       "Áreas táctiles de al menos 44 por 44 píxeles en todo el sitio.",
       "Solo la imagen de la calle en la página de inicio se mueve por sí sola, y un botón \"Pausar movimiento\" a su lado la detiene. Todo lo demás se mueve únicamente al desplazarse, y nada se mueve cuando su dispositivo solicita movimiento reducido.",
+      "Agendas, actas y formularios en PDF con encabezados, listas y orden de lectura reales, y casillas que se pueden llenar con el teclado y que anuncian su propia etiqueta.",
       "Campos de formulario con etiquetas visibles permanentes, errores anunciados mediante un resumen de errores y ninguna dependencia del color por sí solo para transmitir información.",
     ],
     limitationsHeading: "Limitaciones conocidas",
     limitationsBody:
       "Preferimos nombrarlas con claridad antes que declarar una conformidad total. Mientras tanto, podemos ayudarle directamente con cada una de ellas.",
     limitations: [
-      "Los documentos descargables se ofrecen como archivos PDF simples y no están etiquetados según la norma PDF/UA. Si necesita el contenido de algún formulario o agenda en un formato accesible, comuníquese con nosotros y se lo proporcionaremos como HTML accesible, letra grande o texto sin formato.",
+      "El sitio aún no ha sido probado por personas que usan a diario lectores de pantalla, pulsadores o ampliadores. Nuestras propias revisiones no pueden sustituir eso.",
+      "Los documentos PDF están solo en inglés. Llámenos si necesita una copia en español, en letra grande o en texto sin formato.",
       "El selector de idioma cambia la página en el mismo lugar en vez de cambiar a una dirección web independiente en español, por lo que la versión en español aún no puede guardarse ni compartirse como su propio enlace.",
       "La búsqueda del sitio concuerda con palabras y no con significados, por lo que una frase que no aparece en el texto de la página puede no devolver resultados aunque exista una página relevante. El mapa del sitio enumera todas las páginas como alternativa.",
     ],

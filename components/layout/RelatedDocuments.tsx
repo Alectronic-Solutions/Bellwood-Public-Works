@@ -11,18 +11,19 @@ export interface RelatedDocument {
 
 interface RelatedDocumentsProps {
   documents: RelatedDocument[];
+  /** Off where the list already sits in a section with its own heading. */
   showHeading?: boolean;
-  ariaLabelledBy?: string;
 }
 
-export function RelatedDocuments({ documents, showHeading = true, ariaLabelledBy }: RelatedDocumentsProps) {
+export function RelatedDocuments({ documents, showHeading = true }: RelatedDocumentsProps) {
   const { strings } = useLanguage();
 
   if (documents.length === 0) return null;
+  const Wrapper = showHeading ? "section" : "div";
 
   return (
-    <section
-      aria-labelledby={showHeading ? "related-documents-heading" : ariaLabelledBy}
+    <Wrapper
+      aria-labelledby={showHeading ? "related-documents-heading" : undefined}
       className={showHeading ? "border-t border-gov-border pt-5" : undefined}
     >
       {showHeading && (
@@ -46,6 +47,6 @@ export function RelatedDocuments({ documents, showHeading = true, ariaLabelledBy
           </li>
         ))}
       </ul>
-    </section>
+    </Wrapper>
   );
 }

@@ -34,7 +34,7 @@ A single violation fails the build and blocks the deploy.
 
 | | |
 |---|---|
-| Framework | Next.js 14, App Router, `output: 'export'` |
+| Framework | Next.js 15, App Router, `output: 'export'` |
 | Language | TypeScript, strict |
 | Styling | Tailwind CSS, no component library |
 | Icons | lucide-react |
@@ -81,8 +81,10 @@ moves with the notice rather than contradicting it. See [`lib/dates.ts`](lib/dat
 scheduled rebuild keeps the deployed site current without anyone touching the repo.
 
 **Downloads are real.** The site advertises 60+ agendas, minutes, and forms with a file type and
-size beside each one. [`scripts/generate-documents.mjs`](scripts/generate-documents.mjs) reads the
-built HTML and writes a real PDF for every one of them, so no download is a dead link.
+size beside each one. [`lib/documents.ts`](lib/documents.ts) makes every one of them during the build
+from the same content as the pages, through the route in `app/documents/`. They are tagged to PDF/UA-1
+(headings, lists, reading order) and the forms can be filled in. What each form asks is in
+`content/form-fields.ts`, and what each meeting took up is in `content/meeting-records.ts`.
 
 **Search runs in the browser.** There is no server, so [`lib/search.ts`](lib/search.ts) indexes the
 content files directly and matches accent-folded terms across services, notices, meetings, forms,

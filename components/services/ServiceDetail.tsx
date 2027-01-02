@@ -77,7 +77,7 @@ export function ServiceDetail({ service: rawService }: ServiceDetailProps) {
             documents={relatedForms.map((form) => ({
               href: withBasePath(form.fileUrl),
               title: form.title,
-              meta: `${form.fileType}, ${form.fileSizeLabel}`,
+              meta: `${strings.meetings.pdfFormat}, ${form.fileSizeLabel}`,
             }))}
           />
         </div>

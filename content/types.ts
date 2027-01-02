@@ -362,7 +362,7 @@ export interface UIStrings {
     messageRequiredError: string;
     errorSummaryHeading: string;
     submitLabel: string;
-    successMessage: string;
+    requiredNote: string;
     demoNote: string;
     requiredMarker: string;
   };

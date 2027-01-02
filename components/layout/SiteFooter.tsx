@@ -118,6 +118,8 @@ export function SiteFooter() {
             >
               {strings.footer.siteMap}
             </Link>
+            {/* The chat puts its link here once it has loaded. */}
+            <span data-chat-slot="flex min-h-[44px] items-center text-white/80 hover:text-white hover:underline" />
           </nav>
 
           <p className="mt-4 max-w-3xl text-sm text-white/90"><PhoneText text={strings.footer.languageAssistance} /></p>
@@ -144,7 +146,7 @@ export function SiteFooter() {
 
             <a
               href="#main-content"
-              className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded border border-white/60 sm:mr-52 px-3 py-2 text-sm text-white/90 hover:bg-white/10 hover:text-white"
+              className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded border border-white/60 px-3 py-2 text-sm text-white/90 hover:bg-white/10 hover:text-white"
             >
               <ArrowUp className="h-4 w-4" aria-hidden="true" />
               {strings.footer.backToTop}

@@ -16,9 +16,6 @@
 # editor extension leftovers
 /.snapshots
 
-# generated at build time by scripts/generate-documents.mjs
-/public/documents
-
 # next.js
 /.next/
 /out/

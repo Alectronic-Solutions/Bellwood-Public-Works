@@ -18,7 +18,7 @@ export default function AccessibilityPage() {
       breadcrumbs={[{ label: strings.accessibility.heading }]}
       heading={strings.accessibility.heading}
       intro={strings.accessibility.intro}
-      lastUpdatedIso="2026-05-01"
+      lastUpdatedIso="2026-07-27"
       sidebar={
         <RelatedLinks
           links={[

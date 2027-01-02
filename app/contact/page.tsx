@@ -8,6 +8,7 @@ import { ContactCard } from "@/components/layout/ContactCard";
 import { StaffDirectory } from "@/components/layout/StaffDirectory";
 import { sections } from "@/content/sections";
 import { EmailText } from "@/components/layout/EmailText";
+import ThankYou from "@/components/layout/ThankYou";
 
 interface FormValues {
   name: string;
@@ -38,7 +39,6 @@ export default function ContactPage() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
   const errorSummaryRef = useRef<HTMLDivElement>(null);
-  const resultRef = useRef<HTMLParagraphElement>(null);
 
   function validate(current: FormValues): Record<string, string> {
     const nextErrors: Record<string, string> = {};
@@ -69,8 +69,6 @@ export default function ContactPage() {
 
     setSubmitted(true);
     setValues(initialValues);
-    // The result sits above the form, out of sight on a phone, so bring the visitor to it.
-    requestAnimationFrame(() => resultRef.current?.focus());
   }
 
   function handleChange<K extends keyof FormValues>(field: K, value: FormValues[K]) {
@@ -161,17 +159,6 @@ export default function ContactPage() {
           {strings.contactForm.heading}
         </h2>
 
-        {submitted && (
-          <p
-            ref={resultRef}
-            tabIndex={-1}
-            role="status"
-            className="mt-4 scroll-mt-28 rounded border border-gov-success bg-gov-surface p-4 text-gov-success"
-          >
-            {strings.contactForm.successMessage}
-          </p>
-        )}
-
         {errorEntries.length > 0 && (
           <div
             ref={errorSummaryRef}
@@ -191,6 +178,9 @@ export default function ContactPage() {
             </ul>
           </div>
         )}
+
+        <p className="mt-3">{strings.contactForm.requiredNote}</p>
+        <p className="mt-1">{strings.contactForm.demoNote}</p>
 
         <form onSubmit={handleSubmit} noValidate className="mt-4">
           <fieldset className="min-w-0 rounded border border-gov-border p-4">
@@ -308,8 +298,8 @@ export default function ContactPage() {
           >
             {strings.contactForm.submitLabel}
           </button>
-          <p className="mt-3 text-xs text-gov-slate">{strings.contactForm.demoNote}</p>
         </form>
+        <ThankYou open={submitted} onClose={() => setSubmitted(false)} lang={language} />
       </section>
     </InteriorLayout>
   );

@@ -32,7 +32,7 @@ function SearchResults() {
 
   return (
     <>
-      <form role="search" onSubmit={handleSubmit} className="flex flex-col gap-2 sm:flex-row sm:items-end">
+      <form role="search" aria-label={strings.search.heading} onSubmit={handleSubmit} className="flex flex-col gap-2 sm:flex-row sm:items-end">
         <div className="flex flex-1 flex-col gap-1">
           <label htmlFor="site-search" className="text-sm font-medium text-gov-navy">
             {strings.search.inputLabel}

@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { readdir, readFile, stat } from "node:fs/promises";
 import { join } from "node:path";
+import { forms } from "../content/forms";
 
 // Guards the class of defect where a link looks completely real and 404s: the site once
 // advertised 60+ agendas, minutes, and forms, each with a file type and size beside it,
@@ -85,9 +86,17 @@ test("every advertised document download exists and is a real PDF", async () => 
     const bytes = await readFile(target);
     if (!bytes.subarray(0, 5).toString("latin1").startsWith("%PDF-")) {
       problems.push(`${path} is not a PDF`);
+    } else if (!/\/MarkInfo << \/Marked true >> \/StructTreeRoot/.test(bytes.toString("latin1")) || !bytes.includes("<pdfuaid:part>1<")) {
+      problems.push(`${path} is not tagged for screen readers`);
     } else if (!bytes.subarray(-16).toString("latin1").includes("%%EOF")) {
       problems.push(`${path} is truncated`);
     }
+  }
+
+  // The size beside each form is the size of the file people will get.
+  for (const form of forms) {
+    const kilobytes = (await readFile(join(outDir, form.fileUrl))).length / 1024;
+    if (Math.abs(kilobytes - parseInt(form.fileSizeLabel, 10)) > 1.5) problems.push(`${form.fileUrl} is ${Math.round(kilobytes)} KB, not ${form.fileSizeLabel}`);
   }
 
   expect(problems, `\nDocument problems:\n  ${problems.join("\n  ")}`).toEqual([]);

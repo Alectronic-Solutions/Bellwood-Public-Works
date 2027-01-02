@@ -95,7 +95,7 @@ export function HomeHero() {
               <a href={withBasePath(form.fileUrl)} className="street-action street-action-main">
                 <FileText className="h-5 w-5 shrink-0" aria-hidden="true" />
                 <span>
-                  {formText.title} ({form.fileType}, {form.fileSizeLabel})
+                  {formText.title} ({strings.meetings.pdfFormat}, {form.fileSizeLabel})
                 </span>
               </a>
             ) : null}

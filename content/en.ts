@@ -28,10 +28,10 @@ export const en: UIStrings = {
     mobileNavClose: "Close menu",
     agencyName: "City of Bellwood",
     agencyParent: "Department of Public Works",
-    homeLink: "Bellwood Public Works home",
-    seatUnder: "Decrease text size",
-    seatOver: "Increase text size",
-    seatReset: "Reset text size",
+    homeLink: "home page",
+    seatUnder: "A-, smaller text",
+    seatOver: "A+, larger text",
+    seatReset: "A, normal text size",
     textSizeGroupLabel: "Text size",
     textSizeNormal: "Text size: normal",
     textSizeLarge: "Text size: large",
@@ -221,8 +221,8 @@ export const en: UIStrings = {
     messageRequiredError: "Enter a message.",
     errorSummaryHeading: "There is a problem with your submission",
     submitLabel: "Send message",
-    successMessage: "This is a demonstration, so nothing was sent. On a real city site your message would now be with the department.",
-    demoNote: "This is a demonstration form. Submissions are not sent or stored.",
+    requiredNote: "Fields marked * are required.",
+    demoNote: "This is a sample form. Nothing you type is sent or saved.",
     requiredMarker: "required",
   },
   accessibility: {
@@ -231,14 +231,14 @@ export const en: UIStrings = {
       "Bellwood Public Works is committed to ensuring digital accessibility for people of all abilities. We are actively working to increase the accessibility and usability of this website.",
     standardsHeading: "Conformance status",
     standardsBody:
-      "This website is designed to conform to the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA and Section 508 of the Rehabilitation Act. These standards cover keyboard navigation, visible focus indicators, sufficient color contrast, semantic landmarks, meaningful alternative text for images, and a logical heading structure. We consider the site substantially conformant, with the exceptions listed under known limitations below.",
+      "This website is designed to conform to the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA and Section 508 of the Rehabilitation Act. These standards cover keyboard navigation, visible focus indicators, sufficient color contrast, semantic landmarks, meaningful alternative text for images, and a logical heading structure. We found nothing that fails these standards in our latest checks. What we could not check, and what we would like to do better, is listed under known limitations below.",
     testingHeading: "How this site is tested",
     testingBody:
       "Accessibility is verified on every change rather than reviewed once. Both of the following run before any update reaches this site.",
     testingAutomated:
       "Automated: every page template is checked with axe-core against the WCAG 2.1 A and AA rule sets, plus the Section 508 rules, in a real browser at both desktop and mobile widths. Interactive states are included, such as the mobile menu opened, a navigation dropdown expanded, and the contact form after a failed submission. A single violation fails the build and blocks the deployment.",
     testingManual:
-      "Manual: keyboard-only navigation from the skip link through the footer, screen reader review of landmarks and heading order in both English and Spanish, the page at 200 percent browser zoom combined with the text size control, and the site under an operating system setting of reduced motion. Automated tools catch only part of what matters, so this pass is what confirms the site is genuinely usable.",
+      "Manual: keyboard-only navigation from the skip link through the footer, review of the landmarks, headings and control names that a screen reader is given in both English and Spanish, the page at 200 percent browser zoom combined with the text size control, and the site with reduced motion and high contrast colors switched on. Every PDF is also checked against the PDF/UA-1 standard with veraPDF. Automated tools catch only part of what matters, so both kinds of check are needed.",
     featuresHeading: "Accessibility features",
     features: [
       "A skip link that moves keyboard focus directly to the main content of every page.",
@@ -249,13 +249,15 @@ export const en: UIStrings = {
       "Full English and Spanish content, including the accessible names of landmarks and controls.",
       "Touch targets of at least 44 by 44 pixels throughout.",
       "Only the street picture on the home page moves by itself, and a \"Pause motion\" button beside it stops that. Everything else moves only as you scroll, and nothing moves when your device asks for reduced motion.",
+      "Agendas, minutes and forms in PDF with real headings, lists and reading order, and boxes that can be filled in with a keyboard and announce their own labels.",
       "Form fields with persistent visible labels, errors announced through an error summary, and no reliance on color alone to convey meaning.",
     ],
     limitationsHeading: "Known limitations",
     limitationsBody:
       "We would rather name these plainly than claim full conformance. Each one is something we can help with directly in the meantime.",
     limitations: [
-      "Downloadable documents are provided as plain PDFs and are not tagged to the PDF/UA standard. If you need the contents of any form or agenda in an accessible format, contact us and we will provide it as accessible HTML, large print, or plain text.",
+      "The site has not yet been tested by people who use screen readers, switches or magnifiers every day. Our own checks cannot stand in for that.",
+      "The PDF documents are in English only. Call us for a Spanish copy, or for large print or plain text.",
       "The language toggle changes the page in place rather than switching to a separate Spanish web address, so a Spanish version cannot yet be bookmarked or shared as its own link.",
       "Site search matches on words rather than meaning, so a phrase that does not appear in the page text may return nothing even when a relevant page exists. The site map lists every page as an alternative.",
     ],

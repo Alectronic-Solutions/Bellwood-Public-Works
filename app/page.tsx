@@ -17,6 +17,11 @@ import { RelatedDocuments } from "@/components/layout/RelatedDocuments";
 import { quickActionIcons } from "@/lib/icons";
 import { withBasePath } from "@/lib/basePath";
 
+/** Enough of a notice to know whether to open it. */
+function firstSentence(body: string) {
+  return body.match(/^.*?[a-z]\.(?= |$)/)?.[0] ?? body;
+}
+
 function SectionHeader({
   id,
   title,
@@ -130,7 +135,7 @@ export default function HomePage() {
                       {notice.title}
                     </Link>
                   </h3>
-                  <p className="mt-1 line-clamp-2 text-gov-slate">{expandDateTokens(notice.body, language)}</p>
+                  <p className="mt-1 text-gov-slate">{firstSentence(expandDateTokens(notice.body, language))}</p>
                   <p className="mt-2 text-sm text-gov-slate">
                     {notice.urgent && notice.active ? (
                       <span className="font-bold text-gov-alert">{strings.alert.urgentLabel}. </span>
@@ -300,11 +305,10 @@ export default function HomePage() {
             <div className="mt-2">
               <RelatedDocuments
                 showHeading={false}
-                ariaLabelledBy="home-forms-heading"
                 documents={featuredForms.map((form) => ({
                   href: withBasePath(form.fileUrl),
                   title: form.title,
-                  meta: `${form.fileType}, ${form.fileSizeLabel}`,
+                  meta: `${strings.meetings.pdfFormat}, ${form.fileSizeLabel}`,
                 }))}
               />
             </div>

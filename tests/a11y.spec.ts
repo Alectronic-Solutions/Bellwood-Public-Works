@@ -226,6 +226,40 @@ test("contact form error summary is accessible after a failed submit", async ({ 
   expect(results.violations, `\n${describeViolations(results)}`).toEqual([]);
 });
 
+test("a filled-in contact form opens a thank-you window, sends nothing and gives the focus back", async ({ page }) => {
+  await page.goto("/contact/");
+  const sent: string[] = [];
+  page.on("request", (request) => { if (request.method() !== "GET") sent.push(request.url()); });
+
+  await page.locator("#contact-name").fill("Test Resident");
+  await page.locator("#contact-email").fill("resident@example.com");
+  await page.locator("#contact-message").fill("The light at the corner is out.");
+  const button = page.getByRole("button", { name: /send message|enviar mensaje/i });
+  await button.click();
+
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: "Thank you" })).toBeFocused();
+  const results = await analyze(page);
+  expect(results.violations, `\n${describeViolations(results)}`).toEqual([]);
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(button).toBeFocused();
+  expect(sent).toEqual([]);
+});
+
+test("the chat link opens from the footer with the keyboard and gives the focus back", async ({ page }) => {
+  await page.goto("/services/");
+  const link = page.getByRole("contentinfo").getByRole("button", { name: "Ask a question" });
+  await link.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("dialog")).toBeVisible();
+  const results = await analyze(page);
+  expect(results.violations, `\n${describeViolations(results)}`).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(link).toBeFocused();
+});
+
 test("primary nav dropdown is accessible when open", async ({ page, viewport }) => {
   // PrimaryNav is the desktop mega menu (hidden below the lg breakpoint). The mobile
   // equivalent is covered by the mobile menu test above.
